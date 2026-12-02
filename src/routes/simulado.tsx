@@ -5,7 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   getRandomizedQuestions,
   getRealExamQuestions,
-  getOfficialSimuladoQuestions,
+  getEspelhoSimuladoQuestions,
+  getAdaptiveReplacement,
+  adaptiveTopicOf,
   getQuestionBank,
   eixoDeCategoria,
   OFFICIAL_EXAM_PASS_SCORE,
@@ -70,8 +72,10 @@ const SEEN_KEY = "nexia:simulado:seen:v1";
 const SESSION_SEEN_KEY = "nexia:simulado:session:v1";
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-// Modos do simulado: geral, por categoria ou só validadas (Prova Real).
-type SimMode = "completo" | Category | "prova-real";
+// Modos do simulado: geral (Prova Oficial / Espelho, fiel ao DETRAN),
+// inteligente/adaptativo (treino: errar um tema puxa mais dele), por
+// categoria ou só validadas (Prova Real).
+type SimMode = "completo" | "adaptativo" | Category | "prova-real";
 
 function loadSeen(): string[] {
   if (typeof window === "undefined") return [];
@@ -109,17 +113,19 @@ function saveSessionSeen(ids: string[], category?: string) {
     window.sessionStorage.setItem(SESSION_SEEN_KEY, JSON.stringify(existing));
   } catch {}
 }
-function buildFresh(mode?: Category | "prova-real"): Question[] {
+function buildFresh(mode?: Category | "prova-real" | "adaptativo"): Question[] {
   const seen = loadSeen();
   const sessionSeen = loadSessionSeen(mode);
   const allExcluded = [...seen, ...sessionSeen];
 
   let fresh: Question[];
-  if (!mode) {
-    // Simulado oficial: 30 questões nos 5 eixos (12 Legislação / 10 Direção
-    // Defensiva / 3 Primeiros Socorros / 3 Cidadania e Meio Ambiente /
-    // 2 Mecânica Básica), com 5 a 8 questões do lote oficial (detran_*).
-    fresh = getOfficialSimuladoQuestions({ exclude: allExcluded });
+  if (!mode || mode === "adaptativo") {
+    // Simulado oficial (espelho) e Inteligente partem do MESMO sorteio
+    // BNQ: 30 sorteadas do banco, sem cota fixa por eixo (a distribuição
+    // varia a cada sorteio), mix típico de ~15 fáceis / 11 médias /
+    // 4 difíceis, 5 a 8 do lote oficial (detran_*) e 20 acertos para passar.
+    // A diferença está DURANTE a prova: só o Inteligente adapta (ver next()).
+    fresh = getEspelhoSimuladoQuestions({ exclude: allExcluded });
   } else if (mode === "prova-real") {
     // Pool validado (bônus "caiu na prova"): só validadas, sem repetir.
     // Como o pool é limitado, ao esgotar permite repetir SÓ reais da sessão
@@ -161,8 +167,8 @@ function buildFresh(mode?: Category | "prova-real"): Question[] {
     }
   }
 
-  // Completa 30 só no simulado geral / prova-real — nunca no modo de uma categoria.
-  if (!mode || mode === "prova-real") {
+  // Completa 30 só no simulado geral / inteligente / prova-real — nunca no modo de uma categoria.
+  if (!mode || mode === "prova-real" || mode === "adaptativo") {
     if (fresh.length < TOTAL) {
       const needed = TOTAL - fresh.length;
       const freshIds = new Set(fresh.map((q) => q.id));
@@ -391,11 +397,13 @@ function SimuladoPage() {
     const wanted: SimMode | null =
       search.modo === "completo"
         ? "completo"
-        : search.modo === "prova-real"
-          ? "prova-real"
-          : search.categoria && (search.categoria as Category) in CATEGORY_LABELS
-            ? (search.categoria as Category)
-            : null;
+        : search.modo === "adaptativo"
+          ? "adaptativo"
+          : search.modo === "prova-real"
+            ? "prova-real"
+            : search.categoria && (search.categoria as Category) in CATEGORY_LABELS
+              ? (search.categoria as Category)
+              : null;
     if (!wanted) return;
     autoStartedRef.current = true;
     const saved = loadPersisted();
@@ -410,7 +418,8 @@ function SimuladoPage() {
   }, [hydrated, search.modo, search.categoria]);
 
   function simModeLabel(m: SimMode | null): string {
-    if (!m || m === "completo") return "Simulado completo";
+    if (!m || m === "completo") return "Simulado completo (Prova Oficial)";
+    if (m === "adaptativo") return "Simulado Inteligente (Adaptativo)";
     if (m === "prova-real") return "Prova Real";
     return CATEGORY_LABELS[m];
   }
@@ -571,6 +580,40 @@ function SimuladoPage() {
       contarConclusao();
       setShowResult(true);
     } else {
+      // Adaptativo (SÓ no Simulado Inteligente, modo de treino): errou a
+      // questão atual -> a próxima questão ainda não respondida é trocada
+      // por outra do MESMO tema da questão errada (ex.: errou farol alto ->
+      // vem mais iluminação: seta, luz de teto, sistema de iluminação). O
+      // modo "completo" (Prova Oficial / Espelho) NÃO adapta: a prova
+      // oficial do DETRAN é sorteio puro do banco, sem puxar tema por erro.
+      // Cada erro injeta mais uma do tema fraco; acertar não troca nada. A
+      // troca preserva eixo, lote oficial e nível difícil (ver
+      // getAdaptiveReplacement) e já fica salva no progresso persistido.
+      const current = questions[index];
+      if (mode === "adaptativo" && selected !== null && selected !== current.correctIndex) {
+        let swapAt = -1;
+        for (let j = index + 1; j < questions.length; j++) {
+          if (newAnswers[j] === null || newAnswers[j] === undefined) {
+            swapAt = j;
+            break;
+          }
+        }
+        if (swapAt !== -1) {
+          const replacement = getAdaptiveReplacement(current, {
+            excludeIds: [...questions.map((q) => q.id), ...loadSeen()],
+            examQuestions: questions,
+            replace: questions[swapAt],
+          });
+          if (replacement) {
+            const updated = [...questions];
+            updated[swapAt] = replacement;
+            setQuestions(updated);
+            toast.info(
+              `Tema fraco: ${adaptiveTopicOf(current).label} — mais questões desse tema à frente.`,
+            );
+          }
+        }
+      }
       setIndex(index + 1);
     }
   }
@@ -607,7 +650,7 @@ function SimuladoPage() {
   const wrongCount = answered - score;
   const accPct = answered > 0 ? Math.round((score / answered) * 100) : 0;
   const errPct = answered > 0 ? 100 - accPct : 0;
-  const modeLabel = !mode || mode === "completo" ? "Geral" : mode === "prova-real" ? "Prova Real" : CATEGORY_LABELS[mode];
+  const modeLabel = !mode || mode === "completo" ? "Geral" : mode === "prova-real" ? "Prova Real" : mode === "adaptativo" ? "Inteligente" : CATEGORY_LABELS[mode];
 
   const handleFinishEarly = () => {
     const confirmExit = window.confirm("Deseja realmente finalizar este simulado?");
@@ -1123,7 +1166,8 @@ function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?:
         Escolha o tipo de simulado
       </h1>
       <p className="text-sm text-muted-foreground text-center mt-1 mb-6">
-        Treine no formato oficial ou foque em uma matéria específica.
+        Treine no formato oficial, no modo inteligente que persegue seus pontos fracos, ou foque em
+        uma matéria específica.
       </p>
 
       <button
@@ -1136,12 +1180,34 @@ function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?:
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-[10px] uppercase tracking-widest text-primary-glow font-bold">
-              Recomendado
+              Recomendado · Prova Oficial / Espelho
             </p>
             <p className="font-display font-bold text-lg">Iniciar Simulado</p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              30 questões no formato oficial: 12 Legislação / 10 Direção Defensiva / 3 Socorros / 3
-              Cidadania e Meio Ambiente / 2 Mecânica.
+              30 questões sorteadas do banco, como no DETRAN: a distribuição varia a cada sorteio —
+              cerca de 15 fáceis, 11 médias e 4 difíceis. 20 acertos para passar.
+            </p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-primary-glow mt-2 shrink-0" />
+        </div>
+      </button>
+
+      <button
+        onClick={() => onPick("adaptativo")}
+        className="w-full text-left rounded-2xl border border-primary/40 bg-primary/10 p-5 shadow-glow hover:bg-primary/15 transition-colors mt-3"
+      >
+        <div className="flex items-start gap-3">
+          <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
+            <Brain className="h-5 w-5 text-primary-glow" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-[10px] uppercase tracking-widest text-primary-glow font-bold">
+              Treino · Diferencial Nexia
+            </p>
+            <p className="font-display font-bold text-lg">Simulado Inteligente (Adaptativo)</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Também 30 questões, mas ao errar um tema caem mais questões dele — o treino persegue
+              seu ponto fraco até você dominar. Não é o formato da prova oficial.
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-primary-glow mt-2 shrink-0" />
