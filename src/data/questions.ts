@@ -178,13 +178,14 @@ const QUESTIONS_A: Question[] = [
         id: "qe08",
         category: "legislacao",
         statement: "Em qual situação o curso de reciclagem será obrigatório?",
-        options: ["Suspensão do direito de dirigir ou envolvimento em sinistro grave para o qual haja contribuído.", "Registro de infração média ou leve ainda na vigência da permissão provisória para dirigir.", "Estacionamento em vaga de idoso sem uso da credencial obrigatória, em qualquer via.", "Ultrapassagem em local proibido devidamente sinalizado na via, com faixa contínua."],
+        options: ["Suspensão do direito de dirigir ou envolvimento em sinistro grave para o qual haja contribuído.", "Registro de infração média ou leve ainda na vigência da permissão provisória para dirigir.", "Acúmulo de 20 pontos em 12 meses, sem nenhuma infração gravíssima no prontuário.", "Vencimento da CNH há mais de 30 dias, com recolhimento do documento na blitz."],
         correctIndex: 0,
         explanation: "Correta letra A: o curso de reciclagem é obrigatório em casos de suspensão do direito de dirigir, sinistro grave ou condenação judicial por crime de trânsito (Art. 268 do CTB). O curso de reciclagem é exigido em hipóteses específicas previstas na lei de trânsito, entre elas a suspensão do direito de dirigir. Condutor teve a CNH suspensa após processo administrativo regular.",
         detailedExplanation: "O curso de reciclagem visa reeducar o condutor que teve o direito de dirigir suspenso para que possa recuperar sua CNH.",
         legalBase: "Art. 268 do CTB",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "qe09",
@@ -279,7 +280,7 @@ const QUESTIONS_A: Question[] = [
         category: "infracoes",
         group: "excesso-velocidade",
         statement: "Em via urbana limitada a 40 km/h, radar registra condutor a 55 km/h, ou seja, 37,5% acima do limite. Que natureza de infração esse excesso de velocidade configura?",
-        options: ["Média, com multa e quatro pontos no prontuário do condutor, sem suspensão do direito de dirigir.", "Grave, por excesso de velocidade superior a 20 por cento até 50 por cento do limite.", "Gravíssima, com multa triplicada e suspensão do direito de dirigir por doze meses.", "Leve, punida apenas com advertência escrita do órgão autuador, sem pontuação."],
+        options: ["Média, com multa e quatro pontos no prontuário do condutor, sem suspensão do direito de dirigir.", "Grave, por excesso de velocidade superior a 20 por cento até 50 por cento do limite.", "Gravíssima, com multa triplicada e suspensão do direito de dirigir por doze meses.", "Gravíssima, com multa simples e sete pontos no prontuário, sem suspensão do direito de dirigir."],
         correctIndex: 1,
         explanation: "Correta letra B: 37,5% acima do limite fica na faixa superior a 20% e até 50%, portanto configura infração grave (art. 218, II, do CTB).",
         detailedExplanation: "O art. 218 do CTB estabelece três faixas: até 20% acima do limite = média; mais de 20% até 50% = grave; acima de 50% = gravíssima, com multa multiplicada por três e suspensão do direito de dirigir. Neste caso, 37,5% acima do limite configura infração grave.",
@@ -304,25 +305,27 @@ const QUESTIONS_A: Question[] = [
         id: "qe20",
         category: "infracoes",
         statement: "O pedestre em faixa sinalizada tem prioridade absoluta, e o condutor deve parar até que a travessia termine. Condutor avança sem parar com pedestre aguardando sobre a faixa sinalizada. Que natureza de infração não dar passagem ao pedestre na faixa configura?",
-        options: ["Gravíssima, com multa e 7 pontos no prontuário.","Grave, com multa e cinco pontos no prontuário.","Média, punida apenas com advertência por escrito do agente.","Leve, com multa e três pontos no prontuário."],
+        options: ["Gravíssima, com multa e 7 pontos no prontuário.", "Grave, com multa e cinco pontos no prontuário.", "Gravíssima, com multa multiplicada por três e suspensão do direito de dirigir.", "Leve, com multa e três pontos no prontuário."],
         correctIndex: 0,
         explanation: "Correta letra A: deixar de dar passagem ao pedestre que esteja na faixa a ele destinada é infração gravíssima (Art. 214, I do CTB).",
         detailedExplanation: "O pedestre tem prioridade na faixa de travessia. Deixar de dar passagem nessa condição é infração gravíssima de 7 pontos.",
         legalBase: "Art. 214, I do CTB",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "qe21",
         category: "infracoes",
         statement: "Condutor transporta criança de 9 anos com 1,35 m de altura no carro. Como essa criança deve ser transportada?",
-        options: ["No banco traseiro, utilizando o assento de elevação com cinto de segurança de três pontos.", "No banco dianteiro, com cinto regulado na altura do ombro.", "No banco traseiro, sem necessidade de dispositivo de retenção além do cinto subabdominal.", "Em qualquer assento, com supervisão de adulto e cinto subabdominal."],
+        options: ["No banco traseiro, utilizando o assento de elevação com cinto de segurança de três pontos.", "No banco dianteiro, com cinto regulado na altura do ombro.", "No banco traseiro, sem necessidade de dispositivo de retenção além do cinto subabdominal.", "No banco traseiro, utilizando apenas o cinto de segurança de três pontos, sem assento de elevação."],
         correctIndex: 0,
         explanation: "Correta letra A: crianças menores de 10 anos que não tenham atingido 1,45 m de altura devem viajar no banco traseiro e utilizar o assento de elevação adequado (Art. 64 do CTB e Res. CONTRAN 819/2021). A regra de transporte de crianças combina idade e altura para definir o dispositivo de retenção obrigatório em cada caso.",
         detailedExplanation: "A regra de ouro do CONTRAN é: até 10 anos E até 1,45 m de altura, deve ir no banco traseiro. Aos 9 anos e 1,35 m de altura, o dispositivo correto é o assento de elevação (booster).",
         legalBase: "Art. 64 do CTB e Res. CONTRAN 819/2021",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "qe22",
@@ -340,13 +343,14 @@ const QUESTIONS_A: Question[] = [
         id: "qe23",
         category: "infracoes",
         statement: "Em aclive com faixa amarela contínua, condutor ultrapassa pela contramão. Que natureza de infração essa ultrapassagem proibida configura?",
-        options: ["Gravíssima, com multa multiplicada por cinco vezes.","Grave, com multa simples e cinco pontos no prontuário.","Média, punida apenas com advertência por escrito do agente.","Gravíssima, com multa multiplicada por três e suspensão do direito de dirigir."],
+        options: ["Gravíssima, com multa multiplicada por cinco vezes.", "Grave, com multa simples e cinco pontos no prontuário.", "Gravíssima, com multa multiplicada por dez e suspensão do direito de dirigir.", "Gravíssima, com multa multiplicada por três e suspensão do direito de dirigir."],
         correctIndex: 0,
         explanation: "Correta letra A: ultrapassar pela contramão em linha dupla contínua é infração gravíssima com multa (5x) (Art. 203, V do CTB).",
         detailedExplanation: "Ultrapassar em marcas viárias de linha contínua é gravíssima e gera multa de R$ 1.467,35 (valor base gravíssima x 5).",
         legalBase: "Art. 203, V do CTB",
         incidence: "altissima",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "qe24",
@@ -396,7 +400,8 @@ const QUESTIONS_A: Question[] = [
         detailedExplanation: "A direção defensiva foca na prevenção, antecipando perigos e adotando postura preventiva no trânsito.",
         legalBase: "Manual de Direção Defensiva - DENATRAN/SENATRAN",
         incidence: "altissima",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "qe28",
@@ -460,12 +465,13 @@ const QUESTIONS_A: Question[] = [
         id: "qe33",
         category: "direcao-defensiva",
         statement: "Condutor ajusta os espelhos e percebe área sem visibilidade. Essa área fora do alcance dos retrovisores denomina-se:",
-        options: ["Ponto cego, exigindo olhar lateral direto antes de mudar de faixa.","Ponto morto, corrigido apenas com ajuste elétrico do retrovisor interno.","Distância de reação, medida desde a percepção do perigo até o acionamento do freio.","Distância de seguimento, mantida pelo método dos dois segundos entre os veículos."],
+        options: ["Ponto cego, exigindo olhar lateral direto antes de mudar de faixa.", "Ponto morto, corrigido apenas com ajuste elétrico do retrovisor interno.", "Distância de reação, medida desde a percepção do perigo até o acionamento do freio.", "Distância de seguimento, mantida pelo método dos dois segundos entre os veículos."],
         correctIndex: 0,
         explanation: "Correta letra A: ponto cego exige conferência visual direta antes da manobra lateral.",
         detailedExplanation: "O ponto cego fica nas laterais e atrás do carro, onde os espelhos não conseguem ver, mesmo ajustados. É importante sempre VIRAR A CABEÇA e olhar por cima do ombro antes de mudar de faixa ou fazer uma curva, pra garantir que não tem carro ali. Alguns carros novos têm sensores que ajudam, mas nunca substituem olhar de verdade.",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "qe34",
@@ -477,25 +483,27 @@ const QUESTIONS_A: Question[] = [
         detailedExplanation: "Em rodovias escuras, o farol ALTO ajuda a ver melhor. Mas, quando você vê outro carro vindo ou está colado em um, troque pro farol BAIXO pra não cegar o motorista do outro lado — isso evita sinistros sérios. O mesmo vale se você estiver atrás de outro carro: use farol baixo pra não atrapalhar a visão dele.",
         legalBase: "Art. 40 CTB",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qe35",
         category: "direcao-defensiva",
-        statement: "Na travessia de túnel durante o dia, mantêm-se acesos os faróis baixos para garantir a visibilidade e a identificação do veículo. Durante o dia, condutor se aproxima de túnel iluminado com fluxo intenso. Nessa travessia, o procedimento correto de iluminação será:",
-        options: ["Manter acesos os faróis baixos, mesmo durante o dia.", "Acionar farol alto e faróis de milha para alertar pedestres.", "Manter apenas luzes de posição e ligar o pisca-alerta.", "Desligar toda iluminação para evitar reflexos internos."],
+        statement: "Durante o dia, condutor se aproxima de túnel iluminado com fluxo intenso. Nessa travessia, o procedimento correto de iluminação será:",
+        options: ["Manter acesos os faróis baixos, mesmo durante o dia.", "Acionar farol alto e faróis de milha para alertar pedestres.", "Manter apenas luzes de posição e ligar o pisca-alerta.", "Manter apenas as luzes de posição, pois o túnel já é iluminado."],
         correctIndex: 0,
         explanation: "Correta letra A: em túneis, mantenha farol baixo aceso mesmo de dia, conforme art. 40 do CTB.",
         detailedExplanation: "Nos túneis, o farol BAIXO tem que estar ligado sempre, até de dia. Isso ajuda os outros motoristas a te verem e ilumina a pista. O farol alto não é bom porque pode ofuscar a visão de todo mundo, e o pisca-alerta só é pra emergências.",
         legalBase: "Art. 40 CTB",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qe36",
         category: "direcao-defensiva",
         statement: "Em pista molhada, condutor nota maior espaço para imobilizar o carro. Quais fatores aumentam diretamente a distância de frenagem:",
-        options: ["Velocidade elevada, pista molhada e pneus com banda de rodagem desgastada.", "Tempo de reação do condutor até tocar o pedal de freio, somado ao tempo de percurso.", "Rigidez do chassi e uso de fluido de freio sintético em veículos mais novos.", "Aclive acentuado da via em trecho de subida, com o veículo carregado ou vazio."],
+        options: ["Velocidade elevada, pista molhada e pneus com banda de rodagem desgastada.", "Tempo de reação do condutor até tocar o pedal de freio, somado ao tempo de percurso.", "Pista em aclive acentuado e pneus novos com sulcos profundos.", "Aclive acentuado da via em trecho de subida, com o veículo carregado ou vazio."],
         correctIndex: 0,
         explanation: "Correta letra A: velocidade, piso escorregadio e pneus gastos ampliam a frenagem.",
         detailedExplanation: "Quando você acelera, precisa de mais espaço pra parar. Se a pista tá molhada, os pneus escorregam mais e, se eles estão gastos, a aderência vai embora. Isso tudo faz o carro demorar mais pra parar.",
@@ -542,8 +550,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qe41",
         category: "primeiros-socorros",
-        statement: "Em rodovia, o triângulo deve ser colocado a uma distância que dê tempo aos veículos que se aproximam de frear, dobrando em condições ruins. Em rodovia de 80 km por hora, condutor sinaliza sinistro em dia claro. Pela regra prática, o triângulo deverá ser posicionado a:",
-        options: ["80 passos longos da traseira, dobrando a distância com chuva, neblina ou curva.","60 passos longos da traseira, mantendo a mesma distância mesmo com chuva ou neblina.","20 passos longos do veículo, junto ao acostamento, apenas com o pisca-alerta.","100 passos longos da traseira, dobrando a distância mesmo em pista reta e dia claro."],
+        statement: "Em rodovia de 80 km por hora, condutor sinaliza sinistro em dia claro. Pela regra prática, o triângulo deverá ser posicionado a:",
+        options: ["80 passos longos da traseira, dobrando a distância com chuva, neblina ou curva.", "60 passos longos da traseira, mantendo a mesma distância mesmo com chuva ou neblina.", "20 passos longos do veículo, junto ao acostamento, apenas com o pisca-alerta.", "100 passos longos da traseira, dobrando a distância mesmo em pista reta e dia claro."],
         correctIndex: 0,
         explanation: "Correta letra A: a distância do triângulo acompanha a velocidade da via e dobra sob risco.",
         detailedExplanation: "O triângulo de sinalização precisa ficar pelo menos 30 metros atrás do carro, na mesma faixa. Isso ajuda quem vem atrás a ver e desacelerar a tempo. Em rodovias rápidas, é melhor colocar ainda mais longe, entre 50 e 100 metros, para evitar sinistros.",
@@ -553,8 +561,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qe42",
         category: "primeiros-socorros",
-        statement: "Na queimadura, o socorrista deve resfriar o local com água limpa e proteger a lesão sem violar as bolhas. Vítima de sinistro apresenta queimadura com bolhas nos braços. Antes da chegada do SAMU, o procedimento adequado será:",
-        options: ["Resfriar com água limpa corrente e cobrir com pano úmido e limpo.","Comprimir o local com pano limpo e firme para conter o sangramento da lesão.","Romper as bolhas para acelerar a drenagem do líquido.","Imobilizar o braço com atadura firme na posição encontrada até o socorro."],
+        statement: "Vítima de sinistro apresenta queimadura com bolhas nos braços. Antes da chegada do SAMU, o procedimento adequado será:",
+        options: ["Resfriar com água limpa corrente e cobrir com pano úmido e limpo.", "Comprimir o local com pano limpo e firme para conter o sangramento da lesão.", "Romper as bolhas para acelerar a drenagem do líquido.", "Imobilizar o braço com atadura firme na posição encontrada até o socorro."],
         correctIndex: 0,
         explanation: "Correta letra A: resfrie com água corrente e proteja sem romper bolhas.",
         detailedExplanation: "O ideal é deixar a água CORRENTE em temperatura ambiente na queimadura por uns 10 a 15 minutos, aliviando a dor e evitando mais danos. Evite usar qualquer coisa caseira, como pasta de dente ou manteiga, pois isso só piora a situação e pode causar infecção. E não estoure as bolhas, elas protegem a pele.",
@@ -564,7 +572,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qe43",
         category: "primeiros-socorros",
-        statement: "Diante desses sinais de choque, o procedimento inicial será:",
+        statement: "Vítima consciente, pálida, com suor frio e pulso rápido após sinistro. Diante desses sinais de choque, o procedimento inicial será:",
         options: ["Manter deitada, afrouxar roupas e elevar as pernas cerca de 30 cm.", "Forçar a sentar e oferecer água gelada ou café para reanimar a vítima.", "Realizar massagem cardíaca contínua no peito da vítima consciente.", "Cobrir com mantas pesadas e abafar a vítima para conter o tremor."],
         correctIndex: 0,
         explanation: "Correta letra A: no choque, deite a vítima, libere roupas e eleve membros inferiores. Palidez, suor frio e pulso rápido em vítima consciente indicam choque, tratado com decúbito e elevação das pernas. Vítima consciente de sinistro mostra palidez, suor frio e pulso rápido.",
@@ -760,7 +768,7 @@ const QUESTIONS_A: Question[] = [
         id: "qe60",
         category: "direcao-defensiva",
         statement: "Em declive longo de rodovia, o uso contínuo do freio aquece o sistema e reduz a frenagem. Como o condutor deve descer para controlar a velocidade com segurança?",
-        options: ["Descer em ponto morto, usando o freio de serviço com toques leves para economizar combustível.", "Descer com câmbio desengatado e frear forte somente se a velocidade passar do limite da via.", "Descer com o veículo engrenado em marcha reduzida, usando o freio-motor para conter a velocidade.", "Descer com marcha alta engatada e manter o pé sobre o freio durante todo o declive."],
+        options: ["Descer em ponto morto, usando o freio de serviço com toques leves para economizar combustível.", "Descer com marcha reduzida, mas com o pé apoiado no freio durante todo o declive.", "Descer com o veículo engrenado em marcha reduzida, usando o freio-motor para conter a velocidade.", "Descer com marcha alta engatada e manter o pé sobre o freio durante todo o declive."],
         correctIndex: 2,
         explanation: "Correta letra C: bora entender — em descida longa, quem segura o carro é o freio-motor: marcha reduzida e o motor trava a velocidade. Segurar o freio o tempo todo deixa o sistema quente e ele para de frear (o famoso \"fade\"). E descer de marcha lisa é infração média — art. 231, IX do CTB — e ainda tira o seu controle. Aquecer o freio em descida longa provoca fade, perda progressiva de eficiência da frenagem.",
         detailedExplanation: "Marcha baixa, com o pé no freio só quando precisar. O motor trabalha junto com você, o freio descansa e você chega com controle. Descida longa de banguela é a receita para perder o freio.",
@@ -811,12 +819,13 @@ const QUESTIONS_A: Question[] = [
         id: "qe64",
         category: "direcao-defensiva",
         statement: "À noite, em pista única, o farol alto do veículo contrário ofusca sua visão. Qual atitude defensiva evita sinistro nesse momento?",
-        options: ["Desviar o olhar para a faixa do bordo à direita e reduzir a velocidade de forma suave.", "Acender seu farol alto também para sinalizar e obrigar o outro a baixar a luz.", "Piscar os olhos repetidas vezes e manter a velocidade para passar logo pelo clarão.", "Acionar o pisca-alerta e frear bruscamente sobre a faixa para interromper a marcha."],
+        options: ["Desviar o olhar para a faixa do bordo à direita e reduzir a velocidade de forma suave.", "Acender seu farol alto também para sinalizar e obrigar o outro a baixar a luz.", "Manter o olhar fixo no farol contrário e acelerar para passar logo pelo clarão.", "Acionar o pisca-alerta e frear bruscamente sobre a faixa para interromper a marcha."],
         correctIndex: 0,
         explanation: "Correta letra A: desvie a visão para o bordo à direita e reduza suave, sem encarar o farol nem frear sobre a faixa.",
         detailedExplanation: "Quando um carro vem na sua direção com farol alto e te ofusca, nunca olhe direto para ele, porque isso pode te deixar cego por alguns segundos. O certo é desviar o olhar para a margem direita da pista e ir diminuindo a velocidade, assim você consegue manter a visão e evitar sinistros. Também é bom piscar o farol rapidinho pra avisar o outro motorista.",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qe65",
@@ -858,8 +867,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qe68",
         category: "primeiros-socorros",
-        statement: "Na parada cardiorrespiratória, as compressões torácicas precoces são o fator decisivo para a sobrevivência da vítima. Após colisão, a vítima está inconsciente, sem respirar e sem pulso, em parada cardiorrespiratória. O que o socorrista leigo deve iniciar de imediato?",
-        options: ["Compressões no centro do peito, de cem a cento e vinte por minuto, até chegar o resgate.","Iniciar com trinta ventilações boca a boca isoladas e só então partir para as compressões, conforme o antigo protocolo.","Colocar a vítima em posição de segurança lateral e aguardar a chegada do socorro.","Aplicar descarga elétrica imediata do desfibrilador externo automático e, se este não responder, iniciar as compressões."],
+        statement: "Após colisão, a vítima está inconsciente, sem respirar e sem pulso, em parada cardiorrespiratória. O que o socorrista leigo deve iniciar de imediato?",
+        options: ["Compressões no centro do peito, de cem a cento e vinte por minuto, até chegar o resgate.", "Iniciar com trinta ventilações boca a boca isoladas e só então partir para as compressões, conforme o antigo protocolo.", "Colocar a vítima em posição de segurança lateral e aguardar a chegada do socorro.", "Aplicar descarga elétrica imediata do desfibrilador externo automático e, se este não responder, iniciar as compressões."],
         correctIndex: 0,
         explanation: "Correta letra A: sem respiração e sem pulso, inicie compressões de cem a cento e vinte por minuto e acione socorro.",
         detailedExplanation: "Na Parada Cardiorrespiratória (PCR), o atendimento imediato exige compressões torácicas contínuas a uma frequência de 100 a 120 por minuto no centro do tórax.",
@@ -882,7 +891,7 @@ const QUESTIONS_A: Question[] = [
         id: "qe70",
         category: "mecanica",
         statement: "Qual cuidado preventivo com pneus, fluidos e itens é o correto?",
-        options: ["Medir óleo, arrefecimento e fluido de freio, testar luzes, calibrar pneus com estepe e conferir triângulo.", "Trocar todo o fluido da direção e os amortecedores dianteiros antes de qualquer viagem longa, independentemente da quilometragem do veículo.", "Trocar óleo e filtro de ar antes de cada viagem longa, sem seguir o intervalo previsto no manual do fabricante.", "Elevar a pressão de todos os pneus bem acima do indicado, para suportar o peso das malas e dos passageiros."],
+        options: ["Medir óleo, arrefecimento e fluido de freio, testar luzes, calibrar pneus com estepe e conferir triângulo.", "Trocar o fluido de freio e o óleo do motor antes de cada viagem longa, mesmo sem atingir o prazo do manual.", "Trocar óleo e filtro de ar antes de cada viagem longa, sem seguir o intervalo previsto no manual do fabricante.", "Elevar a pressão de todos os pneus bem acima do indicado, para suportar o peso das malas e dos passageiros."],
         correctIndex: 0,
         explanation: "Correta letra A: conferir fluidos, luzes, calibragem com estepe e itens obrigatórios evita pane e sinistro. A inspeção pré-viagem confere fluidos, pneus, iluminação e itens de emergência, reduzindo o risco de pane. Antes de viagem longa com o carro carregado, o motorista quer evitar pane na rodovia.",
         detailedExplanation: "A manutenção preventiva antes de viagens envolve a verificação dos níveis de fluidos (óleo, arrefecimento, freio), sistema de iluminação, sinalização, equipamentos obrigatórios e calibragem correta dos pneus (incluindo o estepe).",
@@ -892,8 +901,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qe72",
         category: "legislacao",
-        statement: "Em rodovia de pista dupla rural sem sinalização, automóveis, camionetas e motos têm máxima de 110 km/h. Em rodovia rural de pista dupla, sem placa de velocidade, segue um carro de passeio. Qual é a máxima permitida para esse carro?",
-        options: ["Cento e dez por hora, máxima do carro, caminhonete e moto em pista dupla rural.","Oitenta por hora, máxima da motocicleta em rodovia de pista dupla.","Cem por hora, máxima prevista para carro em pista simples rural sem sinalização.","Cento e dez por hora, máxima do caminhão nesse mesmo trecho de pista dupla."],
+        statement: "Em rodovia rural de pista dupla, sem placa de velocidade, segue um carro de passeio. Qual é a máxima permitida para esse carro?",
+        options: ["Cento e dez por hora, máxima do carro, caminhonete e moto em pista dupla rural.", "Oitenta por hora, máxima da motocicleta em rodovia de pista dupla.", "Cem por hora, máxima prevista para carro em pista simples rural sem sinalização.", "Cento e dez por hora, máxima do caminhão nesse mesmo trecho de pista dupla."],
         correctIndex: 0,
         explanation: "Correta letra A: sem placa, carro em pista dupla rural vai a cento e dez por hora, art. 61, CTB.",
         detailedExplanation: "Nas rodovias de pista dupla onde não houver sinalização regulamentadora, o limite de velocidade é de 110 km/h para automóveis, camionetas, caminhonetes e motocicletas, e de 90 km/h para os demais veículos.",
@@ -1043,7 +1052,8 @@ const QUESTIONS_A: Question[] = [
         detailedExplanation: "Em vias iluminadas à noite, o uso de farol baixo é obrigatório. Circular apenas com as luzes de posição (faroletes) constitui infração média (4 pontos e multa).",
         legalBase: "Art. 250, I, 'a' CTB",
         incidence: "media",
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qe85",
@@ -1055,7 +1065,8 @@ const QUESTIONS_A: Question[] = [
         detailedExplanation: "A obrigatoriedade de acender o farol baixo de dia aplica-se a veículos desprovidos de luz de condução diurna (DRL) quando em rodovias de pista simples situadas fora dos perímetros urbanos.",
         legalBase: "Art. 40, § 2º CTB",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qp16",
@@ -1125,7 +1136,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "q9",
         category: "mecanica",
-        statement: "No freio hidráulico, a pressão do fluido transmite a força do pedal às pastilhas e sapatas, que geram o atrito. Na revisão do freio hidráulico, o mecânico mostra pedal, hidrovácuo, discos e tambores. Qual afirmação sobre o sistema está correta?",
+        statement: "Na revisão do freio hidráulico, o mecânico mostra pedal, hidrovácuo, discos e tambores. Qual afirmação sobre o sistema está correta?",
         options: ["O freio de estacionamento usa fluido nas quatro rodas ao mesmo tempo, com igual pressão em cada circuito.", "A frenagem nasce do atrito das pastilhas nos discos ou sapatas nos tambores, pela pressão do fluido.", "O hidrovácuo endurece o pedal para exigir mais força do condutor na frenagem de emergência.", "O fluido de freio só exige troca se houver vazamento grave no cilindro mestre ou na pinça."],
         correctIndex: 1,
         explanation: "Correta letra B: o fluido empurra pastilhas e sapatas contra discos e tambores, gerando atrito e frenagem.",
@@ -1137,13 +1148,14 @@ const QUESTIONS_A: Question[] = [
         id: "q10",
         category: "direcao-defensiva",
         statement: "Em dia claro e pista seca, você segue um carro e quer manter espaço seguro. Qual regra prática define essa distância de seguimento na via?",
-        options: ["Contar quatro segundos entre os veículos, intervalo indicado para pista molhada e noturna.","Contar dois segundos entre o carro da frente e o seu por um mesmo ponto fixo.","Contar três postes de luz como medida exata de espaço em qualquer velocidade.","Manter espaço fixo de dois carros, mesmo com chuva forte sobre a pista."],
+        options: ["Contar quatro segundos entre os veículos, intervalo indicado para pista molhada e noturna.", "Contar dois segundos entre o carro da frente e o seu por um mesmo ponto fixo.", "Contar três segundos entre os veículos, intervalo indicado para pista molhada.", "Manter espaço fixo de dois carros, mesmo com chuva forte sobre a pista."],
         correctIndex: 1,
         explanation: "Correta letra B: contar dois segundos entre o carro da frente e o seu por um ponto fixo garante distância de seguimento segura.",
         detailedExplanation: "A regra dos dois segundos é uma técnica prática de direção defensiva para calcular a distância de seguimento em condições normais de pista e tempo.",
         tip: "Normal = 2s · Chuva = 4s",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "q11",
@@ -1164,13 +1176,14 @@ const QUESTIONS_A: Question[] = [
         id: "q12",
         category: "infracoes",
         statement: "De madrugada, em via arterial com semáforo, o condutor avança o foco vermelho alegando razões de segurança. Como essa conduta é classificada?",
-        options: ["Infração gravíssima, com penalidade de multa e sete pontos na CNH, sem exceção por motivo pessoal.","Infração grave, com multa e cinco pontos no prontuário do condutor.","Infração média, com multa e quatro pontos, convertida em advertência na primeira vez.","Infração gravíssima, com multa multiplicada por três e suspensão direta do direito de dirigir."],
+        options: ["Infração gravíssima, com penalidade de multa e sete pontos na CNH, sem exceção por motivo pessoal.", "Infração grave, com multa e cinco pontos no prontuário do condutor.", "Infração gravíssima, com multa simples e sete pontos, com suspensão do direito de dirigir por doze meses.", "Infração gravíssima, com multa multiplicada por três e suspensão direta do direito de dirigir."],
         correctIndex: 0,
         explanation: "Correta letra A: avançar o sinal vermelho do semáforo é infração gravíssima com 7 pontos na CNH, nos termos do art. 208 do CTB. Avançar o sinal vermelho é vedado em qualquer horário, e motivos pessoais de segurança não afastam a autuação.",
         detailedExplanation: "Avançar o sinal vermelho do semáforo ou o de parada obrigatória é infração GRAVÍSSIMA (7 pontos e multa de R$ 293,47). Salvo em locais onde haja sinalização permissiva expressa (como livre conversão à direita regulamentada), o CTB não isenta a infração por motivo de horário.",
         legalBase: "Art. 208 do CTB",
         incidence: "alta",
-        difficulty: 3
+        difficulty: 3,
+        trap: true
     },
     {
         id: "q13",
@@ -1296,7 +1309,7 @@ const QUESTIONS_A: Question[] = [
         id: "q25",
         category: "prioridade",
         statement: "Veículos de emergência (como ambulâncias e viaturas policiais) possuem prerrogativa de livre circulação e estacionamento. Em qual condição essa prioridade é garantida?",
-        options: ["Apenas quando estiverem identificados, pois a identificação visual dispensa a comprovação do serviço de urgência.", "Apenas quando estiverem em efetivo serviço de urgência, com alarme sonoro e iluminação vermelha acionados.", "Somente quando precedidos de batedores, pois são eles que asseguram a prioridade de passagem no trajeto.", "Somente quando transitarem em faixa exclusiva de transporte público, pois essa faixa confere livre circulação."],
+        options: ["Apenas quando estiverem identificados, pois a identificação visual dispensa a comprovação do serviço de urgência.", "Apenas quando estiverem em efetivo serviço de urgência, com alarme sonoro e iluminação vermelha acionados.", "Somente quando precedidos de batedores, pois são eles que asseguram a prioridade de passagem no trajeto.", "Apenas quando estiverem com os dispositivos acionados, mesmo fora de serviço de urgência."],
         correctIndex: 1,
         explanation: "Correta letra B: a prioridade e a livre circulação só se aplicam em efetivo serviço de urgência e com os alarmes (sonoro e luminoso) devidamente acionados, conforme o art. 29, VII do CTB. A prioridade dos veículos de emergência depende da identificação e da situação de urgência.",
         detailedExplanation: "A iluminação vermelha e a sirene indicam aos demais condutores que o veículo está em prestação de socorro urgente. Sem estes sinais ligados, o veículo deve respeitar todas as regras gerais de trânsito.",
@@ -1322,7 +1335,7 @@ const QUESTIONS_A: Question[] = [
         id: "p2",
         category: "placas",
         statement: "Diante da placa de regulamentação R-2, qual deve ser a atitude do condutor?",
-        options: ["Parar obrigatoriamente o veículo, de forma idêntica à placa R-1, antes de entrar no cruzamento.", "Reduzir a velocidade, ceder a passagem aos veículos que transitam pela via preferencial e prosseguir com segurança.", "Ceder a passagem apenas aos veículos que chegam pela direita, aplicando a regra do cruzamento não sinalizado, sem parar.", "Manter a marcha e ceder passagem somente aos veículos de emergência com sirene e giro-flex acionados."],
+        options: ["Parar obrigatoriamente o veículo, de forma idêntica à placa R-1, antes de entrar no cruzamento.", "Reduzir a velocidade, ceder a passagem aos veículos que transitam pela via preferencial e prosseguir com segurança.", "Ceder a passagem apenas aos veículos que chegam pela direita, aplicando a regra do cruzamento não sinalizado, sem parar.", "Seguir sem reduzir a velocidade, pois a placa apenas informa que há um cruzamento à frente."],
         correctIndex: 1,
         explanation: "Correta letra B: bora entender — R-2 é \"Dê a Preferência\": reduza e deixe os carros da via preferencial passar. Você não precisa parar igual à R-1 (\"Pare\"), mas só segue quando estiver livre. A pegadinha é achar que, como não manda parar, pode seguir sem olhar. A placa R-2 impõe redução de velocidade e cedência de passagem aos veículos da via preferencial no cruzamento adiante, sem parar totalmente.",
         detailedExplanation: "R-1 = parada total, obrigatória. R-2 = reduz e cede; para só se precisar para dar passagem. E atenção: \"dê preferência\" não é \"sigo primeiro\".",
@@ -1330,14 +1343,14 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Confundir R-2 (Dê a preferência) com R-1 (Parada Obrigatória).",
         incidence: "altissima",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         placa: "R-2"
     },
     {
         id: "p3",
         category: "placas",
         statement: "Qual é a diferença entre parada e estacionamento imposta por essa placa?",
-        options: ["Proíbe qualquer imobilização, inclusive parada rápida para embarque de passageiro.","Proíbe estacionar, mas permite parada breve para embarque e desembarque.","Exige a parada total do veículo antes de prosseguir, como exigido pela placa R-1.","Admite a parada e o estacionamento apenas dos veículos de portadores de deficiência devidamente identificados."],
+        options: ["Proíbe qualquer imobilização, inclusive parada rápida para embarque de passageiro.", "Proíbe estacionar, mas permite parada breve para embarque e desembarque.", "Proíbe apenas a parada breve, permitindo o estacionamento por tempo indeterminado.", "Permite estacionar por até 15 minutos, desde que o condutor permaneça no veículo."],
         correctIndex: 1,
         explanation: "Correta letra B: R-6a proíbe estacionar, mas admite parada rápida; estacionar ali é infração média.",
         detailedExplanation: "A placa R-6a proíbe ESTACIONAR (deixar o carro parado por tempo superior ao necessário para embarque/desembarque). Permite-se a parada breve estritamente para entrada ou saída de passageiros. Estacionar em local proibido por sinalização é infração média (4 pontos e remoção do veículo).",
@@ -1345,14 +1358,15 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente confunde com a R-6b, que proíbe parar e estacionar, mas essa só proíbe ESTACIONAR.",
         tip: "Placa com E cortado por uma tarja = Proibido Estacionar (parada rápida permitida).",
         incidence: "altissima",
-        difficulty: 1,
+        difficulty: 2,
+        trap: true,
         placa: "R-6a"
     },
     {
         id: "p4",
         category: "placas",
         statement: "Em via urbana há um trecho com a placa R-6a e outro com a R-6b. Se a R-6a proíbe estacionar, o que a R-6b indica?",
-        options: ["A mesma regra da R-6a, proibindo o estacionamento por tempo prolongado.","Estacionamento regulamentado, permitido nas condições indicadas na placa e na informação complementar.","Proibição de parar e estacionar, inclusive para embarque rápido.","Proibição válida somente para caminhões e ônibus, liberando os carros de passeio."],
+        options: ["A mesma regra da R-6a, proibindo o estacionamento por tempo prolongado.", "Estacionamento regulamentado, permitido nas condições indicadas na placa e na informação complementar.", "Proibição de parar e estacionar, inclusive para embarque rápido.", "Estacionamento permitido apenas para embarque e desembarque de passageiros, sem permanência."],
         correctIndex: 1,
         explanation: "Correta letra B: a R-6b é a placa de Estacionamento Regulamentado — ela não proíbe, mas disciplina o estacionamento conforme as condições da própria placa e da informação complementar (tempo, horário, veículos autorizados). A proibição de estacionar é a R-6a; a proibição de parar e estacionar é a R-6c (art. 181, XVII, XVIII e XIX do CTB).",
         detailedExplanation: "Na R-6b aparece a letra “E” (de estacionamento), e a placa pode vir acompanhada de informação complementar, como tempo de permanência ou veículos autorizados. Estacionar em desacordo com essas condições é infração grave (art. 181, XVII). Não confunda com a R-6a (proibido estacionar, com uma faixa diagonal) nem com a R-6c (proibido parar e estacionar, com um X).",
@@ -1361,6 +1375,7 @@ const QUESTIONS_A: Question[] = [
         tip: "R-6a proíbe estacionar; R-6b regulamenta o estacionamento; R-6c proíbe parar e estacionar.",
         incidence: "alta",
         difficulty: 2,
+        trap: true,
         placa: "R-6b"
     },
     {
@@ -1410,12 +1425,12 @@ const QUESTIONS_A: Question[] = [
         id: "p8",
         category: "placas",
         statement: "Em via junto à escola, em horário de entrada, o condutor vê placa A-33a. Diante de crianças na calçada, qual é a conduta defensiva correta?",
-        options: ["Manter a velocidade, pois a placa amarela só informa que há escola por perto.", "Reduzir, redobrar atenção e ficar pronto para parar diante de criança.", "Entender a via como fechada para carros em todo período de aula e desviar.", "Parar sempre o veículo, mesmo sem nenhum pedestre na faixa ou calçada."],
+        options: ["Manter a velocidade, pois a placa amarela só informa que há escola por perto.", "Reduzir, redobrar atenção e ficar pronto para parar diante de criança.", "Buzinar ao se aproximar da escola para alertar as crianças e manter a velocidade.", "Parar sempre o veículo, mesmo sem nenhum pedestre na faixa ou calçada."],
         correctIndex: 1,
         explanation: "Correta letra B: A-33a alerta área escolar; crianças são imprevisíveis, reduza e prepare-se para parar. A placa A-33a de área escolar exige redução de velocidade e prontidão para parar diante de criança.",
         detailedExplanation: "A placa A-33a alerta sobre 'Área escolar'. Devido ao comportamento imprevisível de crianças, a atitude defensiva exige redução imediata da velocidade, atenção redobrada e prontidão para parar o veículo a qualquer momento.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         placa: "A-33a",
         image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-area-escolar-A-33a.png"
     },
@@ -1423,38 +1438,40 @@ const QUESTIONS_A: Question[] = [
         id: "p9",
         category: "placas",
         statement: "A placa R-25d restringe conversões na interseção urbana, impondo ordem cujo descumprimento caracteriza infração de trânsito. Em interseção urbana, o condutor vê a placa R-25d. O que essa regulamentação impõe naquele ponto?",
-        options: ["Parar o veículo no local, podendo depois converter à direita ou à esquerda.", "Seguir em frente ou virar à direita, sendo proibido conversões para a esquerda.", "Não ultrapassar no trecho, podendo apenas mudar de faixa se preciso.", "Não estacionar no trecho, ficando liberada qualquer conversão na interseção."],
+        options: ["Parar o veículo no local, podendo depois converter à direita ou à esquerda.", "Seguir em frente ou virar à direita, sendo proibido conversões para a esquerda.", "Seguir em frente ou virar à esquerda, sendo proibida a conversão à direita.", "Virar à direita ou à esquerda, sendo proibido seguir em frente."],
         correctIndex: 1,
         explanation: "Correta letra B: a placa R-25d indica sentido obrigatório de seguir em frente ou à direita.",
         detailedExplanation: "A R-25d é uma placa de sentido obrigatório: impõe seguir em frente ou virar à direita no ponto. A única conversão proibida é a da esquerda.",
         tip: "R-25d = em frente ou à direita; conversão à esquerda, proibida.",
         incidence: "media",
-        difficulty: 2,
+        difficulty: 3,
+        trap: true,
         placa: "R-25d"
     },
     {
         id: "p10",
         category: "placas",
         statement: "Em bairro comercial, o condutor vê placa azul com símbolo de hospital. O que essa sinalização vertical informa?",
-        options: ["Posto de combustível à frente, como serviço auxiliar de apoio na rodovia.","Hospital próximo, como placa de indicação apenas informativa, sem impor conduta.","Via bloqueada por emergência do hospital, exigindo desvio imediato do trajeto.","Parada obrigatória à frente, com dever de imobilizar o veículo antes do cruzamento."],
+        options: ["Posto de combustível à frente, como serviço auxiliar de apoio na rodovia.", "Hospital próximo, como placa de indicação apenas informativa, sem impor conduta.", "Pronto-socorro à frente, com atendimento médico de urgência.", "Telefone de emergência disponível nas proximidades."],
         correctIndex: 1,
         explanation: "Correta letra B: placa azul de indicação/serviço auxiliar informa serviço próximo, sem criar proibição ou obrigação.",
         detailedExplanation: "Placas com fundo azul identificando serviços (como hospitais, postos de combustível e pronto-socorro) pertencem ao grupo das Placas de Indicação / Serviços Auxiliares. Elas têm caráter informativo e não impõem proibições nem obrigações diretas.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         placa: "I-Hospital"
     },
     {
         id: "q26",
         category: "legislacao",
         statement: "Candidato quer habilitação nas categorias A e B para moto e carro. Quais são idade mínima e exigências para obter a permissão?",
-        options: ["Dezesseis anos, desde que emancipado e com autorização dos pais em cartório.","Dezoito anos, dispensado saber ler e escrever por possuir diploma do ensino médio.","Dezoito anos, saber ler e escrever, ter documento e CPF e passar nos exames.","Vinte e um anos, idade mínima única exigida para todas as categorias."],
+        options: ["Dezesseis anos, desde que emancipado e com autorização dos pais em cartório.", "Dezoito anos, dispensado saber ler e escrever por possuir diploma do ensino médio.", "Dezoito anos, saber ler e escrever, ter documento e CPF e passar nos exames.", "Vinte e um anos, idade mínima única exigida para todas as categorias."],
         correctIndex: 2,
         explanation: "Correta letra C: para A e B, dezoito anos, saber ler e escrever, RG e CPF e ser penalmente imputável, nos termos do art. 140 do CTB. Os requisitos de habilitação nas categorias A e B são os mesmos quanto à idade e à capacidade de ler e escrever.",
         detailedExplanation: "Para a obtenção da Permissão para Dirigir (PPD), o art. 140 do CTB exige que o candidato seja penalmente imputável (ter 18 anos completos), saiba ler e escrever e possua Carteira de Identidade (RG) e CPF.",
         legalBase: "Art. 140 do CTB",
         incidence: "alta",
-        difficulty: 1,
+        difficulty: 2,
+        trap: true,
         group: "req-primeira-habilitacao"
     },
     {
@@ -1508,7 +1525,8 @@ const QUESTIONS_A: Question[] = [
         detailedExplanation: "São documentos de porte obrigatório para a condução de veículo automotor a Carteira Nacional de Habilitação (CNH) ou Permissão para Dirigir (PPD) e o Certificado de Registro e Licenciamento do Veículo (CRLV). Ambos têm validade jurídica no formato digital via aplicativo oficial.",
         legalBase: "Art. 159 e Art. 232 do CTB",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2,
+        trap: true
     },
     {
         id: "q33",
@@ -1528,30 +1546,32 @@ const QUESTIONS_A: Question[] = [
         id: "q34",
         category: "infracoes",
         statement: "Dois condutores disputam arrancada brusca (racha) em avenida movimentada, colocando pedestres e demais veículos em risco. Essa conduta configura:",
-        options: ["Infração média, punida com multa e registro de 4 pontos na CNH, sem suspensão do direito de dirigir.", "Infração grave, punida com multa e registro de 5 pontos na CNH, com retenção do veículo no local.", "Infração gravíssima com multa multiplicada por 10, suspensão da CNH e crime de trânsito.", "Infração leve, com multa e três pontos na CNH do condutor, sem qualquer medida administrativa."],
+        options: ["Infração média, punida com multa e registro de 4 pontos na CNH, sem suspensão do direito de dirigir.", "Infração gravíssima, com multa multiplicada por cinco, suspensão do direito de dirigir e remoção do veículo.", "Infração gravíssima com multa multiplicada por 10, suspensão da CNH e crime de trânsito.", "Infração leve, com multa e três pontos na CNH do condutor, sem qualquer medida administrativa."],
         correctIndex: 2,
         explanation: "Correta letra C: disputar corrida ('racha') é infração gravíssima x10, suspensão da CNH, recolhimento do documento e crime de trânsito (arts. 173 e 308 do CTB). O racha é conduta de risco que expõe a vida de terceiros em via movimentada.",
         detailedExplanation: "Disputar corrida por espírito de emulação ('racha') é infração GRAVÍSSIMA, com multa multiplicada por 10, suspensão do direito de dirigir, apreensão/recolhimento do documento. Além da sanção administrativa, configura crime de trânsito capitulado no art. 308 do CTB.",
         legalBase: "Arts. 173 e 308 do CTB",
         incidence: "media",
-        difficulty: 1
+        difficulty: 2,
+        trap: true
     },
     {
         id: "q35",
         category: "direcao-defensiva",
         statement: "Como são chamadas as regiões laterais que não aparecem nos retrovisores?",
-        options: ["Pontos cegos, delimitados pelas colunas do veículo e que exigem olhar por cima do ombro.","Distância lateral, mantida entre a lateral do veículo e o bordo da pista.","Ponto morto do câmbio, que desconecta o motor das rodas motrizes.","Distância de reação, percorrida entre a percepção do perigo e o acionamento do freio."],
+        options: ["Pontos cegos, delimitados pelas colunas do veículo e que exigem olhar por cima do ombro.", "Ponto morto, região atrás do veículo coberta apenas pelo retrovisor interno.", "Ângulo de visão, faixa lateral visível somente com os faróis altos acesos.", "Distância de reação, trecho percorrido entre ver o perigo e pisar no freio."],
         correctIndex: 0,
         explanation: "Correta letra A: pontos cegos são áreas do entorno do veículo não cobertas pelo campo de visão dos retrovisores. Os retrovisores cobrem apenas parte do entorno do veículo, e o olhar complementar é essencial.",
         detailedExplanation: "Pontos cegos são as zonas de visibilidade bloqueada pelas colunas do veículo ou fora do alcance do ângulo refletido pelos espelhos retrovisores. Para mitigá-los, o motorista defensivo deve regular corretamente os espelhos e movimentar a cabeça / olhar rapidamente sobre o ombro antes de realizar deslocamentos laterais.",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2,
+        trap: true
     },
     {
         id: "q36",
         category: "direcao-defensiva",
         statement: "Em descidas longas, o uso contínuo do freio de serviço superaquece o sistema e reduz a eficiência da frenagem. Condutor inicia descida de serra longa e íngreme e precisa preservar os freios para não perder a eficiência da frenagem. A forma segura de descer é:",
-        options: ["Descer em ponto morto, acionando o freio de serviço em intervalos periódicos.","Manter a velocidade máxima indicada pela placa, pois o limite autorizado já comporta a descida.","Descer engrenado em marcha reduzida, utilizando o freio-motor para segurar o veículo.","Manter o pé sobre o pedal de freio durante toda a extensão da descida."],
+        options: ["Descer em ponto morto, acionando o freio de serviço em intervalos periódicos.", "Manter a velocidade máxima indicada pela placa, pois o limite autorizado já comporta a descida.", "Descer engrenado em marcha reduzida, utilizando o freio-motor para segurar o veículo.", "Manter o pé sobre o pedal de freio durante toda a extensão da descida."],
         correctIndex: 2,
         explanation: "Correta letra C: no declive acentuado deve-se utilizar a marcha reduzida (freio-motor) para evitar o superaquecimento dos freios.",
         detailedExplanation: "Ao trafegar em trecho de declive acentuado, o veículo deve transitar engrenado em marcha compatível (reduzida). O efeito do freio-motor evita o uso excessivo e contínuo do freio de serviço, prevenindo o superaquecimento das pastilhas/lonas e a perda de eficiência (fading). Transitar desengrenado em declive é infração média (art. 231, IX do CTB).",
@@ -1559,42 +1579,43 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Acreditar que descer em ponto morto ('banguela') economiza combustível ou é seguro.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         group: "freio-motor-declive"
     },
     {
         id: "q37",
         category: "direcao-defensiva",
         statement: "Condutor trafega por rodovia de pista dupla e decide ultrapassar o veículo à frente com segurança, sem surpreender os demais usuários. Antes de sair da faixa, deve:",
-        options: ["Transpor para a esquerda após breve toque de buzina, sem usar a seta, para não assustar o condutor da frente.", "Conferir a visibilidade, sinalizar com a seta, verificar retrovisores e o ponto cego.", "Acelerar primeiro e sinalizar apenas ao retornar para a faixa de origem, depois de concluída a ultrapassagem.", "Aguardar o veículo da frente parar no acostamento para então ultrapassar com segurança e sem surpresas."],
+        options: ["Transpor para a esquerda após breve toque de buzina, sem usar a seta, para não assustar o condutor da frente.", "Conferir a visibilidade, sinalizar com a seta, verificar retrovisores e o ponto cego.", "Acelerar primeiro e sinalizar apenas ao retornar para a faixa de origem, depois de concluída a ultrapassagem.", "Acelerar e mudar de faixa ao mesmo tempo, sinalizando só depois de já estar na faixa da esquerda."],
         correctIndex: 1,
         explanation: "Correta letra B: a ultrapassagem exige checagem de espaço, retrovisores, sinalização por luz indicadora de direção e ponto cego. A ultrapassagem segura começa muito antes da mudança de faixa, com planejamento e sinalização.",
         detailedExplanation: "A ultrapassagem é uma das manobras de maior risco no trânsito. O condutor defensivo deve certificar-se de que a pista está livre, conferir o retrovisor e ponto cego, acionar a seta antecedente para indicar a intenção, realizar a manobra com margem segura e sinalizar o retorno à faixa de origem.",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "q38",
         category: "direcao-defensiva",
         statement: "Condutor pretende ultrapassar em rodovia e observa a sinalização e o traçado da via para saber se a manobra é permitida. A ultrapassagem é proibida em:",
-        options: ["Reta com faixa tracejada e ampla visibilidade para ambos os sentidos da via.", "Ponte, viaduto, túnel, curva, aclive sem visibilidade e local com faixa contínua.", "Qualquer rodovia federal, independentemente da sinalização horizontal existente.", "Período diurno, sempre que o fluxo do sentido contrário estiver intenso."],
+        options: ["Reta com faixa tracejada e ampla visibilidade para ambos os sentidos da via.", "Ponte, viaduto, túnel, curva, aclive sem visibilidade e local com faixa contínua.", "Curva suave com faixa tracejada e visibilidade total para os dois sentidos da via.", "Aclive com faixa tracejada e visibilidade plena do sentido contrário."],
         correctIndex: 1,
         explanation: "Correta letra B: o art. 203 do CTB veda expressamente a ultrapassagem em curvas, aclives sem visibilidade, pontes, viadutos, túneis e faixas contínuas. A ultrapassagem depende do traçado e da sinalização, e certos locais a vedam por segurança do tráfego.",
         detailedExplanation: "É vedado ultrapassar nos trechos de vias com pista única e duplo sentido de circulação onde haja linha dupla ou simples contínua amarela, bem como nas curvas, aclives sem visibilidade, pontes, viadutos, túneis, travessias de pedestres e interseções. Trata-se de infração GRAVÍSSIMA multiplicada por 5.",
         legalBase: "Art. 203 do CTB",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "q39",
         category: "primeiros-socorros",
-        statement: "Após queda de motocicleta, a vítima apresenta deformidade no braço com suspeita de fratura e aguarda o resgate no local. A conduta correta é:",
-        options: ["Tentar recolocar o osso na posição original para aliviar a dor da vítima antes da chegada do resgate.", "Imobilizar o membro na posição encontrada, sem movimentar, aguardando o socorro.", "Movimentar o braço em várias direções para avaliar a extensão da fratura e a resposta da vítima.", "Massagear a região lesionada para estimular a circulação do membro e reduzir o inchaço local."],
+        statement: "Após queda de motocicleta, a vítima apresenta deformidade no braço com suspeita de fratura e já está com uma tala improvisada. Aguardando o resgate no local, a conduta correta é:",
+        options: ["Tentar recolocar o osso na posição original para aliviar a dor da vítima antes da chegada do resgate.", "Imobilizar o membro na posição encontrada, sem movimentar e sem retirar a tala, aguardando o socorro.", "Retirar a tala e fazer uma compressa fria diretamente sobre a fratura para diminuir o inchaço.", "Movimentar o braço devagar para testar se a fratura ainda dói antes de decidir o que fazer."],
         correctIndex: 1,
         explanation: "Correta letra B: em suspeita de fratura, o membro deve ser imobilizado na posição em que se encontra, sem manobras de redução.",
         detailedExplanation: "Diante de fraturas expostas ou fechadas, o socorrista leigo nunca deve tentar alinhar, tracionar ou reduzir o osso fraturado. O membro deve ser mantido imóvel e apoiado/fixado na posição encontrada até a chegada do atendimento pré-hospitalar especializado para evitar lesões musculares ou vasculares adicionais.",
         incidence: "media",
-        difficulty: 2
+        difficulty: 3,
+        trap: true
     },
     {
         id: "q41",
@@ -1611,7 +1632,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "q42",
         category: "primeiros-socorros",
-        statement: "Na parada cardiorrespiratória, cada minuto sem compressões reduz muito as chances de sobrevivência da vítima. Condutor encontra vítima inconsciente, sem respiração espontânea, caída na pista após atropelamento e sem socorro no local. A conduta imediata é:",
+        statement: "Condutor encontra vítima inconsciente, sem respiração espontânea, caída na pista após atropelamento e sem socorro no local. A conduta imediata é:",
         options: ["Aguardar passivamente a chegada do resgate, sem tocar na vítima.","Iniciar compressões torácicas da RCP no centro do peito, de 100 a 120 por minuto.","Colocar a vítima em posição de segurança lateral, na expectativa de que respire sozinha.","Sacudir vigorosamente os ombros da vítima até ela recobrar a consciência."],
         correctIndex: 1,
         explanation: "Correta letra B: em parada cardiorrespiratória (vítima inconsciente e sem respirar), deve-se iniciar imediatamente a RCP com compressões torácicas continuas.",
@@ -1635,12 +1656,12 @@ const QUESTIONS_A: Question[] = [
         id: "q45",
         category: "mecanica",
         statement: "O intervalo correto para conferir a pressão é:",
-        options: ["Uma vez por ano, junto com a troca de óleo programada do motor.", "A cada 15 dias e antes de viagens longas, sempre com os pneus frios.", "Somente quando o veículo começar a puxar para um dos lados.", "Apenas antes de percorrer trajeto em rodovia pavimentada."],
+        options: ["Uma vez por mês, sempre com os pneus quentes, logo após rodar na rodovia.", "A cada 15 dias e antes de viagens longas, sempre com os pneus frios.", "Somente quando o veículo começar a puxar para um dos lados ou vibrar o volante em velocidade.", "A cada 30 dias, somente com o veículo carregado e os pneus ainda quentes após a viagem."],
         correctIndex: 1,
         explanation: "Correta letra B: a calibragem dos pneus deve ser realizada quinzenalmente e antes de viagens, sempre com os pneus frios. A pressão dos pneus varia com o tempo e o uso, e a calibragem errada causa desgaste irregular e maior consumo. Condutor percebe desgaste irregular e aumento do consumo e suspeita de pneus descalibrados antes de viajar.",
         detailedExplanation: "A verificação e calibragem da pressão dos pneus deve ocorrer quinzenalmente e obrigatoriamente antes de viagens longas, seguindo as especificações do fabricante no manual do proprietário. A medição deve ser feita com os pneus frios (com rodagem inferior a 3 km), pois o aquecimento expande o ar interno e altera a medição correta da pressão.",
         incidence: "media",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "q46",
@@ -1658,12 +1679,12 @@ const QUESTIONS_A: Question[] = [
         id: "q47",
         category: "mecanica",
         statement: "Condutor deseja verificar o nível de óleo do motor pela vareta antes de viagem longa, sem cometer erro de leitura. As condições ideais são:",
-        options: ["Motor quente e em funcionamento, logo após desligar por alguns segundos.", "Veículo em superfície plana e motor frio ou desligado há alguns minutos.", "Somente em oficina especializada, durante a troca programada do óleo.", "Uma vez por ano, durante a revisão geral do veículo."],
+        options: ["Motor quente e em funcionamento, logo após desligar por alguns segundos.", "Veículo em superfície plana e motor frio ou desligado há alguns minutos.", "Somente em oficina especializada, durante a troca programada do óleo.", "Com o veículo em aclive e o motor em marcha lenta, para o óleo circular antes da leitura."],
         correctIndex: 1,
         explanation: "Correta letra B: Correta a alternativa B, pois terreno plano e motor frio garantem leitura fiel da vareta.",
         detailedExplanation: "Pra ver o nível de óleo do motor, você usa a vareta medidora. Primeiro, pare o carro em um lugar plano, desligue o motor e espere alguns minutinhos pra o óleo descer pro cárter. Depois, retire a vareta, limpe, coloque de volta e tire de novo pra checar se tá entre as marcas de mínimo e máximo.",
         incidence: "baixa",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "q48",
@@ -1705,25 +1726,28 @@ const QUESTIONS_A: Question[] = [
         id: "q52",
         category: "infracoes",
         statement: "Radar registra veículo a 95 km/h em via com limite de 60 km/h, ou seja, mais de 50% acima do permitido. Essa conduta configura infração:",
-        options: ["Média, punida com multa simples e registro de 4 pontos na CNH, sem suspensão do direito de dirigir.", "Grave, punida com multa e registro de 5 pontos na CNH, com retenção do veículo até a regularização.", "Gravíssima, punida com multa multiplicada por 3, 7 pontos e suspensão do direito de dirigir.", "Leve, punida com advertência por escrito do órgão autuador, por se tratar de excesso de pequeno porte."],
+        options: ["Média, punida com multa simples e registro de 4 pontos na CNH, sem suspensão do direito de dirigir.", "Grave, punida com multa e registro de 5 pontos na CNH, com retenção do veículo até a regularização.", "Gravíssima, punida com multa multiplicada por 3, 7 pontos e suspensão do direito de dirigir.", "Gravíssima, com multa simples e sete pontos no prontuário, sem suspensão do direito de dirigir."],
         correctIndex: 2,
         explanation: "Correta letra C: exceder a velocidade máxima em mais de 50% configura infração gravíssima, com multa multiplicada por três e suspensão do direito de dirigir (art. 218, III, do CTB).",
         detailedExplanation: "O art. 218 do CTB estabelece três faixas: até 20% acima do limite = média; mais de 20% até 50% = grave; acima de 50% = gravíssima, com multa multiplicada por três e suspensão do direito de dirigir. Neste caso, o enunciado informa que o excesso supera 50%.",
         legalBase: "Art. 218, III do CTB",
         incidence: "alta",
-        difficulty: 2
+        difficulty: 3,
+        trap: true
     },
     {
         id: "q53",
         category: "direcao-defensiva",
         statement: "Condutor de carro com luz de rodagem diurna (DRL) trafega de dia por rodovia de pista simples fora do perímetro urbano e tem dúvida sobre o farol. Nesse caso, o uso da iluminação é:",
-        options: ["Proibido durante o dia, pois consome energia e ofusca os demais condutores da via.", "Obrigatório manter a iluminação acesa, admitindo-se a DRL no lugar do farol baixo quando o veículo dispõe do equipamento.", "Opcional durante o dia, ficando inteiramente a critério do condutor em qualquer rodovia.", "Exigido apenas em túnel iluminado ou sob chuva, neblina ou cerração, sem obrigação em dia claro."],
+        options: ["Obrigatório apenas à noite, sendo o uso diurno restrito a túneis e trechos com neblina.", "Obrigatório manter a iluminação acesa, admitindo-se a DRL no lugar do farol baixo quando o veículo dispõe do equipamento.", "Opcional durante o dia, ficando inteiramente a critério do condutor em qualquer rodovia.", "Exigido apenas em túnel iluminado ou sob chuva, neblina ou cerração, sem obrigação em dia claro."],
         correctIndex: 1,
         explanation: "Correta letra B: em rodovia de pista simples fora do perímetro urbano, a iluminação do veículo deve estar acesa também de dia. Quem não tem DRL precisa manter o farol baixo aceso (art. 250, I, “e”, do CTB); quem tem o equipamento pode usar a própria luz de rodagem diurna, que já deixa o carro visível.",
         detailedExplanation: "Desde a Lei 13.290/2016, é regra ter o farol baixo aceso em rodovias, mesmo com boa visibilidade. Isso ajuda outros motoristas a verem o carro, diminuindo o risco de sinistros. A luz de condução diurna (DRL) pode ser usada no lugar do farol baixo, já que serve pra deixar o veículo mais visível. Nas vias urbanas, essa regra não vale, a não ser em túneis ou em situações de chuva, neblina ou cerração.",
         legalBase: "Art. 40, §2º e Art. 250, I, “e” do CTB",
         incidence: "media",
-        difficulty: 2
+        difficulty: 3,
+        group: "iluminacao-veiculo",
+        trap: true
     },
     {
         id: "q54",
@@ -1735,12 +1759,13 @@ const QUESTIONS_A: Question[] = [
         detailedExplanation: "A PPD (Permissão para Dirigir) é um documento temporário que o candidato recebe após passar nos exames. Durante 1 ano, o motorista deve ficar na linha: sem infrações graves ou gravíssimas e sem repetir infrações médias. Se seguir as regras, a PPD se transforma na CNH definitiva, mas se vacilar, pode perder a permissão e ter que começar tudo de novo.",
         legalBase: "Art. 148, §2º do CTB",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2,
+        trap: true
     },
     {
         id: "qp01",
         category: "direcao-defensiva",
-        statement: "Em chuva forte e neblina, mantêm-se acesos o farol baixo ou a luz de posição, vedado o uso do pisca-alerta em movimento. Condutor enfrenta chuva forte e neblina densa em rodovia, com visibilidade muito reduzida e pista escorregadia. Nesse caso, deve:",
+        statement: "Condutor enfrenta chuva forte e neblina densa em rodovia, com visibilidade muito reduzida e pista escorregadia. Nesse caso, deve:",
         options: ["Manter as luzes de posição apagadas e ligar o pisca-alerta com o veículo em movimento.", "Ligar o farol alto para tentar melhorar a visibilidade diante do veículo.", "Manter acesos o farol baixo ou a luz de posição, sem usar pisca-alerta em movimento.", "Acionar o pisca-alerta e passar a trafegar pelo acostamento da rodovia."],
         correctIndex: 2,
         explanation: "Correta letra C: bora entender — em chuva forte e neblina, ligue o farol baixo (ou a luz de posição) e siga andando. Pisca-alerta com o carro em movimento é proibido (art. 40 do CTB): quem vem atrás acha que você parou. Farol alto na neblina só reflete a luz e cega mais.",
@@ -1750,7 +1775,8 @@ const QUESTIONS_A: Question[] = [
         tip: "Neblina = Farol baixo. Pisca-alerta NUNCA em movimento.",
         incidence: "altissima",
         trap: true,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qp02",
@@ -1784,7 +1810,7 @@ const QUESTIONS_A: Question[] = [
         id: "qp04",
         category: "meio-ambiente",
         statement: "A degradação da camada de ozônio aumenta a radiação ultravioleta que atinge a superfície terrestre. O principal risco à saúde pública decorrente dessa maior exposição é:",
-        options: ["Aumento da temperatura média global em todas as regiões do planeta.","Maior incidência de doenças respiratórias na população urbana.","Aumento dos casos de câncer de pele e de lesões oculares na população.","Aumento da camada de ozônio, que filtra a radiação ultravioleta que atinge o solo."],
+        options: ["Aumento da temperatura média global em todas as regiões do planeta.", "Maior incidência de doenças respiratórias na população urbana.", "Aumento dos casos de câncer de pele e de lesões oculares na população.", "Redução da camada de ozônio, que aumenta a radiação ultravioleta que atinge o solo."],
         correctIndex: 2,
         explanation: "Correta letra C: Correta a alternativa C, pois a maior exposição ao UV eleva casos de câncer de pele e lesões oculares. A camada de ozônio filtra parte da radiação ultravioleta, e sua redução aumenta a exposição.",
         commonMistake: "Muita gente acha que a resposta é sobre o aumento dos raios UV, mas isso é a causa, não a consequência.",
@@ -1903,7 +1929,8 @@ const QUESTIONS_A: Question[] = [
         tip: "Braço reto pro lado = ESQUERDA. Pra cima = DIREITA. Pra baixo = PARAR.",
         incidence: "altissima",
         trap: true,
-        difficulty: 2
+        difficulty: 2,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qp13",
@@ -1917,7 +1944,8 @@ const QUESTIONS_A: Question[] = [
         tip: "Mão pra cima = direita, mesmo com o braço do lado esquerdo.",
         incidence: "alta",
         trap: true,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qp14",
@@ -1995,7 +2023,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qp20",
         category: "mecanica",
-        statement: "Em descida longa, o aquecimento excessivo vaporiza o fluido de freio e o pedal endurece, perdendo eficiência. Em descida longa de serra, o condutor sente cheiro de queimado e o pedal de freio endurecido, com frenagem fraca. Isso indica:",
+        statement: "Em descida longa de serra, o condutor sente cheiro de queimado e o pedal de freio endurecido, com frenagem fraca. Isso indica:",
         options: ["Fluido de freio vencido, devendo o condutor apenas bombear o pedal até recuperar a pressão do sistema.", "Aquecimento do fluido com vapor (fading), devendo reduzir a marcha e usar o freio-motor.", "Desgaste das pastilhas de freio, devendo acionar o freio de estacionamento em movimento para parar.", "Travamento de rolamento, devendo imobilizar o veículo e chamar o reboque naquele ponto da serra."],
         correctIndex: 1,
         explanation: "Correta letra B: Correta a alternativa B, pois fading exige marcha reduzida e freio-motor para preservar os freios.",
@@ -2048,13 +2076,14 @@ const QUESTIONS_A: Question[] = [
         tip: "Pisca-alerta = parado ou perigo. Andando, não.",
         incidence: "altissima",
         trap: true,
-        difficulty: 2
+        difficulty: 2,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qp24",
         category: "mecanica",
         statement: "Qual componente do sistema de transmissão está provavelmente com defeito?",
-        options: ["O sistema de embreagem ou os sincronizadores da caixa de marchas.", "O diferencial e as semiarvores de transmissão das rodas, com folga nos rolamentos do conjunto.", "O cilindro mestre do sistema de freios hidráulicos, com vazamento de fluido na tubulação do veículo.", "O conjunto de amortecedores e molas da suspensão dianteira, com folga nos batentes de borracha."],
+        options: ["O sistema de embreagem ou os sincronizadores da caixa de marchas.", "O diferencial e os semieixos de transmissão, com folga nos rolamentos do conjunto.", "O cilindro mestre do freio, com vazamento de fluido na tubulação.", "O conjunto de amortecedores e molas da suspensão, com folga nos batentes de borracha."],
         correctIndex: 0,
         explanation: "Correta letra A: Correta a alternativa A, pois dentes 'arranhando', dificuldade de engate e ruídos na alavanca indicam desgastes no sistema de embreagem ou nos anéis sincronizadores do câmbio. Sintomas na alavanca do câmbio apontam para falhas no acoplamento entre motor e caixa de marchas. Condutor percebe vibração na alavanca do câmbio e dificuldade para engatar as marchas, com ruído áspero.",
         detailedExplanation: "O sistema de embreagem acopla e desacopla o motor da caixa de marcha. Quando a embreagem está gasta ou desregulada (ou os anéis sincronizadores do câmbio estão danificados), as engrenagens não alinham corretamente, gerando o ruído áspero ('arranhando') e a dificuldade de engate.",
@@ -2062,7 +2091,7 @@ const QUESTIONS_A: Question[] = [
         tip: "Dificuldade de engatar marcha / ruído áspero ao trocar = Embreagem / Sincronizadores.",
         incidence: "media",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "qp25",
@@ -2155,7 +2184,7 @@ const QUESTIONS_A: Question[] = [
         id: "qp31",
         category: "infracoes",
         statement: "Condutor avança o sinal vermelho em cruzamento com faixa de pedestre ocupada, exigindo frenagem brusca de quem atravessa. Essa conduta configura infração:",
-        options: ["Gravíssima com agravante, por expor o pedestre a risco direto de atropelamento.","Grave, em razão da presença de pedestre sobre a faixa de travessia.","Média, em razão do desrespeito à sinalização luminosa do cruzamento.","Grave com agravante, aplicada somente quando houver colisão com o pedestre."],
+        options: ["Gravíssima com agravante, por expor o pedestre a risco direto de atropelamento.", "Gravíssima, com multa simples e sete pontos, sem agravante pelo pedestre sobre a faixa.", "Gravíssima, com multa multiplicada por três e suspensão do direito de dirigir.", "Grave com agravante, aplicada somente quando houver colisão com o pedestre."],
         correctIndex: 0,
         explanation: "Correta letra A: Avançar o sinal vermelho é infração gravíssima (Art. 208 do CTB); com pedestre sobre a faixa, o risco de atropelamento é direto. O avanço do sinal vermelho com pedestres na faixa expõe o usuário vulnerável a risco iminente.",
         detailedExplanation: "Quando o motorista passa no sinal vermelho, ele comete uma infração GRAVÍSSIMA, que gera 7 pontos e multa. Isso é muito sério, principalmente em cruzamentos, onde pode causar sinistros com pedestres. O Código de Trânsito prioriza a segurança dos pedestres, então essa situação é ainda mais grave.",
@@ -2164,7 +2193,7 @@ const QUESTIONS_A: Question[] = [
         tip: "Sinal vermelho = PARE. Cruzamento com pedestre = AÇÃO GRAVÍSSIMA.",
         incidence: "alta",
         trap: true,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "qp33",
@@ -2215,7 +2244,7 @@ const QUESTIONS_A: Question[] = [
         id: "qp36",
         category: "infracoes",
         statement: "Em blitz, o agente aborda três casos: sem CNH, com CNH vencida há 40 dias e com categoria divergente. Sobre habilitação, é correto afirmar:",
-        options: ["Dirigir com CNH vencida há mais de 30 dias é gravíssima com multa multiplicada por 3.", "Dirigir com CNH de categoria divergente é leve, punida com advertência escrita.", "Dirigir sem CNH ou PPD é gravíssima com multa vezes 3, podendo configurar crime.", "Dirigir com CNH de categoria diferente é média, com retenção do veículo."],
+        options: ["Dirigir com CNH vencida há mais de 30 dias é gravíssima com multa multiplicada por 3.", "Dirigir com CNH de categoria divergente é gravíssima com multa multiplicada por três.", "Dirigir sem CNH ou PPD é gravíssima com multa vezes 3, podendo configurar crime.", "Dirigir com CNH de categoria diferente é média, com retenção do veículo."],
         correctIndex: 2,
         explanation: "Correta letra C: Correta a alternativa C, pois o art. 162 do CTB prevê gravíssima vezes 3 para sem CNH; vencida há +30 dias e categoria diferente também são gravíssimas. A blitz aborda situações típicas de habilitação: ausência, vencimento e categoria divergente, com enquadramentos distintos.",
         detailedExplanation: "O art. 162 do CTB fala sobre as infrações de habilitação: (I) dirigir sem CNH ou PPD é GRAVÍSSIMA com multa triplicada e pode ser crime se gerar perigo; (V) dirigir com CNH vencida há mais de 30 dias também é GRAVÍSSIMA; (III) dirigir com CNH de categoria diferente é GRAVÍSSIMA com multa em dobro. A alternativa C é a única totalmente correta.",
@@ -2285,7 +2314,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qp41",
         category: "primeiros-socorros",
-        statement: "Na crise convulsiva, o socorrista leigo não deve conter a vítima nem introduzir objetos em sua boca. Vítima de sinistro tem convulsão com contrações generalizadas e perda de consciência. Como o socorrista deve agir?",
+        statement: "Vítima de sinistro tem convulsão com contrações generalizadas e perda de consciência. Como o socorrista deve agir?",
         options: ["Colocar a mão ou objeto duro na boca da vítima para evitar que ela morda a língua durante as contrações.", "Segurar com força os braços e as pernas da vítima para imobilizá-la durante toda a crise convulsiva.", "Afastar objetos que possam ferir, proteger a cabeça com material macio e aguardar a crise passar sem contê-la.", "Jogar água fria no rosto da vítima para interromper a convulsão imediatamente e evitar possíveis sequelas."],
         correctIndex: 2,
         explanation: "Correta letra C: proteja a cabeça, afaste objetos e nunca contenha os movimentos nem coloque nada na boca.",
@@ -2330,7 +2359,7 @@ const QUESTIONS_A: Question[] = [
         id: "qp44",
         category: "legislacao",
         statement: "O condutor com EAR que atinge a pontuação fixa prevista tem o direito de dirigir suspenso, independentemente da natureza. Condutor com EAR exerce atividade remunerada e atinge alta pontuação. Qual o limite fixo para suspensão do direito de dirigir?",
-        options: ["Limite de 30 pontos para suspensão, seja qual for a natureza das infrações cometidas.", "Não se aplica sistema de pontos ao EAR, cabendo apenas multa isolada.", "Limite fixo de 40 pontos para suspensão, seja qual for a natureza das infrações cometidas.", "Perda do direito de dirigir ao atingir 20 pontos, seja qual for a gravidade das infrações."],
+        options: ["Limite de 30 pontos para suspensão, seja qual for a natureza das infrações cometidas.", "Limite de 40 pontos, mas apenas se não houver infração gravíssima no período.", "Limite fixo de 40 pontos para suspensão, seja qual for a natureza das infrações cometidas.", "Perda do direito de dirigir ao atingir 20 pontos, seja qual for a gravidade das infrações."],
         correctIndex: 2,
         explanation: "Correta letra C: o condutor EAR tem limite fixo de 40 pontos para suspensão, sem variação por gravidade. Art. 261 do CTB.",
         detailedExplanation: "Antes da nova lei, o condutor EAR tinha 40 pontos, enquanto os outros tinham 20. Agora, todos têm limites variáveis, mas o EAR continua com os 40 pontos, independente das infrações. Isso é importante porque a habilitação deles afeta o trabalho e a renda.",
@@ -2340,14 +2369,14 @@ const QUESTIONS_A: Question[] = [
         group: "suspensao-40-pontos",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         group: "suspensao-40-pontos"
     },
     {
         id: "qp45",
         category: "legislacao",
         statement: "Qual o prazo da suspensão e o requisito para reabilitar-se?",
-        options: ["Suspensão de 6 meses a 1 ano, com curso de reciclagem obrigatório para reabilitar-se.", "Suspensão definitiva, com obrigação de reiniciar todo o processo de habilitação.", "Permissão para dirigir normalmente durante o recurso, sem qualquer restrição até o julgamento.", "Suspensão por pontos exige só pagar as multas, sem necessidade de curso para reabilitar-se."],
+        options: ["Suspensão de 6 meses a 1 ano, com curso de reciclagem obrigatório para reabilitar-se.", "Suspensão definitiva, com obrigação de reiniciar todo o processo de habilitação.", "Suspensão de 30 dias a 6 meses, com curso de reciclagem obrigatório para reabilitar-se.", "Suspensão por pontos exige só pagar as multas, sem necessidade de curso para reabilitar-se."],
         correctIndex: 0,
         explanation: "Correta letra A: o art. 261, §1º do CTB fixa a suspensão do direito de dirigir de 6 meses a 1 ano — e de 8 meses a 2 anos em caso de reincidência —, com curso de reciclagem obrigatório para reabilitar-se (art. 268). A suspensão do direito de dirigir por acúmulo de pontos exige a reciclagem e a prova teórica; não basta pagar as multas.",
         detailedExplanation: "Quando a CNH é suspensa por pontos, você fica de 6 meses a 1 ano sem dirigir (de 8 meses a 2 anos se for reincidente). Pra voltar a dirigir, precisa fazer um curso de reciclagem e passar na prova teórica. Se dirigir durante a suspensão, é considerado crime!",
@@ -2356,7 +2385,7 @@ const QUESTIONS_A: Question[] = [
         tip: "CNH suspensa = 6 meses a 1 ano (8 meses a 2 anos na reincidência) + reciclagem. Dirigir suspenso é crime!",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "qp46",
@@ -2401,13 +2430,13 @@ const QUESTIONS_A: Question[] = [
         group: "aquaplanagem",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "qp49",
         category: "direcao-defensiva",
         statement: "Na curva, a inércia tende a manter o veículo em linha reta, exigindo aderência dos pneus ao pavimento. Em curva rápida, o condutor sente o corpo empurrado para fora da curva. Qual fenômeno físico explica essa instabilidade?",
-        options: ["Força centrípeta, que puxa o veículo para dentro da curva e é anulada pelo peso do veículo em movimento.", "Força centrífuga, que empurra o veículo para fora da curva e cresce com a velocidade.", "Atrito lateral, que faz o pneu deslizar para o lado quando o veículo está lento na curva.", "Momento de inércia, que mantém o veículo reto e exige aceleração constante dentro da curva."],
+        options: ["Força centrípeta, que puxa o veículo para dentro da curva e é anulada pelo peso do veículo em movimento.", "Força centrífuga, que empurra o veículo para fora da curva e cresce com a velocidade.", "Força centrífuga, que puxa o veículo para dentro da curva e diminui com a velocidade.", "Momento de inércia, que mantém o veículo reto e exige aceleração constante dentro da curva."],
         correctIndex: 1,
         explanation: "Correta letra B: a força centrífuga empurra para fora da curva e aumenta com a velocidade; reduza antes de entrar nela.",
         detailedExplanation: "A força centrífuga é a que faz o carro querer sair da curva, jogando ele pra fora. Quanto mais rápido você vai, mais forte é essa força. O jeito certo é desacelerar antes da curva e, durante, manter a velocidade ou acelerar devagar na saída.",
@@ -2415,13 +2444,13 @@ const QUESTIONS_A: Question[] = [
         tip: "CentríFUGA = para FUGA. Reduza ANTES da curva, não durante.",
         incidence: "media",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "qp50",
         category: "direcao-defensiva",
         statement: "Em rodovia de pista dupla, como usar os faróis durante o dia e durante a noite?",
-        options: ["Manter farol alto sempre aceso em rodovia para ampliar a visibilidade, com ou sem outros veículos à frente.", "Usar farol baixo em rodovia mesmo de dia e, à noite, farol alto, reduzindo ao cruzar outro veículo.", "Usar farol alto à noite só em via rural sem pavimento, sendo proibido em rodovia pavimentada.", "Substituir o farol baixo pela luz de neblina à noite, por ser eficiente e econômica."],
+        options: ["Manter farol alto sempre aceso em rodovia para ampliar a visibilidade, com ou sem outros veículos à frente.", "Usar farol baixo em rodovia mesmo de dia e, à noite, farol alto, reduzindo ao cruzar outro veículo.", "Usar farol baixo à noite e farol alto apenas durante o dia em rodovia.", "Substituir o farol baixo pela luz de neblina à noite, por ser eficiente e econômica."],
         correctIndex: 1,
         explanation: "Correta letra B: farol baixo aceso de dia em rodovia; à noite, alto com redução ao cruzar ou seguir. Arts. 40 e 250 do CTB. A iluminação em rodovia precisa garantir visibilidade do condutor sem ofuscar os veículos em sentido contrário, de dia e de noite.",
         detailedExplanation: "O CTB manda usar farol baixo durante o dia em rodovias, isso é obrigatório desde 2016. À noite, o farol alto ajuda a ver melhor, mas deve ser reduzido ao cruzar com outro carro ou ao seguir um, pra não ofuscar a visão de quem vem. Lembre-se, a luz de neblina não substitui o farol baixo e só deve ser usada em situações de muita chuva ou neblina.",
@@ -2429,13 +2458,13 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente pensa que pode deixar o farol alto ligado sempre, mas tem que saber quando reduzir.",
         tip: "Farol baixo em rodovias (dia). Farol alto à noite, reduzindo ao cruzar/seguir.",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "qp51",
         category: "direcao-defensiva",
         statement: "Caminhão segue na faixa da direita em rodovia duplicada e o condutor quer ultrapassá-lo pela esquerda. O que deve fazer?",
-        options: ["Aproximar-se, sinalizar com a seta e ultrapassar pela esquerda mantendo a mesma velocidade do caminhão até concluir a manobra.", "Conferir o espaço, sinalizar com a seta, ultrapassar pela esquerda e voltar à direita só após ver o caminhão no retrovisor interno.", "Ultrapassar pela direita, pois caminhões lentos devem ser passados por esse lado.", "Sinalizar a saída com o braço esquerdo estendido antes de mudar de faixa."],
+        options: ["Aproximar-se, sinalizar com a seta e ultrapassar pela esquerda mantendo a mesma velocidade do caminhão até concluir a manobra.", "Conferir o espaço, sinalizar com a seta, ultrapassar pela esquerda e voltar à direita só após ver o caminhão no retrovisor interno.", "Ultrapassar pela direita, pois caminhões lentos devem ser passados por esse lado.", "Ultrapassar pela esquerda sem sinalizar, retornando à direita assim que passar a cabine do caminhão."],
         correctIndex: 1,
         explanation: "Correta letra B: ultrapasse pela esquerda com seta e espaço seguro, retornando só após ver o veículo no retrovisor. Arts. 196 a 199 do CTB. A ultrapassagem em rodovia exige conferência do espaço, sinalização e retorno seguro à faixa.",
         detailedExplanation: "Para ultrapassar de forma segura, você precisa: (1) olhar se a faixa da esquerda tá livre e se dá pra passar; (2) sinalizar com a seta pra esquerda; (3) acelerar um pouco e ultrapassar; (4) só voltar pra direita quando ver o caminhão no retrovisor interno. Lembre-se que ultrapassar pela direita é proibido, a não ser que o da esquerda esteja virando.",
@@ -2443,13 +2472,13 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente pensa que pode usar o pisca-alerta ou buzinar pra avisar, mas o certo é usar a seta pra esquerda e garantir a segurança.",
         tip: "Ultrapassar = seta esquerda, acelere, ultrapasse, volte ao ver no retrovisor.",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "qp52",
         category: "prioridade",
         statement: "Na circulação em anel, a preferência é de quem já circula no anel viário, devendo os demais aguardar. Em rotatória sem semáforo, um carro já circula na faixa interna e outro quer entrar. Quem tem preferência de passagem?",
-        options: ["O veículo que vai ingressar, pois a prioridade de passagem cabe aos de maior porte.","O veículo que já circula na rotatória; quem se aproxima deve aguardar a passagem.","O veículo que vem pela direita, pois a regra da direita prevalece sobre a regra da rotatória.","O veículo que já circula, desde que esteja na faixa externa da rotatória."],
+        options: ["O veículo que vai ingressar, pois quem entra na rotatória tem preferência sobre quem já circula.", "O veículo que já circula na rotatória; quem se aproxima deve aguardar a passagem.", "O veículo que vem pela direita, pois a regra da direita prevalece sobre a regra da rotatória.", "O veículo que já circula, desde que esteja na faixa externa da rotatória."],
         correctIndex: 1,
         explanation: "Correta letra B: quem já circula na rotatória tem preferência, independentemente da faixa em que circule, e quem chega deve aguardar a passagem. Art. 29, III, alínea b do CTB.",
         detailedExplanation: "Em rotatórias, a regra é clara: o carro que já está dentro passa primeiro, mesmo que outro veículo venha pela direita. O motorista que vai entrar deve desacelerar e esperar um momento seguro para entrar, garantindo que o trânsito flua sem parar.",
@@ -2554,7 +2583,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qp57",
         category: "legislacao",
-        statement: "Na conversão à esquerda sem canteiro, o veículo parte do centro da via e cede ao fluxo oposto. Em via urbana de mão dupla sem canteiro, o condutor quer converter à esquerda. Como posicionar-se e executar a manobra?",
+        statement: "Em via urbana de mão dupla sem canteiro, o condutor quer converter à esquerda. Como posicionar-se e executar a manobra?",
         options: ["Aproximar-se do canto esquerdo da via, parar e cruzar assim que for possível, sem esperar o fluxo oposto.", "Aproximar-se da linha central sem invadir a contramão e só converter após ceder ao fluxo oposto.", "Aproximar-se do bordo direito ou do acostamento, parar e aguardar a via ficar livre antes de converter.", "Ficar no centro da faixa com pisca-alerta e converter rápido, pois o condutor tem preferência na manobra."],
         correctIndex: 1,
         explanation: "Correta letra B: bora entender — virando à esquerda em mão dupla, você encosta perto da linha central SEM invadir a contramão, espera os carros de frente passarem e só então converte (art. 38 do CTB).",
@@ -2616,7 +2645,7 @@ const QUESTIONS_A: Question[] = [
         id: "qp61",
         category: "direcao-defensiva",
         statement: "À noite, em via urbana sem iluminação, o condutor circula com a luz interna de teto acesa. Como avaliar esse hábito?",
-        options: ["A luz interna ajuda os outros a ver o carro e funciona como item extra de segurança.","A luz de teto é para carro parado; em movimento, reflete no para-brisa e prejudica a visão noturna.","A luz interna é recomendada à noite para que os ocupantes consultem mapa e documentos durante o trajeto.","A luz de teto é recomendada em via sem poste para indicar a presença de pessoas."],
+        options: ["A luz interna ajuda os outros a ver o carro e funciona como item extra de segurança.", "A luz de teto é para carro parado; em movimento, reflete no para-brisa e prejudica a visão noturna.", "A luz interna é recomendada à noite para que os ocupantes consultem mapa e documentos durante o trajeto.", "A luz de teto deve ficar acesa à noite para compensar a falta de iluminação pública na via."],
         correctIndex: 1,
         explanation: "Correta letra B: luz interna em movimento reflete no para-brisa e compromete a visão; não é sinalização. Arts. 40 e 249 do CTB. A luz interna de teto é indicada para veículo imobilizado, pois reflete no para-brisa durante a condução.",
         detailedExplanation: "A luz do teto é só pra ajudar os passageiros e não serve pra sinalizar o carro. Quando tá escuro, a luz acesa dentro do carro reflete no vidro e dificulta a visão do motorista, aumentando as chances de sinistro. A alternativa A engana porque mistura a luz interna com as luzes que realmente ajudam a ser visto na estrada.",
@@ -2625,13 +2654,14 @@ const QUESTIONS_A: Question[] = [
         tip: "Luz do teto à noite = conforto do passageiro, NÃO sinalização.",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 2,
+        group: "iluminacao-veiculo"
     },
     {
         id: "qp62",
         category: "meio-ambiente",
-        statement: "Veículo reprovado na inspeção de fumaça e ruído não pode circular até a regularização, sob pena de infração com retenção. Veículo reprovado na inspeção de fumaça e ruído segue circulando sem regularizar escapamento e catalisador. O que se aplica?",
-        options: ["Infração gravíssima, com multa, suspensão do direito de dirigir e remoção imediata.","Infração grave, com multa e retenção do veículo até regularizar e fazer nova inspeção.","Infração leve, com apenas advertência escrita por ser a primeira ocorrência.","Infração média, com multa e quatro pontos na CNH, sem retenção do veículo."],
+        statement: "Veículo reprovado na inspeção de fumaça e ruído segue circulando sem regularizar escapamento e catalisador. O que se aplica?",
+        options: ["Infração gravíssima, com multa, suspensão do direito de dirigir e remoção imediata.", "Infração grave, com multa e retenção do veículo até regularizar e fazer nova inspeção.", "Infração leve, com apenas advertência escrita por ser a primeira ocorrência.", "Infração média, com multa e quatro pontos na CNH, sem retenção do veículo."],
         correctIndex: 1,
         explanation: "Correta letra B: emitir poluentes acima do limite é infração grave com retenção até regularizar. Art. 230 do CTB.",
         detailedExplanation: "Quando o carro não passa na inspeção por causa dos gases e ruídos, isso é considerado infração GRAVE. O veículo fica RETIDO até o dono consertar o sistema de exaustão e o catalisador, e só depois é liberado. Cuidado com a pegadinha da remoção, que não acontece nesse caso!",
@@ -2676,7 +2706,7 @@ const QUESTIONS_A: Question[] = [
         id: "qp64",
         category: "legislacao",
         statement: "Em via aberta à circulação, qual a regra geral sobre o lado da via em que o trânsito deve ser feito?",
-        options: ["Pelo lado esquerdo, no padrão de mão inglesa, para facilitar ultrapassagens em vias urbanas.", "Pelo lado direito, admitidas apenas as exceções sinalizadas ou em manobra de ultrapassagem.", "Pelo centro da via, para manter distância segura de acostamento, calçada e pedestres.", "Pelo lado com melhor asfalto, cabendo ao condutor escolher a faixa mais conveniente."],
+        options: ["Pelo lado esquerdo, no padrão de mão inglesa, para facilitar ultrapassagens em vias urbanas.", "Pelo lado direito, admitidas apenas as exceções sinalizadas ou em manobra de ultrapassagem.", "Pelo centro da via, para manter distância segura de acostamento, calçada e pedestres.", "Pelo lado esquerdo nas vias urbanas e pelo direito nas rodovias, conforme a sinalização local."],
         correctIndex: 1,
         explanation: "Correta letra B: bora entender — a regra é simples: ande pela direita (art. 29, I do CTB). A esquerda só entra em duas situações: para ultrapassar ou quando a sinalização manda. O centro da via não é \"escolha do asfalto melhor\": a regra é a direita. A regra geral de circulação define o sentido e o lado da pista ocupado pelo veículo, admitidas apenas exceções expressamente previstas.",
         detailedExplanation: "Direita é a regra; esquerda é exceção. E toda exceção tem de estar escrita em placa ou ser manobra de ultrapassagem. Andar à toa pela esquerda é infração.",
@@ -2685,7 +2715,7 @@ const QUESTIONS_A: Question[] = [
         tip: "Regra = Andar pela direita; Ação = Usar a esquerda só pra ultrapassar.",
         incidence: "altissima",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "placa_a32a_alta",
@@ -2882,7 +2912,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_advertencia_escrito_alta_02",
         category: "infracoes",
         statement: "Qual medida deve ser aplicada obrigatoriamente?",
-        options: ["Multa simples com registro de três pontos na CNH, sem qualquer medida educativa prevista na legislação.", "Conversão obrigatória em advertência por escrito, de caráter educativo.", "Reciclagem obrigatória no DETRAN como medida administrativa, com curso de atualização de condutores.", "Suspensão do direito de dirigir por seis meses, com recolhimento do documento de habilitação."],
+        options: ["Advertência por escrito, de caráter educativo, aplicada a qualquer infração, inclusive grave e gravíssima.", "Conversão obrigatória em advertência por escrito, de caráter educativo.", "Conversão em advertência por escrito, facultativa, apenas para infrações leves e sem reincidência em 12 meses.", "Advertência por escrito, obrigatória, apenas para infrações médias com reincidência em 12 meses."],
         correctIndex: 1,
         explanation: "Correta letra B: infração leve ou média sem reincidência em 12 meses vira advertência escrita. Art. 267 do CTB. A advertência por escrito é medida educativa aplicada em substituição à multa nas infrações leves. Condutor comete infração leve e não tem outra multa nos últimos 12 meses.",
         detailedExplanation: "A lei diz que, se a infração é leve ou média e o motorista não tem histórico de outras infrações, a multa deve ser trocada por uma advertência. Isso é pra educar e não deixar o motorista sem punição.",
@@ -2897,7 +2927,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_psicoativas_reflexos_alta_03",
         category: "direcao-defensiva",
         statement: "Após consumir bebida alcoólica, o condutor avalia mal os riscos. Qual o principal efeito sobre o corpo e a mente?",
-        options: ["Redução do tempo de reação, com aceleração paradoxal dos reflexos.","Retardo dos reflexos e estreitamento da visão periférica, a visão em túnel.","Aumento da acuidade visual e da atenção simultânea a vários estímulos.","Diminuição da sensação de cansaço e sensação de maior capacidade de permanecer alerta."],
+        options: ["Redução do tempo de reação, com aceleração paradoxal dos reflexos.", "Retardo dos reflexos e estreitamento da visão periférica, a visão em túnel.", "Aumento da acuidade visual e da atenção simultânea a vários estímulos.", "Melhora da coordenação motora e da precisão dos movimentos ao volante."],
         correctIndex: 1,
         explanation: "Correta letra B: álcool retarda reflexos e estreita a visão periférica, formando a visão em túnel. O álcool deprime o sistema nervoso, lentificando as reações e estreitando o campo de visão do condutor.",
         detailedExplanation: "Quando alguém bebe, o cérebro demora mais pra processar as coisas. Isso faz com que a pessoa tenha reflexos mais lentos e enxergue menos ao redor, como se estivesse olhando por um tubo.",
@@ -2905,7 +2935,7 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente acha que o álcool faz a pessoa reagir mais rápido, mas na verdade é o contrário, tudo fica mais devagar.",
         tip: "Álcool = Reflexos lentos + Visão em túnel.",
         incidence: "alta",
-        trap: false,
+        trap: true,
         difficulty: 2,
         group: "alcool-reflexos"
     },
@@ -2913,7 +2943,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_alcool_reflexos",
         category: "direcao-defensiva",
         statement: "O uso abusivo de álcool e drogas pelo condutor causa efeitos comprometendo a sua capacidade de autoavaliação e:",
-        options: ["Aumento da acuidade visual.", "A melhoria da audição.", "O desenvolvimento da atenção.", "O retardamento dos reflexos."],
+        options: ["A redução do tempo de reação.", "A melhora da coordenação motora.", "O aumento da atenção concentrada.", "O retardamento dos reflexos."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta a última: álcool e drogas retardam os reflexos e prejudicam a autoavaliação. Não melhoram visão, audição nem atenção. O álcool e outras drogas atuam sobre o sistema nervoso, alterando percepção, julgamento e tempo de reação do condutor.",
         legalBase: "Manual de Direção Defensiva / arts. 165 e 306 do CTB",
@@ -2921,7 +2951,7 @@ const QUESTIONS_A: Question[] = [
         tip: "Álcool e droga = reflexos mais lentos.",
         incidence: "alta",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         origin: "real",
         group: "alcool-reflexos"
     },
@@ -2991,7 +3021,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_objetivo_sinalizacao_alta_07",
         category: "legislacao",
         statement: "Qual é a finalidade da sinalização de trânsito nas vias públicas?",
-        options: ["Informar sobre a via, impor obrigações e proibições e advertir sobre perigos potenciais.","Garantir arrecadação de multas pelos órgãos executivos em trechos de grande fluxo.","Indicar somente serviços e limites administrativos da via, sem impor deveres ao condutor.","Isentar o Estado de responsabilidade civil por sinistros em rodovias não concedidas."],
+        options: ["Informar sobre a via, impor obrigações e proibições e advertir sobre perigos potenciais.", "Garantir arrecadação de multas pelos órgãos executivos em trechos de grande fluxo.", "Indicar somente serviços e limites administrativos da via, sem impor deveres ao condutor.", "Advertir sobre perigos e orientar destinos, sem impor obrigações ou proibições aos condutores."],
         correctIndex: 0,
         explanation: "Correta letra A: sinalizar é informar, regulamentar e advertir para garantir segurança e fluidez. Art. 80 do CTB. A sinalização se expressa por vários elementos que se complementam para orientar e proteger os usuários.",
         detailedExplanation: "Ela serve pra deixar tudo mais organizado no trânsito, avisando sobre regras, perigos e dando direções. Assim, todo mundo pode se locomover sem estresse.",
@@ -2999,8 +3029,8 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente acha que a sinalização só serve pra multar, mas na verdade é pra proteger.",
         tip: "Sinalização = Informação, Alerta, Regras e Segurança.",
         incidence: "media",
-        trap: false,
-        difficulty: 2
+        trap: true,
+        difficulty: 3
     },
     {
         id: "nova_retorno_rodovia_acostamento_alta_08",
@@ -3053,7 +3083,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_posicao_faixas_transito_alta_11",
         category: "legislacao",
         statement: "Em pista com várias faixas no mesmo sentido, sem faixa exclusiva, onde devem ficar os veículos lentos ou de grande porte?",
-        options: ["Nas faixas da esquerda, destinadas à circulação lenta e em velocidade reduzida.", "Nas faixas da direita, ficando as da esquerda para ultrapassagem e maior velocidade.", "Em qualquer faixa, desde que liguem o pisca-alerta nos trechos de aclive.", "No acostamento, para abrir passagem contínua aos demais condutores."],
+        options: ["Nas faixas da esquerda, destinadas à circulação lenta e em velocidade reduzida.", "Nas faixas da direita, ficando as da esquerda para ultrapassagem e maior velocidade.", "Nas faixas da esquerda, quando a via tiver três ou mais faixas no mesmo sentido.", "No acostamento, para abrir passagem contínua aos demais condutores."],
         correctIndex: 1,
         explanation: "Correta letra B: lentos e de grande porte usam a direita; esquerda é para ultrapassar. Art. 29 do CTB.",
         detailedExplanation: "Quando não tem faixa exclusiva, os veículos mais lentos ou de maior porte precisam usar as faixas mais à direita. As da esquerda são pra quem quer ultrapassar ou andar mais rápido.",
@@ -3061,8 +3091,8 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente acha que a faixa da esquerda pode ser usada por veículos lentos se estiverem na velocidade certa.",
         tip: "Faixa da DIREITA = Lentos e pesados | Faixa da ESQUERDA = Ultrapassagens e velocidade.",
         incidence: "alta",
-        trap: false,
-        difficulty: 2
+        trap: true,
+        difficulty: 3
     },
     {
         id: "nova_tecnica_curva_seguranca_alta_12",
@@ -3161,7 +3191,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_primeiros_socorros_colar_cervical_alta_19",
         category: "primeiros-socorros",
         statement: "Uma vítima de batida traseira tem suspeita de trauma na coluna cervical. Qual equipamento estabiliza essa região?",
-        options: ["Órtese lombar com alças de tração, usada para imobilizar as costas sobre a maca.","Colar cervical ortopédico para imobilizar o pescoço.","Molinha improvisada com tecido resistente que mantém o pescoço flexionado.","Bandagem triangular ajustada sob o queixo e sobre a cabeça, sem conter a nuca."],
+        options: ["Órtese lombar com alças de tração, usada para imobilizar as costas sobre a maca.", "Colar cervical ortopédico para imobilizar o pescoço.", "Torniquete aplicado ao redor do pescoço para conter sangramento e estabilizar a região.", "Bandagem triangular ajustada sob o queixo e sobre a cabeça, sem conter a nuca."],
         correctIndex: 1,
         explanation: "Correta letra B: colar cervical imobiliza o pescoço e protege a medula em suspeita de trauma cervical.",
         detailedExplanation: "Colocar o colar cervical é super importante em sinistros para evitar danos maiores na coluna. Isso ajuda a manter a vítima segura até a chegada de ajuda.",
@@ -3169,7 +3199,7 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente confunde colar cervical com torniquete, que serve pra parar sangramentos em braços e pernas.",
         tip: "Suspeita de trauma no Pescoço/Coluna = Colar Cervical e Não movimentar a vítima.",
         incidence: "alta",
-        trap: false,
+        trap: true,
         difficulty: 2
     },
     {
@@ -3191,7 +3221,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_sinalizacao_horizontal_tachoes_alta_25",
         category: "legislacao",
         statement: "Como se chamam as peças refletivas instaladas no pavimento para orientar à noite e canalizar o fluxo em pontos críticos?",
-        options: ["Marcas transversais de retenção e faixas de pedestres.", "Tachas e tachões refletivos, conhecidos como olhos de gato.", "Pinturas de legendas e símbolos de destino no asfalto.", "Placas de advertência instaladas no canteiro central."],
+        options: ["Marcas transversais de retenção e faixas de pedestres.", "Tachas e tachões refletivos, conhecidos como olhos de gato.", "Pinturas de legendas e símbolos de destino no asfalto.", "Marcas longitudinais contínuas de cor branca, que separam faixas do mesmo sentido."],
         correctIndex: 1,
         explanation: "Correta letra B: as tachas e tachões refletivos (conhecidos como \"olhos de gato\") refletem o farol e orientam a trajetória à noite. Anexo II do CTB. As peças refletivas fixadas no pavimento orientam o condutor à noite e canalizam o fluxo em pontos críticos da via.",
         detailedExplanation: "Esses dispositivos são conhecidos como 'olhos de gato' e refletem a luz dos faróis, deixando tudo mais claro. Além disso, eles fazem um barulhinho quando o carro passa, avisando se você saiu da faixa.",
@@ -3216,6 +3246,21 @@ const QUESTIONS_A: Question[] = [
         incidence: "alta",
         trap: true,
         difficulty: 3
+    },
+    {
+        id: "nova_primeiros_socorros_febre_01",
+        category: "primeiros-socorros",
+        statement: "Durante uma parada em viagem, um passageiro apresenta febre alta e aguarda atendimento. Qual é a conduta correta de primeiros socorros?",
+        options: ["Retirar o excesso de roupa e aplicar compressas de água morna (temperatura ambiente) na testa, no pescoço, nas axilas e na virilha, mantendo a pessoa em local ventilado e oferecendo líquidos se estiver consciente.", "Mergulhar a pessoa em água gelada ou aplicar gelo direto na pele para baixar a temperatura o mais rápido possível.", "Agasalhar bem a pessoa com cobertores para ela suar bastante e a febre sair pelo suor.", "Friccionar álcool em todo o corpo da pessoa para resfriar a pele e baixar a febre."],
+        correctIndex: 0,
+        explanation: "Correta letra A: febre se alivia com roupa leve, compressas de água morna (temperatura ambiente) nas regiões de grandes vasos — testa, pescoço, axilas e virilha — ambiente ventilado e hidratação. Água gelada ou gelo provocam tremores e vasoconstrição e podem elevar ainda mais a temperatura interna; álcool pode intoxicar por absorção ou inalação; agasalhar impede a dissipação do calor. Se a febre persistir ou houver sinais de gravidade, procure atendimento médico.",
+        legalBase: "Manual para Primeira Habilitação de Condutores",
+        commonMistake: "Achar que quanto mais frio, mais rápido baixa a febre — o frio na pele causa tremores e fecha os vasos, e a temperatura interna pode subir.",
+        tip: "Febre: morno, nunca gelado. Álcool, nunca. Agasalhar, nunca.",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "febre-primeiros-socorros"
     },
     {
         id: "nova_distancia_frenagem_conceito_alta_27",
@@ -3284,7 +3329,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_a7",
         category: "placas",
         statement: "As placas de advertência triangular avisam sobre condições ou riscos adiantados na pista de rolamento, e cada desenho indica um tipo específico de perigo. Diante da placa (A-10b), você entende que adiante existe:",
-        options: ["Uma bifurcação em T.", "Uma bifurcação em T, sem semáforo.", "Uma junção com uma via lateral à direita.", "Um entroncamento oblíquo à direita."],
+        options: ["Uma bifurcação em T.", "Uma bifurcação em Y.", "Uma junção com uma via lateral à direita.", "Um entroncamento oblíquo à direita."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta a última: A-10b adverte entroncamento oblíquo à direita. Bifurcação em T é A-8.",
         legalBase: "Anexo II do CTB — A-10b",
@@ -3340,7 +3385,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_mg_sangramento_nariz",
         category: "primeiros-socorros",
-        statement: "Em sangramento nasal, a elevação da cabeça e a compressão local controlam o fluxo sem prejudicar a vítima. Se há sangramento no nariz, deixe a cabeça da vítima mais alta que o nível do coração da vítima e:",
+        statement: "Se há sangramento no nariz, deixe a cabeça da vítima mais alta que o nível do coração da vítima e:",
         options: ["Comprima as narinas e coloque compressas de gelo sobre o nariz, a nuca e a testa, com a cabeça elevada.", "Deixe o sangue sair à vontade e não interfira, apenas aguardando o sangramento cessar sozinho.", "Tampe as narinas com saco plástico e mantenha a vítima deitada de costas, com a cabeça baixa.", "Levante a vítima imediatamente e ofereça água para ajudar na circulação e na coagulação do sangue."],
         correctIndex: 0,
         explanation: "Correta letra A: cabeça elevada, comprimir narinas e gelo no nariz, nuca e testa. Não deitar a vítima nem tampar com plástico.",
@@ -3354,7 +3399,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_tachas_tachoes",
         category: "legislacao",
         statement: "Melhoram a percepção do condutor e separam as faixas de trânsito:",
-        options: ["As marcas transversais de balizamento.", "As faixas contínuas de separação de sentidos.", "As tachas e os tachões refletores.", "As placas de advertência laterais."],
+        options: ["As marcas transversais de balizamento.", "As faixas contínuas de separação de sentidos.", "As tachas e os tachões refletores.", "As faixas seccionadas de cor amarela, que dividem os fluxos em sentidos opostos."],
         correctIndex: 2,
         explanation: "Correta letra C: as tachas e tachões refletores (conhecidos como \"olhos de gato\", dispositivos auxiliares) melhoram a percepção e separam as faixas. Marcas transversais não separam faixas longitudinais. Tachas e tachões refletores são elementos de sinalização que aumentam a visibilidade da marcação viária, especialmente à noite e em condições adversas.",
         legalBase: "Anexo II do CTB — dispositivos auxiliares",
@@ -3420,13 +3465,13 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_objetivo_sinalizacao",
         category: "legislacao",
         statement: "A importância e o objetivo da sinalização estão em informar aos usuários da via sobre:",
-        options: ["Condições da via, restrições impostas ao trânsito e obrigações e proibições no uso da via.", "A situação do trânsito, o volume de veículos e o comportamento dos demais condutores na via.", "A condição do veículo, o estado dos pneus e o funcionamento dos equipamentos obrigatórios.", "A proibição de cometer atos de imprudência, negligência ou imperícia na condução do veículo."],
+        options: ["Condições da via, restrições impostas ao trânsito e obrigações e proibições no uso da via.", "A situação do trânsito, o volume de veículos e o comportamento dos demais condutores na via.", "A condição do veículo, o estado dos pneus e o funcionamento dos equipamentos obrigatórios.", "Condições da via e obrigações dos condutores, sem tratar de restrições ou proibições ao trânsito."],
         correctIndex: 0,
         explanation: "Correta letra A: a sinalização informa condições da via, restrições, obrigações e proibições (art. 80 e 87 do CTB). A sinalização comunica aos usuários da via tudo o que precisam saber antes de tomar qualquer decisão na condução do veículo.",
         legalBase: "Arts. 80 e 87 do CTB",
         incidence: "media",
-        trap: false,
-        difficulty: 1,
+        trap: true,
+        difficulty: 2,
         origin: "real"
     },
     {
@@ -3485,13 +3530,13 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_prioridade_direita",
         category: "legislacao",
         statement: "Ao se deparar com um deles o condutor deve proceder da seguinte maneira:",
-        options: ["Aumentar a velocidade do seu veículo para sair logo da rota do veículo que tem prioridade de passagem.", "Dirigir-se para a direita, desobstruindo a via.", "Seguir o veículo que tem prioridade, mantendo-se atrás dele até o fim do trecho sinalizado.", "Buzinar com insistência para advertir o veículo prioritário sobre a sua presença na via."],
+        options: ["Reduzir a velocidade e manter-se na faixa, aguardando o veículo prioritário ultrapassar pela esquerda.", "Dirigir-se para a direita, desobstruindo a via.", "Seguir o veículo que tem prioridade, mantendo-se atrás dele até o fim do trecho sinalizado.", "Deslocar-se para a esquerda, liberando a faixa da direita para o veículo prioritário."],
         correctIndex: 1,
         explanation: "Correta letra B: deixar a passagem livre, deslocando-se para a direita e parando se necessário (art. 29, VII). Os veículos com prioridade legal de passagem devem ter caminho desobstruído pelos demais condutores. Existem veículos que têm prioridade de passagem.",
         legalBase: "Art. 29, VII do CTB",
         incidence: "alta",
-        trap: false,
-        difficulty: 1,
+        trap: true,
+        difficulty: 2,
         origin: "real"
     },
     {
@@ -3554,13 +3599,13 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_prevenir_socorro",
         category: "primeiros-socorros",
         statement: "Prevenir-se ao prestar socorro a alguém significa:",
-        options: ["Somente socorrer se estiver acompanhado de alguém.", "Evitar riscos pessoais e sinistros secundários.", "Evitar ser chamado como testemunha.", "Socorrer somente durante o dia."],
+        options: ["Somente socorrer se estiver acompanhado de alguém.", "Evitar riscos pessoais e sinistros secundários.", "Socorrer apenas vítimas conscientes, sem tocar em quem estiver inconsciente.", "Atender primeiro as vítimas mais graves, sem sinalizar o local do sinistro."],
         correctIndex: 1,
         explanation: "Correta letra B: prevenir-se é não se expor a risco nem gerar novo sinistro. Prestar primeiros socorros envolve riscos para quem socorre, e a primeira regra é proteger-se para não transformar em vítima quem tenta ajudar a pessoa acidentada.",
         legalBase: "Manual de Primeiros Socorros no Trânsito",
         incidence: "alta",
         trap: false,
-        difficulty: 1,
+        difficulty: 2,
         origin: "real"
     },
     {
@@ -3596,13 +3641,13 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_velocidade_adequada",
         category: "direcao-defensiva",
         statement: "O condutor que dirige com segurança é aquele que:",
-        options: ["Circula em alta velocidade em qualquer situação.", "Circula com velocidade adequada à via.", "Ultrapassa outro veículo pela direita.", "Ultrapassa nos viadutos e pontes."],
+        options: ["Circula sempre no limite máximo da via, independentemente das condições do momento.", "Circula com velocidade adequada à via.", "Ultrapassa outro veículo pela direita.", "Ultrapassa nos viadutos e pontes."],
         correctIndex: 1,
         explanation: "Correta letra B: dirigir com segurança é adequar a velocidade à via, ao clima e ao tráfego. Ultrapassar pela direita ou em pontes/viadutos é proibido (regra geral). Dirigir com segurança implica adequar a condução às condições da via, do clima e do tráfego, em vez de impor o ritmo próprio ao fluxo dos demais veículos.",
         legalBase: "Arts. 28, 42 e 199 do CTB",
         incidence: "alta",
         trap: false,
-        difficulty: 1,
+        difficulty: 2,
         origin: "real"
     },
     {
@@ -3648,12 +3693,12 @@ const QUESTIONS_A: Question[] = [
         id: "prova_geral_04",
         category: "direcao-defensiva",
         statement: "Agir com cortesia e solidariedade no trânsito significa:",
-        options: ["Fazer novos amigos.", "Respeitar os direitos dos outros usuários das vias e ser tolerante.", "Dar passagem aos outros condutores, ainda que o sinal esteja aberto para você.", "Sair do veículo e ajudar os pedestres a atravessar a rua."],
+        options: ["Ceder a passagem apenas quando o outro condutor buzinar pedindo espaço.", "Respeitar os direitos dos outros usuários das vias e ser tolerante.", "Dar passagem aos outros condutores, ainda que o sinal esteja aberto para você.", "Sair do veículo e ajudar os pedestres a atravessar a rua."],
         correctIndex: 1,
         explanation: "Correta letra B: cortesia é respeitar os direitos dos demais e ser tolerante, sem abrir mão das regras. A direção defensiva inclui atitudes sociais do condutor no convívio diário da via, que contribuem para um trânsito mais seguro e menos conflituoso.",
         legalBase: "Manual de Direção Defensiva / cidadania no trânsito",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         origin: "real"
     },
     {
@@ -3697,7 +3742,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "prova_geral_08",
         category: "legislacao",
-        statement: "Quando o veículo é imobilizado para atender a circunstância momentânea do trânsito, essa situação denomina-se:",
+        statement: "Durante o trajeto, o veículo precisa parar por instantes por causa do semáforo vermelho e da fila à frente. Como se denomina essa imobilização momentânea?",
         options: ["A parada do veículo durante o tempo necessário para embarque/desembarque de passageiros.", "A imobilização do veículo para atender circunstância momentânea do trânsito.", "A imobilização por problemas mecânicos.", "Manter o veículo no mesmo lugar por tempo superior ao necessário para embarque/desembarque de pessoas."],
         correctIndex: 1,
         explanation: "Correta letra B: interrupção de marcha é a imobilização momentânea pelo trânsito (semáforo, fila). Embarque/desembarque é parada; tempo superior é estacionamento.",
@@ -3750,7 +3795,7 @@ const QUESTIONS_A: Question[] = [
         id: "prova_geral_12",
         category: "placas",
         statement: "A placa de advertência A-33b tem desenho próprio e avisa o condutor sobre uma condição especial de trânsito adiante, ligada a usuários vulneráveis. A placa A-33b adverte o condutor do veículo da existência adiante de:",
-        options: ["Uma passagem sinalizada de escolares.", "Travessia de animais.", "Proibido passagem de pedestres.", "Passagem obrigatória para veículos escolares."],
+        options: ["Uma passagem sinalizada de escolares.", "Travessia de animais.", "Proibido passagem de pedestres.", "Área escolar adiante, sem faixa própria de travessia."],
         correctIndex: 0,
         explanation: "Correta letra A: A-33b é passagem sinalizada de escolares. Animais é A-35; proibido pedestre é regulamentação (R-29).",
         legalBase: "Anexo II do CTB — A-33b",
@@ -3766,13 +3811,13 @@ const QUESTIONS_A: Question[] = [
         id: "prova_geral_13",
         category: "direcao-defensiva",
         statement: "O tempo de reação é aquele que transcorre entre:",
-        options: ["O pisar no freio e a imobilização total do veículo.", "O acionar a embreagem e o freio.", "Ver o perigo e pisar no freio.", "Perceber o perigo e parar."],
+        options: ["O pisar no freio e a imobilização total do veículo.", "A percepção do perigo e a imobilização total do veículo.", "Ver o perigo e pisar no freio.", "Perceber o perigo e parar."],
         correctIndex: 2,
         explanation: "Correta letra C: reação = do estímulo (ver o perigo) até o pé no freio. Do freio até parar é frenagem. A distância de parada do veículo é composta por duas etapas distintas: o tempo de reação do condutor e o tempo de frenagem até a imobilização completa do carro.",
         legalBase: "Manual de Direção Defensiva",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "real",
         group: "tempo-reacao-frenagem"
     },
@@ -4017,7 +4062,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_direcao_defensiva_conceito_alta_30",
         category: "direcao-defensiva",
         statement: "Em uma via de fluxo intenso sob chuva forte, qual atitude caracteriza a condução defensiva e ajuda a evitar sinistros?",
-        options: ["Manter velocidade compatível com via, clima e fluxo, guardando distância segura do veículo à frente.", "Transitar sempre no limite máximo da placa, mesmo sob chuva intensa e pista escorregadia, para não atrasar o fluxo.", "Ultrapassar pela direita sobre ponte quando o fluxo da faixa esquerda estiver mais lento que o da direita.", "Acionar a buzina de forma contínua para impor prioridade sobre os pedestres na travessia da faixa."],
+        options: ["Manter velocidade compatível com via, clima e fluxo, guardando distância segura do veículo à frente.", "Transitar sempre no limite máximo da placa, mesmo sob chuva intensa e pista escorregadia, para não atrasar o fluxo.", "Ultrapassar pela esquerda mantendo a velocidade máxima da via, mesmo com a pista molhada e o fluxo lento.", "Manter a velocidade do fluxo e reduzir a distância do veículo à frente para não perder o ritmo da via."],
         correctIndex: 0,
         explanation: "Correta letra A: Correta: ajustar a velocidade às condições da via e do clima, com distância segura, conforme direção defensiva.",
         detailedExplanation: "Na Direção Defensiva, o motorista deve ajustar a velocidade conforme a estrada, o tempo e o trânsito, sempre mantendo uma distância segura dos outros veículos e se antecipando aos perigos.",
@@ -4025,8 +4070,8 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Pensar que é seguro sempre andar na velocidade máxima indicada, não importa o clima.",
         tip: "Condição Adversa (Chuva/Neblina) = Reduzir a velocidade abaixo do limite da placa.",
         incidence: "alta",
-        trap: false,
-        difficulty: 2
+        trap: true,
+        difficulty: 3
     },
     {
         id: "nova_medida_admin_reprovacao_inspecao_01",
@@ -4047,7 +4092,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_aquaplanagem_fatores_risco_02",
         category: "direcao-defensiva",
         statement: "Durante chuva forte com lâmina de água sobre o asfalto, em qual condição o risco de aquaplanagem do veículo aumenta de forma significativa?",
-        options: ["Em alta velocidade sobre pista seca, ainda que com pneus novos e sulcos profundos.","Em velocidade baixa com pneus desgastados sob chuva fraca e sem acúmulo de água.","Em alta velocidade sobre pista com acúmulo de água e sulcos dos pneus sem escoamento.","Com pneus novos em marcha reduzida, em velocidade baixa sobre pista com lâmina de água."],
+        options: ["Em velocidade moderada sobre pista molhada, com pneus novos e sulcos profundos.", "Em velocidade baixa com pneus desgastados sob chuva fraca e sem acúmulo de água.", "Em alta velocidade sobre pista com acúmulo de água e sulcos dos pneus sem escoamento.", "Com pneus novos em marcha reduzida, em velocidade baixa sobre pista com lâmina de água."],
         correctIndex: 2,
         explanation: "Correta letra C: Correta: alta velocidade sobre lâmina de água provoca aquaplanagem, conforme direção defensiva.",
         detailedExplanation: "A aquaplanagem acontece quando a água se acumula e não sai pelos sulcos do pneu. Se você tá em alta velocidade e a pista tá molhada, é bem provável que isso aconteça.",
@@ -4057,7 +4102,7 @@ const QUESTIONS_A: Question[] = [
         group: "aquaplanagem",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "nova_telefone_policia_militar_03",
@@ -4093,7 +4138,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_infracao_deixar_sinalizar_obstaculo_05",
         category: "infracoes",
         statement: "Obra na pista deixa buraco aberto sem sinalização e coloca os usuários em risco. Qual é a natureza dessa infração pelo responsável?",
-        options: ["Infração grave, com aplicação de multa simples ao responsável pela obra executada.","Infração gravíssima, com multa agravada em até cinco vezes ao responsável pela obra.","Infração leve, passível de conversão em advertência por escrito ao responsável.","Infração média, com multa e retenção do veículo envolvido na obra."],
+        options: ["Infração grave, com aplicação de multa simples ao responsável pela obra executada.", "Infração gravíssima, com multa agravada em até cinco vezes ao responsável pela obra.", "Infração leve, passível de conversão em advertência por escrito ao responsável.", "Infração gravíssima, com multa simples, sem agravamento previsto para o responsável pela obra."],
         correctIndex: 1,
         explanation: "Correta letra B: Correta: deixar de sinalizar obstáculo à livre circulação é infração gravíssima, com multa agravada em até cinco vezes, conforme art. 246 do CTB. Deixar obra ou obstáculo na pista sem sinalização de advertência é conduta que expõe os usuários a risco iminente.",
         detailedExplanation: "Quando uma obra deixa buraco ou obstáculo sem sinalização, o responsável é punido com infração gravíssima e multa agravada em até cinco vezes, a critério da autoridade; a autoridade deve providenciar a sinalização de emergência às expensas do responsável (art. 246 do CTB).",
@@ -4124,7 +4169,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_prevencao_colisao_cruzamento_07",
         category: "direcao-defensiva",
         statement: "Ao se aproximar de interseção urbana sem semáforo e com faixa de pedestres, qual postura segura o condutor deve adotar para transpô-la?",
-        options: ["Manter a velocidade e a posição na faixa, pois a manobra é breve e não exige redução quando há sinalização ativa.","Manter a velocidade e transpor sem observar os lados, pois quem segue em frente tem sempre a preferência na interseção.","Acelerar para transpor rápido e não reter o fluxo dos veículos que vêm atrás.","Reduzir a velocidade, observar ambos os lados e respeitar a preferência indicada."],
+        options: ["Manter a velocidade e a posição na faixa, pois a manobra é breve e não exige redução quando há sinalização ativa.", "Reduzir a velocidade, mas transpor sem observar os lados, confiando na preferência de quem segue em frente.", "Acelerar para transpor rápido e não reter o fluxo dos veículos que vêm atrás.", "Reduzir a velocidade, observar ambos os lados e respeitar a preferência indicada."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: reduzir, observar os lados e respeitar a preferência, conforme art. 44 do CTB. Transpor interseção urbana exige redução, observação dos dois lados e respeito à preferência indicada.",
         detailedExplanation: "Chegar devagar no cruzamento é crucial pra evitar sinistros. Prestar atenção nos pedestres e em outros veículos que têm prioridade é fundamental pra passar com segurança.",
@@ -4139,7 +4184,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_transito_condicoes_seguras_direito_08",
         category: "legislacao",
         statement: "Como o trânsito em condições seguras é definido para os usuários das vias terrestres?",
-        options: ["Dever exclusivo dos usuários das vias, sem obrigação atribuída aos órgãos do SNT.","Direito restrito a pedestres e ciclistas quando circulam em passeios e ciclovias.","Responsabilidade facultativa atribuída aos condutores de transporte coletivo de passageiros.","Direito de todos e dever dos órgãos e entidades do Sistema Nacional de Trânsito."],
+        options: ["Dever exclusivo dos usuários das vias, sem obrigação atribuída aos órgãos do SNT.", "Direito restrito a pedestres e ciclistas quando circulam em passeios e ciclovias.", "Direito de todos e dever exclusivo dos condutores de veículos automotores.", "Direito de todos e dever dos órgãos e entidades do Sistema Nacional de Trânsito."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: trânsito seguro é direito de todos e dever do Sistema Nacional de Trânsito, conforme art. 1º do CTB.",
         detailedExplanation: "Isso quer dizer que todos têm o direito de transitar em segurança, e os órgãos responsáveis devem fazer a parte deles pra garantir isso. Eles precisam tomar medidas que protejam a vida e o meio ambiente no trânsito.",
@@ -4147,14 +4192,14 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente acha que só quem dirige ou caminha tem esse direito.",
         tip: "Trânsito seguro = DIREITO DE TODOS / DEVER DO ESTADO (SNT).",
         incidence: "alta",
-        trap: false,
-        difficulty: 1
+        trap: true,
+        difficulty: 2
     },
     {
         id: "nova_infracao_exceder_capacidade_tracao_09",
         category: "infracoes",
         statement: "Caminhão transita com composição excedendo a Capacidade Máxima de Tração indicada pelo fabricante. Qual é a natureza dessa infração?",
-        options: ["Infração grave, com multa e retenção para transbordo da carga excedente do veículo.","Infração gravíssima, com multa e remoção do veículo do local.","Infração leve, com registro de pontos no prontuário do proprietário do veículo.","Infração média, com multa e retenção do veículo até a regularização da carga."],
+        options: ["Infração grave, com multa e retenção para transbordo da carga excedente do veículo.", "Infração gravíssima, com multa e remoção do veículo do local.", "Infração grave, com multa e remoção do veículo do local.", "Infração média, com multa e retenção do veículo até a regularização da carga."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: exceder a Capacidade Máxima de Tração é infração média com retenção, conforme art. 231, X, do CTB.",
         detailedExplanation: "Quando você carrega mais do que o carro aguenta, isso dá multa e pode fazer o carro ser parado. É importante respeitar o limite que o fabricante recomenda.",
@@ -4169,7 +4214,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_mecanica_falta_balanceamento_rodas_10",
         category: "mecanica",
         statement: "Após o rodízio dos pneus, o veículo passou a apresentar vibração no volante que se intensifica em velocidades maiores. Qual procedimento de manutenção deve ser considerado para corrigir o problema?",
-        options: ["Alinhamento das rodas.", "Balanceamento das rodas.", "Calibragem dos pneus.", "Troca do fluido de freio."],
+        options: ["Alinhamento das rodas.", "Balanceamento das rodas.", "Calibragem dos pneus.", "Novo rodízio dos pneus, invertendo novamente as posições."],
         correctIndex: 1,
         explanation: "Correta letra B: o balanceamento das rodas corrige vibrações no volante que aumentam conforme a velocidade.",
         detailedExplanation: "Pesos e massas distribuídos irregularmente nas rodas podem gerar vibrações perceptíveis no volante em determinadas faixas de velocidade. Após o rodízio, o balanceamento é a manutenção indicada para verificar e corrigir essa distribuição.",
@@ -4177,8 +4222,8 @@ const QUESTIONS_A: Question[] = [
         commonMistake: "Muita gente confunde desbalanceamento com desalinhamento: o desalinhamento costuma causar desgaste irregular e o carro puxando para um lado.",
         tip: "Vibração no volante em velocidade crescente = verificar o balanceamento das rodas.",
         incidence: "alta",
-        trap: false,
-        difficulty: 2,
+        trap: true,
+        difficulty: 3,
         group: "balanceamento-rodas"
     },
     {
@@ -4480,7 +4525,7 @@ const QUESTIONS_A: Question[] = [
         id: "me_n1_001",
         category: "legislacao",
         statement: "Condutor circula com o óleo lubrificante muito abaixo do mínimo da vareta e ignora o alerta no painel. O que essa condição pode provocar no motor?",
-        options: ["Menor consumo de combustível, sem nenhum risco mecânico ao conjunto do motor.", "Travamento do sistema de freios por contaminação do fluido hidráulico.", "Desgaste restrito às velas de ignição, sem dano às demais peças internas.", "Fundição do motor por atrito excessivo entre as peças internas sem lubrificação."],
+        options: ["Aumento da temperatura de funcionamento, sem risco de dano às peças internas do motor.", "Travamento do sistema de freios por contaminação do fluido hidráulico.", "Desgaste restrito às velas de ignição, sem dano às demais peças internas.", "Fundição do motor por atrito excessivo entre as peças internas sem lubrificação."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: nível muito baixo de óleo causa atrito excessivo e funde o motor, conforme manual de manutenção. O óleo lubrifica as peças móveis do motor, e a falta prolongada de lubrificação gera atrito e calor excessivos.",
         detailedExplanation: "O óleo é o que mantém as peças do motor funcionando direitinho. Se o nível tá muito baixo, as peças esfregam umas nas outras, esquentam demais e podem derreter.",
@@ -4490,7 +4535,7 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Óleo baixo = Motor fundido.",
         incidence: "alta",
         trap: true,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "ma_n2_002",
@@ -4512,7 +4557,7 @@ const QUESTIONS_A: Question[] = [
         id: "me_n2_001",
         category: "legislacao",
         statement: "Veículo circula com nível de óleo severamente baixo e luz de advertência acesa no painel. Qual é a principal consequência mecânica dessa condição?",
-        options: ["Aumento do consumo de combustível, sem risco mecânico relevante ao conjunto.", "Redução do desgaste das velas de ignição e melhora da queima da mistura.", "Travamento das pastilhas de freio traseiras por falta de lubrificação.", "Superaquecimento por atrito, podendo fundir o motor e danificar o bloco."],
+        options: ["Desgaste acelerado dos freios, por sobrecarga do sistema de frenagem.", "Perda de potência e aumento do consumo, sem danos às peças internas do motor.", "Travamento das pastilhas de freio traseiras por falta de lubrificação.", "Superaquecimento por atrito, podendo fundir o motor e danificar o bloco."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: óleo severamente baixo gera atrito e superaquecimento, podendo fundir o motor. Sem lubrificação suficiente, o atrito entre as peças internas do motor eleva rapidamente a temperatura.",
         detailedExplanation: "Quando o nível de óleo tá baixo, as peças do motor se esfregam e esquentam demais. Isso pode acabar fundindo o motor e causando um estrago enorme. Checar o nível de óleo sempre é uma boa prática pra evitar problemas.",
@@ -4544,7 +4589,7 @@ const QUESTIONS_A: Question[] = [
         id: "me_n2_002",
         category: "legislacao",
         statement: "Pneus com sulcos abaixo de 1,6 mm rodam em pista molhada durante chuva forte. A que risco principal o condutor fica exposto nessa condição?",
-        options: ["Redução do consumo de combustível em razão de maior aderência ao asfalto.", "Desalinhamento imediato da direção percebido somente em pista seca.", "Bloqueio das rodas por fadiga precoce do sistema de suspensão.", "Perda de aderência na água, aquaplanagem e maior distância de frenagem."],
+        options: ["Redução da distância de frenagem, pois o pneu gasto adere melhor ao asfalto molhado.", "Aumento do desgaste da suspensão, sem alteração na aderência ao piso molhado.", "Bloqueio das rodas por fadiga precoce do sistema de suspensão.", "Perda de aderência na água, aquaplanagem e maior distância de frenagem."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: sulco abaixo de 1,6 mm perde aderência e provoca aquaplanagem, conforme manual de direção defensiva.",
         detailedExplanation: "Os sulcos dos pneus ajudam a drenar a água. Sem eles, o pneu perde contato com o chão, o que pode causar aquaplanagem. Por isso, andar com pneu careca é uma infração grave.",
@@ -4576,7 +4621,7 @@ const QUESTIONS_A: Question[] = [
         id: "me_n1_002",
         category: "legislacao",
         statement: "Inspeção visual mostra pneus com sulcos abaixo de 1,6 mm em veículo que trafega na chuva. Qual risco principal essa medida mínima indica?",
-        options: ["Redução do consumo de combustível em vias planas e de baixo fluxo.", "Melhora da aderência em curvas de raio fechado e pista seca.", "Travamento mecânico das rodas dianteiras em frenagens leves e curtas.", "Aquaplanagem e aumento da distância de frenagem em pista molhada."],
+        options: ["Aumento do consumo de combustível, sem alteração na distância de frenagem.", "Redução da distância de frenagem em pista molhada, pois o pneu liso adere mais ao asfalto.", "Travamento mecânico das rodas dianteiras em frenagens leves e curtas.", "Aquaplanagem e aumento da distância de frenagem em pista molhada."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: sulco inferior a 1,6 mm indica pneu gasto, com risco de aquaplanagem e frenagem longa. Sulcos abaixo de 1,6 mm comprometem a drenagem da água e aumentam o risco de aquaplanagem e de frenagem longa.",
         detailedExplanation: "Quando os sulcos do pneu ficam abaixo de 1,6 mm, ele não consegue drenar a água da pista, o que pode levar à aquaplanagem. Além disso, a distância que você precisa para parar aumenta, o que é perigoso. Rodar com pneu careca é uma infração grave.",
@@ -4586,7 +4631,7 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Pneu careca = Aquaplanagem e mais distância pra parar.",
         incidence: "alta",
         trap: true,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "pl_n1_001",
@@ -4660,7 +4705,7 @@ const QUESTIONS_A: Question[] = [
         id: "pl_n1_002",
         category: "legislacao",
         statement: "A qual classe da sinalização vertical elas pertencem?",
-        options: ["Advertência, que alertam os condutores sobre perigos potenciais na via.", "Indicação, que informam serviços, destinos e distâncias aos condutores.", "Educação, que orientam o comportamento dos usuários da via pública.", "Regulamentação, que impõem obrigações, proibições e restrições no trânsito."],
+        options: ["Advertência, que alertam os condutores sobre perigos potenciais na via.", "Indicação, que informam serviços, destinos e distâncias aos condutores.", "Advertência, que impõem obrigações, proibições e restrições no trânsito.", "Regulamentação, que impõem obrigações, proibições e restrições no trânsito."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: círculo com orla vermelha indica regulamentação, conforme Manual de Sinalização.",
         detailedExplanation: "As placas de regulamentação (série R) são redondas, com fundo branco e borda vermelha, e elas mandam você fazer ou não fazer algo. Já as placas em losango amarelo avisam e as retangulares azuis indicam informações.",
@@ -4670,7 +4715,7 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Regra = Placa redonda.",
         incidence: "alta",
         trap: true,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "detran_ilum_001_alta",
@@ -4734,7 +4779,8 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Rodovia simples de dia = Farol baixo sempre!",
         incidence: "alta",
         trap: true,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "detran_ilum_005_alta",
@@ -4756,7 +4802,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_ilum_006_alta",
         category: "infracoes",
         statement: "Condutor pretende converter à esquerda e não aciona a seta nem faz sinal de braço. Deixar de indicar a conversão ou a mudança de faixa é infração de natureza:",
-        options: ["Infração Leve, sujeita à penalidade de advertência por escrito do órgão autuador.", "Infração Média, sujeita à penalidade de multa.", "Infração Grave, sujeita à penalidade de multa.", "Infração Gravíssima, sujeita a recolhimento imediato da CNH."],
+        options: ["Infração Leve, sujeita à penalidade de advertência por escrito do órgão autuador.", "Infração Média, sujeita à penalidade de multa.", "Infração Grave, sujeita à penalidade de multa.", "Infração Gravíssima, sujeita à penalidade de multa multiplicada por três."],
         correctIndex: 2,
         explanation: "Correta letra C: deixar de sinalizar com antecedência a conversão ou a mudança de faixa é infração grave, sujeita a multa, conforme art. 196 do CTB.",
         detailedExplanation: "O art. 196 do CTB classifica como grave deixar de indicar com antecedência, por gesto regulamentar de braço ou luz indicadora de direção, uma manobra de parada, mudança de direção ou mudança de faixa. A penalidade prevista é multa.",
@@ -4766,7 +4812,8 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Sinalize a manobra com antecedência.",
         incidence: "alta",
         trap: true,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "detran_ilum_007_alta",
@@ -4798,7 +4845,8 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Pisca rápido = Lâmpada queimada!",
         incidence: "media",
         trap: true,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "detran_30q_001",
@@ -4819,7 +4867,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_30q_002",
         category: "legislacao",
-        statement: "Na conversão à direita, o veículo se aproxima do bordo para encurtar a trajetória e proteger pedestres. Em via de duplo sentido, o condutor pretende converter à direita. Como o veículo deve ficar posicionado antes da manobra?",
+        statement: "Em via de duplo sentido, o condutor pretende converter à direita. Como o veículo deve ficar posicionado antes da manobra?",
         options: ["Aproximar-se o máximo possível do bordo direito da via enquanto sinaliza a intenção.", "Aproximar-se do eixo central da pista para ter mais ângulo e espaço de manobra.", "Manter-se exatamente no centro da faixa de rolamento e desacelerar bruscamente no momento da virada.", "Deslocar-se para o bordo esquerdo da via antes de virar para garantir visibilidade dos veículos que vêm em sentido contrário."],
         correctIndex: 0,
         explanation: "Correta letra A: Para virar à direita, encoste ao máximo no bordo direito (guia/meio-fio).",
@@ -4867,8 +4915,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_30q_005",
         category: "meio-ambiente",
-        statement: "Na condução ecológica, a manutenção preventiva que mais reduz consumo é manter os pneus sempre na pressão indicada. No programa de Condução Ecológica (Eco-driving), qual hábito de manutenção preventiva tem maior impacto direto na redução do consumo?",
-        options: ["Manter os pneus do veículo constantemente calibrados de acordo com a pressão recomendada pelo fabricante.","Manter o motor em marcha lenta por vários minutos para aquecer o veículo antes de cada trajeto.","Efetuar trocas de óleo do motor com intervalos menores que o recomendado no manual do proprietário.","Trafegar sempre com as janelas abertas em velocidades acima de 100 km/h para evitar ligar o ar-condicionado."],
+        statement: "No programa de Condução Ecológica (Eco-driving), qual hábito de manutenção preventiva tem maior impacto direto na redução do consumo?",
+        options: ["Manter os pneus do veículo constantemente calibrados de acordo com a pressão recomendada pelo fabricante.", "Manter o motor em marcha lenta por vários minutos para aquecer o veículo antes de cada trajeto.", "Efetuar trocas de óleo do motor com intervalos menores que o recomendado no manual do proprietário.", "Trafegar sempre com as janelas abertas em velocidades acima de 100 km/h para evitar ligar o ar-condicionado."],
         correctIndex: 0,
         explanation: "Correta letra A: Pneu murcho aumenta o atrito com o solo e eleva o consumo de combustível.",
         detailedExplanation: "A calibração correta reduz a resistência ao rolamento dos pneus, otimizando o consumo em até 5% e diminuindo a emissão de CO2. Janelas abertas em alta velocidade aumentam o atrito aerodinâmico.",
@@ -4958,7 +5006,8 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Sem seta na mudança = Infração GRAVE!",
         incidence: "alta",
         trap: true,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "detran_30q_012",
@@ -5091,7 +5140,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_30q_020",
         category: "meio-ambiente",
-        statement: "Para um trajeto curto na cidade, qual meio de transporte não tem custo e não emite poluentes?",
+        statement: "Para um trajeto curto na cidade, qual meio de transporte é o mais sustentável?",
         options: ["Caminhada (deslocamento a pé), de custo financeiro zero e emissão nula de poluentes.", "Ciclomotores elétricos de alta velocidade, com emissão zero porém custo de aquisição.", "Automóveis movidos a biocombustíveis em carona compartilhada paga.", "Motocicletas de baixa cilindrada com combustível flex."],
         correctIndex: 0,
         explanation: "Correta letra A: A caminhada a pé é a forma mais limpa, barata e sustentável de mobilidade ativa. O deslocamento em trajetos curtos urbanos pode ser feito sem custo algum e sem emissão de poluentes, contribuindo para a qualidade do ar da cidade.",
@@ -5184,7 +5233,8 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Seta gera previsibilidade no trânsito!",
         incidence: "media",
         trap: false,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "detran_30q_026",
@@ -5254,7 +5304,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_q24_n1",
         category: "primeiros-socorros",
         statement: "Antes do atendimento médico, o que fazer com a ingestão de líquidos?",
-        options: ["Liberar a ingestão de líquidos desde que a vítima esteja lúcida e orientada.", "Manter a vítima em jejum absoluto até a avaliação da equipe de saúde.", "Oferecer água à vítima para acalmá-la durante a espera do resgate.", "Administrá-la em suco para evitar queda de pressão arterial."],
+        options: ["Liberar a ingestão de líquidos desde que a vítima esteja lúcida e orientada.", "Manter a vítima em jejum absoluto até a avaliação da equipe de saúde.", "Oferecer água à vítima para acalmá-la durante a espera do resgate.", "Oferecer suco com açúcar para evitar queda de pressão arterial."],
         correctIndex: 1,
         explanation: "Correta letra B: Deixe o ferido sem comer e sem beber nada até o médico chegar.",
         detailedExplanation: "Não dê água nem comida para o ferido (manter em jejum), pois se ele precisar de cirurgia urgente no hospital ou desmaiar, pode se engasgar (broncoaspiração).",
@@ -5270,7 +5320,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_q25_n1",
         category: "mecanica",
         statement: "No trajeto, acende a luz de falha do arrefecimento do motor, sem vapor sob o capô. Qual o procedimento correto do condutor?",
-        options: ["Imobilizar o veículo e verificar o nível do óleo lubrificante do motor, com o veículo já parado.", "Completar o líquido de arrefecimento sem parar o veículo e prosseguir a viagem até o destino final.", "Imobilizar o veículo em local seguro e verificar o nível de líquido de arrefecimento.", "Prosseguir a viagem normalmente, pois o alerta dispensa atenção imediata do condutor naquela viagem."],
+        options: ["Imobilizar o veículo e verificar o nível do óleo lubrificante do motor, com o veículo já parado.", "Completar o líquido de arrefecimento com água da torneira e prosseguir a viagem até o destino final.", "Imobilizar o veículo em local seguro e verificar o nível de líquido de arrefecimento.", "Prosseguir a viagem em baixa velocidade, pois o alerta de arrefecimento dispensa atenção imediata."],
         correctIndex: 2,
         explanation: "Correta letra C: Luz de temperatura acendeu? Pare o carro e olhe a água do motor. O alerta de falha no arrefecimento exige parada imediata, pois o superaquecimento pode danificar o motor em poucos minutos.",
         detailedExplanation: "Se o painel avisar esquentamento no sistema de resfriamento do motor (sistema de arrefecimento), pare em local seguro e confira o nível do líquido/água com o motor frio.",
@@ -5280,7 +5330,7 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Motor quente = Pare e espere esfriar!",
         incidence: "media",
         trap: false,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "detran_q26_n1",
@@ -5361,7 +5411,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_q28_n1",
         category: "infracoes",
         statement: "Em trecho urbano com muitos pedestres, condutor mantém velocidade incompatível com a segurança e não reduz na travessia. Essa conduta é infração de natureza:",
-        options: ["Infração Gravíssima, com multa multiplicada por 3 e suspensão do direito de dirigir por doze meses.", "Infração Leve, com advertência por escrito e sem pontuação no prontuário do condutor autuado.", "Infração Gravíssima, com multa simples e 7 pontos na CNH.", "Infração Grave, com multa e 5 pontos na CNH, sem qualquer medida administrativa de remoção do veículo."],
+        options: ["Infração Gravíssima, com multa multiplicada por 3 e suspensão do direito de dirigir por doze meses.", "Infração grave, com multa e cinco pontos na CNH, por transitar em velocidade incompatível com a segurança.", "Infração Gravíssima, com multa simples e 7 pontos na CNH.", "Infração Grave, com multa e 5 pontos na CNH, sem qualquer medida administrativa de remoção do veículo."],
         correctIndex: 2,
         explanation: "Correta letra C: Não desacelerar onde há intensa movimentação de pedestres é infração gravíssima, com multa simples e 7 pontos (art. 220, XIV do CTB). Transitar em velocidade incompatível com a segurança é vedado, sobretudo onde há muitos pedestres e travessias.",
         detailedExplanation: "Deixar de reduzir a velocidade onde haja intensa movimentação de pedestres coloca vidas em risco e é infração gravíssima, punida com multa simples (Art. 220, XIV do CTB).",
@@ -5370,7 +5420,7 @@ const QUESTIONS_A: Question[] = [
         tip: "Não reduzir a velocidade perto de pedestres = Infração Grave!",
         incidence: "alta",
         trap: true,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "detran_q29_n1",
@@ -5460,7 +5510,8 @@ const QUESTIONS_A: Question[] = [
         tip: "Rodovia simples de dia = Farol baixo obrigatório (Infração média).",
         incidence: "alta",
         trap: true,
-        difficulty: 3
+        difficulty: 3,
+        group: "iluminacao-veiculo"
     },
     {
         id: "detran_alta_10",
@@ -5572,7 +5623,7 @@ const QUESTIONS_A: Question[] = [
         id: "q_new_03",
         category: "placas",
         statement: "A qual tipo de sinalização vertical ela pertence?",
-        options: ["Regulamentação, que impõe obrigações ou proibições aos condutores na via.", "Indicação, que identifica destinos, serviços auxiliares e distâncias na via.", "Advertência, que alerta para condição de perigo adiante exigindo atenção.", "Regulamentação de preferência, que determina prioridade na interseção sinalizada."],
+        options: ["Regulamentação, que impõe obrigações ou proibições aos condutores na via.", "Indicação, que identifica destinos, serviços auxiliares e distâncias na via.", "Advertência, que alerta para condição de perigo adiante exigindo atenção.", "Sinalização de obras, que informa trabalhos na pista com fundo laranja e símbolo preto."],
         correctIndex: 2,
         explanation: "Correta letra C: Correta: losango amarelo com símbolo preto é placa de advertência, conforme Anexo II do CTB. A placa losangular amarela com símbolo preto é do grupo de advertência, que antecipa condição de perigo à frente. Placa losangular de fundo amarelo com símbolo preto antecede trecho sinuoso.",
         detailedExplanation: "Placas de advertência têm formato losangular, fundo amarelo e símbolo preto.",
@@ -5583,7 +5634,7 @@ const QUESTIONS_A: Question[] = [
         group: "classificacao-sinalizacao-vertical",
         incidence: "alta",
         trap: false,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "q_new_04",
@@ -5605,7 +5656,7 @@ const QUESTIONS_A: Question[] = [
         id: "q_new_05",
         category: "direcao-defensiva",
         statement: "Em pista molhada com visibilidade reduzida, o condutor decide ultrapassar caminhão. Qual cuidado essencial deve adotar durante a manobra?",
-        options: ["Aproximar-se bastante do veículo ultrapassado para reduzir o tempo de exposição.","Sinalizar a transposição de faixa apenas no instante em que já estiver ao lado do caminhão.","Manter a velocidade da ultrapassagem, pois a chuva não aumenta a distância de frenagem.","Ampliar a distância de segurança e evitar jatos de água sobre o para-brisa."],
+        options: ["Aproximar-se bastante do veículo ultrapassado para reduzir o tempo de exposição.", "Sinalizar a transposição de faixa apenas no instante em que já estiver ao lado do caminhão.", "Ultrapassar pela direita, aproveitando a faixa livre ao lado do caminhão.", "Ampliar a distância de segurança e evitar jatos de água sobre o para-brisa."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta: na chuva, ampliar a distância e evitar cortina de água garante ultrapassagem segura. A ultrapassagem em pista molhada exige folga extra e cuidado com os jatos de água que reduzem a visão.",
         detailedExplanation: "Ultrapassar em pista molhada exige mais espaço e cuidado com jatos de água.",
@@ -5614,7 +5665,7 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Água no chão, distância no ar!",
         incidence: "media",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "q_new_06",
@@ -5653,7 +5704,7 @@ const QUESTIONS_A: Question[] = [
         id: "q_new_08",
         category: "direcao-defensiva",
         statement: "Ao pretender realizar uma conversão à esquerda em uma via urbana de duplo sentido de circulação sem canteiro central, o condutor deve posicionar o veículo:",
-        options: ["Junto ao bordo esquerdo da pista de rolamento, antes de efetuar a manobra, para ampliar o raio da curva.", "Junto ao eixo central ou à linha divisória da pista, sem invadir a faixa da contramão, antes de virar.", "No acostamento da direita, aguardando o fluxo antes de cruzar toda a via de uma só vez.", "Totalmente dentro da faixa da esquerda, destinada ao sentido contrário, antes de iniciar a conversão."],
+        options: ["Junto ao bordo esquerdo da pista de rolamento, antes de efetuar a manobra, para ampliar o raio da curva.", "Junto ao eixo central ou à linha divisória da pista, sem invadir a faixa da contramão, antes de virar.", "Junto ao bordo direito da pista, aguardando o fluxo contrário passar antes de cruzar.", "Totalmente dentro da faixa da esquerda, destinada ao sentido contrário, antes de iniciar a conversão."],
         correctIndex: 1,
         explanation: "Correta letra B: Nas vias de duplo sentido sem canteiro, para virar à esquerda aproxima-se o veículo da linha central (eixo da pista). A conversão à esquerda em via de mão dupla é manobra delicada, que exige posicionamento correto antes de virar.",
         detailedExplanation: "Em pista com circulação nos dois sentidos, a conversão à esquerda é feita junto ao eixo ou à linha divisória da pista, sem invadir a contramão. Após parar, se necessário, o condutor só transpõe a linha quando não houver risco, cedendo a passagem ao fluxo oposto.",
@@ -5663,7 +5714,7 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Esquerda na dupla = linha central.",
         incidence: "alta",
         trap: false,
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "q_new_09",
@@ -5701,7 +5752,7 @@ const QUESTIONS_A: Question[] = [
         id: "q_new_11",
         category: "direcao-defensiva",
         statement: "Em uma rodovia escura e sem iluminação pública, qual risco pode aumentar para o condutor?",
-        options: ["Redução do tempo de reação e da distância de frenagem exigida.","Dificuldade para avaliar distância e velocidade dos demais veículos.","Menor necessidade de reduzir a velocidade por causa do menor volume de trânsito.","Aumento da aderência dos pneus por causa da queda de temperatura."],
+        options: ["Redução do tempo de reação e da distância de frenagem exigida.", "Dificuldade para avaliar distância e velocidade dos demais veículos.", "Aumento do campo de visão periférica, pela menor quantidade de estímulos na via.", "Melhora da percepção de profundidade, pois os faróis destacam os obstáculos."],
         correctIndex: 1,
         explanation: "Correta letra B: à noite cai a percepção de distância e velocidade.",
         detailedExplanation: "A escuridão limita a visão periférica e dificulta avaliar distância e velocidade relativa.",
@@ -5710,7 +5761,7 @@ const QUESTIONS_A: Question[] = [
         memoryHook: "Escuro = Cuidado duplo!",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "td_01",
@@ -5808,12 +5859,13 @@ const QUESTIONS_A: Question[] = [
     {
         id: "td_11",
         category: "legislacao",
-        statement: "Na conversão à esquerda em via de mão dupla sem canteiro, o veículo parte da divisória e cede ao fluxo contrário. Em avenida de mão dupla sem canteiro central, o condutor quer converter à esquerda no retorno. Qual procedimento deve cumprir?",
+        statement: "Em avenida de mão dupla sem canteiro central, o condutor quer converter à esquerda no retorno. Qual procedimento deve cumprir?",
         options: ["Aproximar-se do bordo direito da via e executar a manobra no menor espaço possível.","Encostar no bordo esquerdo da pista, pois a manobra de mudança de direção parte da faixa da esquerda.","Dar preferência ao veículo que vier pela direita do condutor, aplicando-se a regra do cruzamento não sinalizado.","Encostar na divisória, sinalizar antes e ceder ao fluxo contrário."],
         correctIndex: 3,
         explanation: "Correta letra D: conversão à esquerda completa. Base: Art. 34 do CTB.",
         incidence: "media",
-        difficulty: 2
+        difficulty: 2,
+        trap: true
     },
     {
         id: "td_12",
@@ -5922,22 +5974,23 @@ const QUESTIONS_A: Question[] = [
     {
         id: "td_22",
         category: "direcao-defensiva",
-        statement: "Em trecho de pista esburacada, com declive forte e sem acostamento, o condutor mantém velocidade. Qual condição exige atenção total?",
-        options: ["Via urbana plana, com semáforo funcionando e faixas bem demarcadas.","Rodovia reta e plana, com acostamento amplo e iluminação no trecho.","Trecho com curva suave, declive leve e vegetação baixa nos dois bordos.","Pista ruim, declive com curva sem acostamento e bordo sem visibilidade."],
+        statement: "Qual condição exige atenção total do condutor e velocidade reduzida?",
+        options: ["Via urbana plana, com semáforo funcionando e faixas bem demarcadas.", "Rodovia reta e plana, com acostamento estreito e iluminação apenas no trecho inicial.", "Trecho com curva suave e declive leve, mas com bordo sem acostamento e vegetação alta.", "Pista ruim, declive com curva sem acostamento e bordo sem visibilidade."],
         correctIndex: 3,
         explanation: "Correta letra D: todas exigem velocidade reduzida. Base: direção defensiva e Art. 28 do CTB.",
         incidence: "media",
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "td_23",
         category: "legislacao",
-        statement: "Na conversão à direita, o veículo encosta no bordo, sinaliza antes e reduz com atenção aos pedestres na calçada. Em cruzamento urbano, o condutor pretende converter à direita com pedestres na calçada. Qual procedimento deve adotar na conversão?",
+        statement: "Em cruzamento urbano, o condutor pretende converter à direita com pedestres na calçada. Qual procedimento deve adotar na conversão?",
         options: ["Aproximar-se da linha divisória do fluxo oposto antes de executar a conversão.","Efetuar a conversão à direita apenas nos locais apropriados, como nos retornos sinalizados.","Ceder preferência apenas ao ingressar de lote lindeiro, dispensando-a na conversão à direita.","Encostar no bordo direito, sinalizar antes e reduzir com atenção aos pedestres."],
         correctIndex: 3,
         explanation: "Correta letra D: conversão à direita completa. Base: Art. 34 do CTB.",
         incidence: "media",
-        difficulty: 2
+        difficulty: 2,
+        trap: true
     },
     {
         id: "td_24",
@@ -5948,7 +6001,8 @@ const QUESTIONS_A: Question[] = [
         explanation: "Correta letra D: farol baixo nas três situações. Base: Art. 40 do CTB.",
         legalBase: "Art. 40 do CTB",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 1,
+        group: "iluminacao-veiculo"
     },
     {
         id: "td_25",
@@ -6007,12 +6061,13 @@ const QUESTIONS_A: Question[] = [
         id: "td_30",
         category: "infracoes",
         statement: "Em rodovia com máxima de 100 km/h, o radar registra 120 km/h, exatamente 20% acima do limite. Como fica classificada essa infração por excesso de velocidade?",
-        options: ["Infração de natureza média, com 4 pontos e multa administrativa.", "Registro de 5 pontos no prontuário do condutor infrator.", "Multa aplicada obrigatoriamente ao proprietário, nunca ao condutor.", "Até 20% acima: natureza grave, 5 pontos e multa ao responsável."],
+        options: ["Infração de natureza média, com 4 pontos e multa administrativa.", "Infração de natureza grave, com 5 pontos e multa administrativa.", "Infração de natureza gravíssima, com 7 pontos e multa multiplicada por três.", "Até 20% acima: natureza grave, 5 pontos e multa ao responsável."],
         correctIndex: 0,
         explanation: "Correta letra A: 120 km/h numa via de 100 km/h é exatamente 20% acima do limite, e o art. 218, I do CTB classifica como infração média (4 pontos e multa de R$ 130,16). A faixa grave só começa acima de 20% (art. 218, II) e a gravíssima, com multa multiplicada por 3, acima de 50% (art. 218, III).",
         legalBase: "Art. 218, I, II e III do CTB",
         incidence: "alta",
-        difficulty: 2
+        difficulty: 3,
+        trap: true
     },
     {
         id: "rst_01",
@@ -6075,11 +6130,11 @@ const QUESTIONS_A: Question[] = [
         id: "rst_06",
         category: "direcao-defensiva",
         statement: "Em descida longa de serra, o motorista desce em ponto morto para economizar. Qual o risco técnico de descer em banguela?",
-        options: ["Desgaste do motor por falta de lubrificação na descida.","Perda do freio motor e sobrecarga dos freios de serviço.","Travamento das rodas traseiras impedindo a conversão.","Economia de combustível sem qualquer prejuízo para os freios."],
+        options: ["Superaquecimento do motor por excesso de rotação na descida.", "Perda do freio motor e sobrecarga dos freios de serviço.", "Aumento do consumo de combustível pelo giro alto do motor.", "Economia de combustível sem qualquer prejuízo para os freios."],
         correctIndex: 1,
         explanation: "Correta letra B: sem freio motor há superaquecimento. Base: Art. 231 do CTB. Descer em ponto morto dispensa o freio motor e transfere toda a carga de frenagem aos freios do veículo.",
         incidence: "alta",
-        difficulty: 2,
+        difficulty: 3,
         image_url: ""
     },
     {
@@ -6163,22 +6218,23 @@ const QUESTIONS_A: Question[] = [
         id: "rst_14",
         category: "mecanica",
         statement: "Após rodar na rodovia, o motorista para no posto e quer calibrar os pneus quentes. Quando a pressão dos pneus deve ser verificada?",
-        options: ["Quentes, logo após rodar veloz na rodovia federal.","Frios, de preferência antes de colocar o veículo em circulação.","Junto com o alinhamento, substituindo a conferência quinzenal dos pneus.","Molhados, após rodar sob chuva forte e pista lisa."],
+        options: ["Quentes, logo após rodar veloz na rodovia federal.", "Frios, de preferência antes de colocar o veículo em circulação.", "Junto com o alinhamento, substituindo a conferência quinzenal dos pneus.", "Mornos, após rodar alguns quilômetros, descontando a pressão pelo aquecimento."],
         correctIndex: 1,
         explanation: "Correta letra B: calibragem correta é com pneu frio. Base: manual de mecânica básica.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         image_url: ""
     },
     {
         id: "rst_15",
         category: "legislacao",
-        statement: "Na conversão à esquerda em via de mão dupla, o veículo parte da posição mais à esquerda possível e cede ao fluxo oposto. Em rua de pista simples, o condutor quer virar à esquerda no cruzamento com fluxo contrário. Como deve executar essa conversão?",
+        statement: "Em rua de pista simples, o condutor quer virar à esquerda no cruzamento com fluxo contrário. Como deve executar essa conversão?",
         options: ["Aproximando o carro do bordo esquerdo da pista simples.", "Junto à divisória do fluxo e cedendo ao sentido oposto.", "Com pisca-alerta ligado e avanço sobre a retenção.", "Acelerando para concluir antes do cruzamento oposto."],
         correctIndex: 1,
         explanation: "Correta letra B: esquerda junto à divisória com preferência. Base: Art. 34 do CTB.",
         incidence: "media",
         difficulty: 2,
+        trap: true,
         image_url: ""
     },
     {
@@ -6241,41 +6297,41 @@ const QUESTIONS_A: Question[] = [
         id: "fr_06",
         category: "direcao-defensiva",
         statement: "Como o condutor deve prevenir a aquaplanagem?",
-        options: ["Acelerar para cruzar rápido o trecho alagado.","Manter pneus bons e reduzir a velocidade sob chuva.","Puxar o freio de mão ao avistar poças na pista.","Manter a velocidade, pois só o desgaste do pneu causa aquaplanagem."],
+        options: ["Acelerar para cruzar rápido o trecho alagado.", "Manter pneus bons e reduzir a velocidade sob chuva.", "Frear suavemente ao avistar poças, mantendo a velocidade de cruzeiro no restante do trecho.", "Reduzir a velocidade apenas quando a chuva for forte, mantendo os pneus até o limite de desgaste."],
         correctIndex: 1,
         explanation: "Correta letra B: pneus bons e menor velocidade. Base: direção defensiva. A aquaplanagem ocorre quando o pneu não drena a água sob o contato com o pavimento, perdendo aderência à pista. Sob chuva com poças na pista, o carro ameaça flutuar sobre a água.",
         group: "aquaplanagem",
         incidence: "media",
-        difficulty: 2,
+        difficulty: 3,
         image_url: ""
     },
     {
         id: "fr_07",
         category: "mecanica",
         statement: "Em frenagem de emergência na pista molhada, o pedal vibra sem travar as rodas. Como o sistema ABS atua nessa frenagem?",
-        options: ["Bloqueia as traseiras para evitar derrapagem lateral.","Evita o travamento e mantém a dirigibilidade do veículo.","Só atua em pista seca, sem efeito em pista molhada ou aquaplanada.","Atua só no freio motor em aclives e declives."],
+        options: ["Bloqueia as traseiras para evitar derrapagem lateral.", "Evita o travamento e mantém a dirigibilidade do veículo.", "Só atua em pista seca, sem efeito em pista molhada ou aquaplanada.", "Atua apenas nas rodas dianteiras, deixando as traseiras livres para travar."],
         correctIndex: 1,
         explanation: "Correta letra B: ABS evita trava e mantém direção. Base: mecânica básica. O sistema ABS modula a pressão de frenagem para manter as rodas girando e preservar a direção.",
         incidence: "alta",
-        difficulty: 1,
+        difficulty: 2,
         image_url: ""
     },
     {
         id: "fr_08",
         category: "direcao-defensiva",
         statement: "Em curva molhada e escorregadia, o motorista pisa forte no freio no meio da curva. O que frear com violência na curva provoca?",
-        options: ["Desengate do câmbio e aumento do giro do motor, com perda momentânea de força nas rodas.", "Derrapagem por travamento das rodas e perda de aderência.", "Perda de pressão de ar em todos os pneus juntos, o que exige calibragem imediata naquele ponto.", "Ativação da iluminação de emergência do veículo, com pisca dos faróis e das lanternas traseiras."],
+        options: ["Aumento da aderência, pois o peso se transfere para as rodas dianteiras.", "Derrapagem por travamento das rodas e perda de aderência.", "Correção automática da trajetória pelo sistema de freios ABS.", "Redução da velocidade sem perda de estabilidade, pois o freio atua nas quatro rodas."],
         correctIndex: 1,
         explanation: "Correta letra B: freio brusco em curva derrapa. Base: direção defensiva. Frear com violência no meio da curva trava as rodas e faz o veículo perder aderência, provocando derrapagem.",
         incidence: "media",
-        difficulty: 2,
+        difficulty: 3,
         image_url: ""
     },
     {
         id: "fr_09",
         category: "direcao-defensiva",
         statement: "Em descida íngreme, o motorista quer segurar o carro sem forçar os freios. Como o freio motor deve ser acionado corretamente?",
-        options: ["Com embreagem pressionada junto ao freio de mão.","Tirando o pé do acelerador e engatando marcha reduzida.","Mantendo a embreagem acionada, para desligar o freio-motor no declive.","Puxando o freio de mão em pequenos intervalos."],
+        options: ["Engatando marcha reduzida e mantendo o pé no acelerador para segurar o giro.", "Tirando o pé do acelerador e engatando marcha reduzida.", "Mantendo a embreagem acionada, para desligar o freio-motor no declive.", "Puxando o freio de mão em pequenos intervalos."],
         correctIndex: 1,
         explanation: "Correta letra B: freio motor com marcha menor. Base: direção defensiva. O freio-motor é acionado reduzindo a marcha, transferindo a frenagem ao motor sem sobrecarregar os freios.",
         incidence: "alta",
@@ -6286,11 +6342,12 @@ const QUESTIONS_A: Question[] = [
         id: "fr_10",
         category: "mecanica",
         statement: "Ao pisar no freio, o pedal afunda até o assoalho sem segurar o carro. O que esse sintoma no pedal de freio indica?",
-        options: ["Vazamento de fluido ou ar nas tubulações hidráulicas.", "Travamento da alavanca do freio de mão puxada, que mantém o pedal baixo até ser liberado pelo condutor.", "Excesso de ar nos pneus do eixo traseiro, o que reduz a área de contato com o solo da pista.", "Queima das lâmpadas de freio na traseira, sem relação com o curso do pedal no interior do veículo."],
+        options: ["Vazamento de fluido ou ar nas tubulações hidráulicas.", "Desgaste das pastilhas de freio, que aumenta o curso do pedal até o assoalho.", "Falha no hidrovácuo, que deixa o pedal rígido e exige mais força para frear.", "Superaquecimento dos discos de freio, que endurece o pedal em descidas longas."],
         correctIndex: 0,
         explanation: "Correta letra A: pedal sem resistência é fluido ou ar. Base: mecânica básica. O pedal de freio que afunda sem resistência aponta falha no sistema hidráulico de frenagem do veículo.",
         incidence: "media",
-        difficulty: 2,
+        difficulty: 3,
+        trap: true,
         image_url: ""
     },
     {
@@ -6340,7 +6397,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qe_alagamento_01",
         category: "direcao-defensiva",
-        statement: "Em alagamento, a conduta segura é avaliar a profundidade da água e evitar atravessar quando ela atinge metade da roda. Sob chuva intensa, o condutor encontra trecho alagado com água subindo na pista. Qual conduta segura deve adotar nesse alagamento?",
+        statement: "Sob chuva intensa, o condutor encontra trecho alagado com água subindo na pista. Qual conduta segura deve adotar nesse alagamento?",
         options: ["Frear brusco sobre a pista alagada e esperar a água baixar antes de retomar a viagem com segurança, sem sair do veículo.", "Acelerar forte para cruzar o trecho rápido, antes que a água suba e encubra a pista de rolamento.", "Parar em local alto ou passar em 1ª com aceleração constante, se a água estiver abaixo da metade da roda.", "Engatar 2ª e acelerar forte mesmo com água acima dos pneus, para não perder o embalo na travessia."],
         correctIndex: 2,
         explanation: "Correta letra C: água alta exige parada; baixa exige 1ª constante. Base: Art. 28 do CTB.",
@@ -6393,7 +6450,7 @@ const QUESTIONS_A: Question[] = [
         tip: "Ciclista na via = 1,5 metro de distância.",
         memoryHook: "Dê 1 e meio para o ciclista passear sem receio.",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "leg_sinal_braco_01",
@@ -6530,23 +6587,6 @@ const QUESTIONS_A: Question[] = [
         origin: "ia"
     },
     {
-        id: "ext_advertencia_01",
-        category: "infracoes",
-        statement: "Qual medida estritamente pedagógica a autoridade pode aplicar, sem reincidência em 12 meses, só para infrações leves ou médias:",
-        options: ["Advertência por escrito, aplicável às infrações graves quando houver reincidência no período de 12 meses.", "Curso de reciclagem obrigatório, ministrado pelo DETRAN em substituição imediata à advertência por escrito, sem custo ao infrator.", "Advertência por escrito, faculdade da autoridade, só em infrações leves ou médias e sem reincidência em 12 meses.", "Advertência oral registrada pelo agente no auto de infração, com efeito de suspensão após a reincidência."],
-        correctIndex: 2,
-        explanation: "Correta letra C: a advertência por escrito é a penalidade pedagógica para infrações leves ou médias sem reincidência em 12 meses, conforme art. 267 do CTB.",
-        detailedExplanation: "O art. 267 do CTB permite à autoridade converter a multa em advertência por escrito quando a infração for leve ou média e o infrator não tiver cometido a mesma infração nos últimos 12 meses. É faculdade, não obrigação.",
-        legalBase: "Art. 267 do CTB",
-        commonMistake: "Achar que a conversão em advertência é automática ou que vale para infrações graves e gravíssimas — só leves e médias.",
-        tip: "Leve ou média + primário = pode virar advertência.",
-        memoryHook: "Advertência: leveza que educa, sem reincidir.",
-        incidence: "alta",
-        trap: true,
-        difficulty: 2,
-        origin: "ia"
-    },
-    {
         id: "ext_retorno_rodovia_01",
         category: "legislacao",
         statement: "Em rodovia de pista simples sem local apropriado para retorno, como trevos ou escapes, o condutor deverá:",
@@ -6567,7 +6607,7 @@ const QUESTIONS_A: Question[] = [
         id: "ext_colar_cervical_04",
         category: "primeiros-socorros",
         statement: "Diante de motociclista com suspeita de lesão na coluna e dor intensa no pescoço, o dispositivo obrigatório para imobilizar a cervical é:",
-        options: ["Molinha de tecido resistente passada sob o queixo e sobre a cabeça, mantendo tração contínua do pescoço.", "Colar cervical rígido ou semirrígido, mantendo o pescoço em posição neutra até a remoção especializada.", "Tala rígida de madeira fixada ao pescoço com esparadrapo, mantendo o pescoço em flexão anterior suave.", "Bandagem triangular bem ajustada ao redor do pescoço, permitindo movimentos laterais limitados."],
+        options: ["Garrote aplicado ao redor do pescoço para conter o sangramento e estabilizar a cervical.", "Colar cervical rígido ou semirrígido, mantendo o pescoço em posição neutra até a remoção especializada.", "Tala rígida de madeira fixada ao pescoço com esparadrapo, mantendo o pescoço em flexão anterior suave.", "Bandagem triangular bem ajustada ao redor do pescoço, permitindo movimentos laterais limitados."],
         correctIndex: 1,
         explanation: "Correta letra B: o colar cervical imobiliza a coluna cervical em posição neutra até o resgate especializado.",
         detailedExplanation: "Garrote e torniquete servem para hemorragias em membros e seriam fatais no pescoço. Diante de trauma raquimedular, imobilize a cervical com o colar e não movimente a vítima.",
@@ -6737,7 +6777,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "cid_boa_08",
         category: "legislacao",
-        statement: "Na saída da escola, as crianças são imprevisíveis, e o condutor deve reduzir muito, redobrar atenção e estar pronto para parar. Em frente a escola no horário de saída dos alunos, com grande movimentação de crianças na calçada, o que se espera de um condutor consciente?",
+        statement: "Em frente a escola no horário de saída dos alunos, com grande movimentação de crianças na calçada, o que se espera de um condutor consciente?",
         options: ["Manter a velocidade da via, pois as crianças devem permanecer sobre a calçada e não na pista de rolamento.", "Buzinar para avisar as crianças da presença do veículo naquele trecho, evitando que atravessem.", "Passar com atenção, mantendo a velocidade para não congestionar a saída dos alunos naquele horário.", "Reduzir muito a velocidade, redobrar a atenção e estar pronto para parar de imediato."],
         correctIndex: 3,
         explanation: "Correta letra D: Perto de escola exige velocidade mínima e atenção máxima; manter ou buzinar parecem normais, mas ignoram a imprevisibilidade das crianças.",
@@ -6852,8 +6892,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "cid_boa_16",
         category: "legislacao",
-        statement: "Em calçada estreita com pedestres e ambulantes, o motorista deve reduzir e manter distância lateral, prevendo invasão. Trafegando em avenida com calçada estreita e pedestres disputando espaço com ambulantes, qual cuidado extra o motorista deve ter ao passar?",
-        options: ["Buzinar para abrir caminho entre os pedestres que disputam a calçada.","Manter a velocidade normal e confiar que os pedestres se apartam ao ouvir o veículo.","Acelerar para concluir a passagem antes que os pedestres reajam ao carro se aproximando.","Reduzir a velocidade e manter distância lateral, prevendo que alguém pise na pista."],
+        statement: "Trafegando em avenida com calçada estreita e pedestres disputando espaço com ambulantes, qual cuidado extra o motorista deve ter ao passar?",
+        options: ["Buzinar para abrir caminho entre os pedestres que disputam a calçada.", "Manter a velocidade normal e confiar que os pedestres se apartam ao ouvir o veículo.", "Acelerar para concluir a passagem antes que os pedestres reajam ao carro se aproximando.", "Reduzir a velocidade e manter distância lateral, prevendo que alguém pise na pista."],
         correctIndex: 3,
         explanation: "Correta letra D: Reduzir e dar espaço previne atropelamento se alguém cair na pista; buzinar ou manter a velocidade parecem suficientes, mas ignoram o risco.",
 
@@ -6937,8 +6977,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "cid_boa_22",
         category: "legislacao",
-        statement: "Ao cruzar com veículo em sentido contrário à noite, o condutor comuta para o farol baixo para não ofuscar o outro motorista. Ao dirigir à noite e cruzar com outro veículo em sentido contrário, qual deve ser o procedimento correto quanto ao uso dos faróis?",
-        options: ["Manter o farol alto ligado para enxergar melhor a pista escura à frente.","Comutar para farol baixo ao cruzar, evitando ofuscar a visão do outro condutor.","Acionar o pisca-alerta durante o cruzamento, avisando que o veículo está em movimento.","Alternar farol alto e baixo repetidamente para advertir o veículo contrário."],
+        statement: "Ao dirigir à noite e cruzar com outro veículo em sentido contrário, qual deve ser o procedimento correto quanto ao uso dos faróis?",
+        options: ["Manter o farol alto ligado para enxergar melhor a pista escura à frente.", "Comutar para farol baixo ao cruzar, evitando ofuscar a visão do outro condutor.", "Acionar o pisca-alerta durante o cruzamento, avisando que o veículo está em movimento.", "Alternar farol alto e baixo repetidamente para advertir o veículo contrário."],
         correctIndex: 1,
         explanation: "Correta letra B: Deve-se usar farol baixo ao cruzar para não ofuscar. Manter alto para enxergar melhor é a pegadinha clássica que causa cegueira momentânea.",
         legalBase: "Art. 40 do CTB",
@@ -6995,8 +7035,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "cid_boa_26",
         category: "legislacao",
-        statement: "O condutor ultrapassado deve facilitar a manobra, mantendo-se na faixa e reduzindo levemente a velocidade. Quando um motorista percebe que outro condutor sinalizou a intenção de ultrapassar, a atitude mais cordial e segura a adotar será qual?",
-        options: ["Manter-se na faixa, reduzir levemente e facilitar a manobra com segurança.","Acelerar para impedir que o veículo retorne à faixa e assumir a posição líder.","Deslocar-se para a faixa contrária para bloquear a passagem do veículo que ultrapassa.","Frear bruscamente para que o outro retorne logo à faixa e não demore."],
+        statement: "Quando um motorista percebe que outro condutor sinalizou a intenção de ultrapassar, a atitude mais cordial e segura a adotar será qual?",
+        options: ["Manter-se na faixa, reduzir levemente e facilitar a manobra com segurança.", "Acelerar para impedir que o veículo retorne à faixa e assumir a posição líder.", "Deslocar-se para a faixa contrária para bloquear a passagem do veículo que ultrapassa.", "Frear bruscamente para que o outro retorne logo à faixa e não demore."],
         correctIndex: 0,
         explanation: "Correta letra A: Facilitar a ultrapassagem mantendo trajetória e velocidade é cooperativo. Acelerar ou bloquear parecem defender posição, mas criam perigo.",
 
@@ -7095,8 +7135,8 @@ const QUESTIONS_A: Question[] = [
     {
         id: "cid_boa_33",
         category: "legislacao",
-        statement: "Em estreitamento com passagem para um, os condutores devem reduzir, sinalizar e ceder a vez alternadamente. Quando dois veículos chegam juntos a um estreitamento onde só passa um, a postura mais educada e segura para resolver o impasse é qual?",
-        options: ["Reduzir, sinalizar e ceder a vez alternadamente, com gesto cordial ao outro.","Avançar primeiro para garantir a vez, confiando na freada brusca do outro.","Buzinar para impor a própria vez e obrigar o outro a retroceder.","Enfileirar lado a lado e forçar passagem espremendo o outro contra o obstáculo."],
+        statement: "Quando dois veículos chegam juntos a um estreitamento onde só passa um, a postura mais educada e segura para resolver o impasse é qual?",
+        options: ["Reduzir, sinalizar e ceder a vez alternadamente, com gesto cordial ao outro.", "Avançar primeiro para garantir a vez, confiando na freada brusca do outro.", "Buzinar para impor a própria vez e obrigar o outro a retroceder.", "Enfileirar lado a lado e forçar passagem espremendo o outro contra o obstáculo."],
         correctIndex: 0,
         explanation: "Correta letra A: Ceder alternadamente com comunicação cordial resolve sem conflito. Impor-se com buzina ou avanço confunde com firmeza, mas é agressividade.",
 
@@ -7181,8 +7221,8 @@ const QUESTIONS_A: Question[] = [
         category: "legislacao",
         statement: "Ao ouvir a buzina breve de outro condutor como advertência em ponto cego, a reação mais adequada e cordial do motorista alertado será qual?",
         options: ["Responder com buzina longa e gestos para mostrar que percebeu o aviso recebido.", "Acelerar e mudar de faixa imediatamente para sair da frente do veículo que buzinou.", "Ignorar o aviso e manter a manobra, pois quem buzinou deve frear e aguardar.", "Verificar retrovisores, agradecer e ajustar posição mantendo a segurança da manobra."],
-        correctIndex: 2,
-        explanation: "Correta letra C: Acertado é checar, agradecer e corrigir com calma. Revidar com buzina longa ou ignorar parecem firmeza, mas quebram a comunicação cordial. A buzina breve em ponto cego é advertência cordial, e o alertado deve verificar espelhos e ajustar a posição.",
+        correctIndex: 3,
+        explanation: "Correta letra D: Acertado é checar, agradecer e corrigir com calma. Revidar com buzina longa ou ignorar parecem firmeza, mas quebram a comunicação cordial. A buzina breve em ponto cego é advertência cordial, e o alertado deve verificar espelhos e ajustar a posição.",
 
         incidence: "alta",
         trap: true,
@@ -7408,7 +7448,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "cid_boa_55",
         category: "legislacao",
-        statement: "O condutor envolvido em sinistro com dano material deve parar, identificar-se e responder pelos prejuízos causados. Ao bater no retrovisor de carro parado no semáforo, o causador prefere fugir temendo custo e discussão. Qual o dever ético?",
+        statement: "Ao bater no retrovisor de carro parado no semáforo, o causador prefere fugir temendo custo e discussão. Qual o dever ético?",
         options: ["Parar em local seguro, identificar-se e assumir o reparo, pois fugir agrava a falta ética.", "Fugir para evitar custo e discussão, já que pequenos danos no espelho seriam irrelevantes diante da pressa do dia a dia.", "Fugir do local, pois o CTB só exigiria a permanência do condutor quando o sinistro envolver vítima.", "Ir embora se o trânsito estiver fluindo, pois interromper o fluxo para resolver dano leve causaria mais prejuízo coletivo."],
         correctIndex: 0,
         explanation: "Correta letra A: Assumir o dano e identificar-se é dever ético, mesmo em prejuízo pequeno. Os distratores usam pressa, fluxo e custo para justificar a fuga como se fosse razoável.",
@@ -7605,7 +7645,7 @@ const QUESTIONS_B: Question[] = [
         id: "cid_boa_69",
         category: "legislacao",
         statement: "Com neblina intensa na rodovia, o motorista reduz, amplia a distância e liga o farol baixo. Essa atitude está:",
-        options: ["Correta: reduzir a velocidade, ampliar a distância e usar farol baixo aumenta a segurança e a visibilidade.","Errada: deve manter a velocidade e usar farol alto, pois a luz forte atravessa a neblina e afasta o sono.","Errada: deve acelerar para sair logo da neblina, pois quanto menor o tempo no local menor seria o risco de aquaplanagem.","Errada: deve colar no veículo da frente e usar suas lanternas como guia, sem reduzir a velocidade."],
+        options: ["Reduzir a velocidade, ampliar a distância e usar farol baixo aumenta a segurança e a visibilidade.", "Manter a velocidade e usar farol alto, pois a luz forte atravessa a neblina e afasta o sono.", "Acelerar para sair logo da neblina, pois quanto menor o tempo no local menor seria o risco de aquaplanagem.", "Colar no veículo da frente e usar suas lanternas como guia, sem reduzir a velocidade."],
         correctIndex: 0,
         explanation: "Correta letra A: Com neblina o correto é reduzir, espaçar e usar farol baixo. Farol alto e colar no outro parecem soluções, mas ofuscam e causam colisão.",
 
@@ -7857,7 +7897,7 @@ const QUESTIONS_B: Question[] = [
         id: "fix_categoria_d_05",
         category: "legislacao",
         statement: "A categoria D corresponde à habilitação para condutores de:",
-        options: ["Veículo motorizado utilizado no transporte de passageiros, cuja lotação seja inferior a oito lugares, excluído o do motorista.","Veículo motorizado utilizado no transporte de cargas, cuja massa bruta total exceda a 3,5 toneladas.","Veículo motorizado utilizado no transporte de passageiros, cuja lotação exceda a oito lugares, excluído o do motorista.","Veículo motorizado utilizado no transporte de passageiros, exceto passageiros do transporte coletivo."],
+        options: ["Veículo motorizado utilizado no transporte de passageiros, cuja lotação seja inferior a oito lugares, excluído o do motorista.", "Veículo motorizado utilizado no transporte de cargas, cuja massa bruta total exceda a 3,5 toneladas.", "Veículo motorizado utilizado no transporte de passageiros, cuja lotação exceda a oito lugares, excluído o do motorista.", "Veículo motorizado utilizado no transporte de passageiros, cuja lotação seja de até oito lugares, excluído o do motorista."],
         correctIndex: 2,
         explanation: "Correta letra C: categoria D é para passageiros com lotação superior a 8 lugares, sem contar o motorista, conforme art. 143 do CTB.",
         detailedExplanation: "A categoria D abrange ônibus, micro-ônibus e vans de passageiros acima de 8 lugares. Carga acima de 3.500 kg é categoria C, e lotação até 8 passageiros é categoria B.",
@@ -7905,7 +7945,7 @@ const QUESTIONS_B: Question[] = [
         id: "fix_lei_seca_09",
         category: "infracoes",
         statement: "Segundo a Lei Seca, qual regra se aplica ao condutor que ingeriu bebida alcoólica?",
-        options: ["O condutor que beber até 3 copos de cerveja não pode ser multado.","O condutor só responde pela infração se recusar o teste do bafômetro.","O condutor que beber não deve dirigir.","O condutor e o passageiro podem beber a mesma quantidade de cerveja."],
+        options: ["O condutor que beber até 3 copos de cerveja não pode ser multado.", "O condutor só responde pela infração se recusar o teste do bafômetro.", "O condutor que beber não deve dirigir.", "O condutor só responde pela infração se houver concentração igual ou superior a 0,6 g/L de sangue."],
         correctIndex: 2,
         explanation: "Correta letra C: a Lei Seca não admite quantidade segura — quem bebe, não dirige.",
         detailedExplanation: "Não há copos liberados: qualquer concentração acima do limite gera infração gravíssima (art. 165), e a partir de 6 decigramas há crime (art. 306). Passageiro não dirige, mas o condutor tolerância é zero na prática.",
@@ -7914,7 +7954,7 @@ const QUESTIONS_B: Question[] = [
         tip: "Bebeu? Não dirija. Não há dose segura.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
@@ -7994,14 +8034,14 @@ const QUESTIONS_B: Question[] = [
         id: "fix_def_seguimento_15",
         category: "direcao-defensiva",
         statement: "Em direção defensiva, manter a distância segura em relação ao veículo que segue à frente é o principal meio de evitar a colisão traseira, e essa distância varia conforme as condições de trânsito. Ela corresponde exatamente a:",
-        options: ["Aquela que você deve manter entre o seu veículo e o que vai à frente, de forma que possa parar seu veículo sem colidir.","Aquela que o seu veículo percorre desde o momento em que você vê o perigo até a parada total do seu veículo.","Aquela que seu veículo percorre desde o momento em que você vê a situação de perigo até o momento em que pisa no freio.","Aquela que seu veículo percorre desde a aplicação do freio até a parada total do veículo."],
+        options: ["Aquela que você deve manter entre o seu veículo e o que vai à frente, de forma que possa parar seu veículo sem colidir.", "Aquela que o seu veículo percorre desde o momento em que você vê o perigo até a parada total do seu veículo.", "Aquela que seu veículo percorre desde o momento em que você vê a situação de perigo até o momento em que pisa no freio.", "Aquela que seu veículo percorre desde a aplicação do freio até a parada total do veículo."],
         correctIndex: 0,
         explanation: "Correta letra A: seguimento é o espaço mantido à frente para parar sem colidir; as demais definem distância de parada, de reação e de frenagem.",
         detailedExplanation: "Distância de parada = reação + frenagem. Distância de reação = do ver ao pisar no freio. Seguimento é prevenção mantida continuamente, medida pela regra dos 2 segundos.",
         tip: "Seguimento = espaço vivo à frente. Reação + frenagem = parada.",
         incidence: "alta",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -8216,14 +8256,14 @@ const QUESTIONS_B: Question[] = [
         id: "fix_verificacoes_diarias_30",
         category: "mecanica",
         statement: "Verificações diárias no veículo. Assinale a alternativa que contém apenas itens de verificação diária:",
-        options: ["Cintos, calibragem dos pneus, nível do óleo e do líquido de arrefecimento.","Limpeza do bagageiro, lavagem da carroceria e aspiração dos bancos.","Cintos, nível do óleo e troca do filtro de ar a cada 10.000 km rodados.","Apenas calibragem semanal, dispensando as demais verificações diárias."],
+        options: ["Cintos, calibragem dos pneus, nível do óleo e do líquido de arrefecimento.", "Nível do óleo, troca do filtro de ar e calibragem dos pneus com o estepe.", "Cintos, nível do óleo e troca do filtro de ar a cada 10.000 km rodados.", "Cintos, calibragem dos pneus e nível do fluido de freio, dispensando o óleo do motor."],
         correctIndex: 0,
         explanation: "Correta letra A: cintos, pneus, óleo e arrefecimento se conferem todo dia; limpeza e filtro não são diários. Antes de sair, o condutor deve checar os itens de segurança mais críticos do veículo, sem exigir ferramentas nem grande tempo.",
         detailedExplanation: "Cinco minutos antes de sair evitam pane: cintos funcionando, pneus na pressão, óleo e água no nível. Bagageiro limpo é organização, e filtro de ar segue o plano de revisões.",
         tip: "Todo dia: cinto + pneu + óleo + água.",
         incidence: "alta",
         trap: false,
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -8528,7 +8568,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l01_04",
         category: "legislacao",
-        statement: "Na ausência de passeio utilizável, o pedestre caminha pelo bordo da pista em fila única, com prioridade sobre os veículos. Em via urbana sem passeio, ou quando não for possível utilizá-lo, a circulação de pedestres na pista de rolamento deve ser feita:",
+        statement: "Em via urbana sem passeio, ou quando não for possível utilizá-lo, a circulação de pedestres na pista de rolamento deve ser feita:",
         options: ["Pelo eixo da pista, em fila única, com prioridade sobre os veículos que trafegam nos dois sentidos da via.", "Pelo bordo da pista, em fila única e com prioridade sobre os veículos, salvo proibição ou risco à segurança.", "Pelo bordo da pista, em fila dupla, em sentido contrário ao dos veículos, para melhor visibilidade e segurança.", "Pelo bordo da pista, em fila única, em sentido contrário, em qualquer via urbana, mesmo onde houver sinalização."],
         correctIndex: 1,
         explanation: "Correta letra B: Em área urbana, o art. 68, § 2º, manda o pedestre usar o bordo da pista, em fila única, com prioridade sobre os veículos. A D é a pegadinha: \"em sentido contrário ao dos veículos\" é regra das vias rurais sem acostamento (art. 68, § 3º). A e C trocam o eixo e a fila, que não existem na norma.",
@@ -8985,7 +9025,7 @@ const QUESTIONS_B: Question[] = [
         id: "l02_60",
         category: "placas",
         statement: "Observe a placa abaixo (A-15). O que essa sinalização de advertência indica?",
-        options: ["Semáforo à frente, sem exigir preparação para parar, pois o sinal será sempre verde no trecho.", "Pista escorregadia imediatamente após a curva, exigindo redução de velocidade e cuidado.", "Mão única adiante, com circulação em um só sentido, dispensada a atenção ao fluxo contrário.", "Parada obrigatória à frente: reduzir e preparar-se para parar."],
+        options: ["Semáforo à frente, sem necessidade de reduzir a velocidade antes do cruzamento.", "Pista escorregadia imediatamente após a curva, exigindo redução de velocidade e cuidado.", "Mão única adiante, com circulação em um só sentido, dispensada a atenção ao fluxo contrário.", "Parada obrigatória à frente: reduzir e preparar-se para parar."],
         correctIndex: 3,
         explanation: "Correta letra D: A-15 adverte parada obrigatória à frente (R-1 mais adiante). Semáforo à frente é A-14; mão dupla é A-25; pista escorregadia é A-28. O código A-15 integra o grupo das placas de advertência, que antecipam ao condutor uma situação de especial atenção adiante na pista.",
         legalBase: "Anexo II do CTB — A-15",
@@ -9115,7 +9155,7 @@ const QUESTIONS_B: Question[] = [
         id: "placa_ind_a44",
         category: "placas",
         statement: "O desenho da placa A-44 representa o fenômeno que será encontrado no trecho, servindo de alerta antecipado ao condutor durante a trajetória. Observe a placa abaixo (A-44). O que essa sinalização de advertência indica?",
-        options: ["Regulamentação: proíbe circular com velocidade acima de 40 km/h.", "Advertência: alerta para vento lateral no trecho à frente.", "Indicação: informa posto de combustível no acostamento.", "Regulamentação: obriga ligar o pisca-alerta sob vento forte."],
+        options: ["Regulamentação: proíbe circular com velocidade acima de 40 km/h.", "Advertência: alerta para vento lateral no trecho à frente.", "Advertência: alerta para pista escorregadia no trecho à frente.", "Regulamentação: obriga ligar o pisca-alerta sob vento forte."],
         correctIndex: 1,
         explanation: "Correta letra B: losango amarelo é advertência; A-44 avisa vento lateral. Não impõe velocidade nem pisca-alerta.",
         legalBase: "Anexo II do CTB — A-44",
@@ -9157,7 +9197,7 @@ const QUESTIONS_B: Question[] = [
         id: "placa_ind_a42c",
         category: "placas",
         statement: "O código A-42c pertence ao grupo de placas de advertência sobre a configuração da pista de rolamento adiante, com canteiro ou obstáculo. Observe a placa abaixo (A-42c). O que essa sinalização de advertência indica?",
-        options: ["Início de pista dupla com fluxos opostos separados por canteiro central, com duas faixas por sentido.", "Transição de pista dupla para pista simples, com fim do canteiro adiante, exigindo atenção do condutor.", "Divisão da pista por canteiro ou obstáculo em vias de mesmo sentido de circulação.", "Obrigação de mudar o sentido de direção na via a partir daquele ponto, com retorno obrigatório adiante."],
+        options: ["Início de pista dupla com fluxos opostos separados por canteiro central, com duas faixas por sentido.", "Transição de pista dupla para pista simples, com fim do canteiro adiante, exigindo atenção do condutor.", "Divisão da pista por canteiro ou obstáculo em vias de mesmo sentido de circulação.", "Estreitamento de pista ao centro, com redução do número de faixas adiante."],
         correctIndex: 2,
         explanation: "Correta letra C: A-42c adverte pista dividida no mesmo sentido (canteiro ou obstáculo). Início de pista dupla com sentidos opostos é A-42a; fim da dupla / volta à simples é A-42b. Advertência não obriga mudar o sentido.",
         legalBase: "Anexo II do CTB — A-42c",
@@ -9172,7 +9212,7 @@ const QUESTIONS_B: Question[] = [
         id: "placa_ind_tipo_adv",
         category: "placas",
         statement: "A qual grupo da sinalização vertical ela pertence?",
-        options: ["Regulamentação, pois o amarelo impõe ordem de parada imediata.", "Advertência, pois alerta sobre condição perigosa à frente.", "Indicação, pois informa destinos e distâncias na rodovia.", "Sinalização horizontal, pois o losango marca a faixa de pedestres."],
+        options: ["Regulamentação, pois o amarelo impõe ordem de parada imediata.", "Advertência, pois alerta sobre condição perigosa à frente.", "Indicação, pois informa destinos e distâncias na rodovia.", "Regulamentação, pois o losango amarelo impõe redução obrigatória de velocidade no trecho."],
         correctIndex: 1,
         explanation: "Correta letra B: bora entender — losango amarelo com desenho preto = ADVERTÊNCIA: atenção, tem perigo à frente. Regulamentação é a circular vermelha; indicação é verde ou azul (Anexo II do CTB). A placa losangular de fundo amarelo com pictograma preto é do grupo de advertência, que alerta para perigo adiante. Placa em forma de losango (quadrado apoiado na ponta), fundo amarelo e pictograma preto.",
         tip: "Losango amarelo = advertência · circular vermelha = regra",
@@ -9180,7 +9220,7 @@ const QUESTIONS_B: Question[] = [
         group: "classificacao-sinalizacao-vertical",
         incidence: "altissima",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     // Sem imagem: cobra cor/forma da indicação (retângulo azul de serviço auxiliar).
@@ -9243,12 +9283,12 @@ const QUESTIONS_B: Question[] = [
         id: "l02_68",
         category: "legislacao",
         statement: "A linha de retenção, marca transversal de cor branca, indica ao condutor:",
-        options: ["O local limite em que o veículo deve parar.", "O local destinado à travessia de pedestres.", "A obrigatoriedade de reduzir a velocidade, sem parar.", "A proibição de estacionar a menos de cinco metros."],
+        options: ["O local limite em que o veículo deve parar.", "O local destinado à travessia de pedestres.", "A obrigatoriedade de reduzir a velocidade, sem parar.", "A área de espera das motos, entre a linha de retenção e a faixa de pedestres."],
         correctIndex: 0,
-        explanation: "Correta letra A: a linha de retenção marca o ponto exato em que o veículo deve parar, como diante do sinal vermelho ou da placa PARE. A B descreve a faixa de travessia de pedestres, que é outra marca transversal. A C e a D criam obrigações que não decorrem dessa linha: reduzir sem parar é regra de advertência, e a distância de cinco metros vem de outra norma. A linha de retenção é marca horizontal transversal aplicada no pavimento antes das interseções sinalizadas, em local de parada obrigatória.",
+        explanation: "Correta letra A: a linha de retenção marca o ponto exato em que o veículo deve parar, como diante do sinal vermelho ou da placa PARE. A B descreve a faixa de travessia de pedestres, que é outra marca transversal. A D descreve o bolsão, a área de espera das motos, que fica depois da linha de retenção — não é a linha.",
         legalBase: "Anexo II do CTB — Sinalização horizontal",
         incidence: "media",
-        trap: false,
+        trap: true,
         difficulty: 2,
         origin: "ia"
     },
@@ -9319,7 +9359,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l02_75",
         category: "legislacao",
-        statement: "Durante obras e serviços na via, a sinalização temporária é instalada sem substituir as demais, que mantêm suas cores e funções originais. Em relação à sinalização de obras, assinale a alternativa CORRETA:",
+        statement: "Em relação à sinalização de obras, assinale a alternativa CORRETA:",
         options: ["A sinalização temporária é laranja e preto; a de regulamentação, a horizontal e a semafórica mantêm suas características.", "Todas as placas adotam o padrão laranja durante a obra, inclusive as de regulamentação e de advertência permanente.", "A sinalização de obras substitui a de regulamentação, pois a temporária prevalece sobre a permanente durante toda a obra.", "As placas de obras seguem as cores da advertência permanente, amarelo e preto, com a mesma finalidade de alerta."],
         correctIndex: 0,
         explanation: "Correta letra A: só o material temporário de obras é laranja e preto; a regulamentação, a sinalização horizontal e a semafórica continuam com seus padrões normais. A B e a C exageram na temporariedade, como se a obra criasse um trânsito à parte, sem normas. A D confunde com a advertência permanente, cuja cor é o amarelo — é a confusão mais comum nesse tema.",
@@ -9377,7 +9417,7 @@ const QUESTIONS_B: Question[] = [
         explanation: "Correta letra D: na colisão frontal as velocidades se somam, 60 + 60 = 120 km/h de impacto equivalente. A A é a ideia errada de que cada um bate apenas com a sua própria velocidade, o que desvaloriza o risco da manobra na contramão. B e C inventam valores intermediários que não decorrem da soma das energias envolvidas.",
         incidence: "media",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -9397,7 +9437,7 @@ const QUESTIONS_B: Question[] = [
         id: "l02_92",
         category: "legislacao",
         statement: "Como pode ser obtida a verificação do estado de alteração da capacidade psicomotora do condutor?",
-        options: ["Exclusivamente o teste de etilômetro, aplicado no local da abordagem pelo agente autuador de trânsito.", "Exclusivamente o exame de sangue, mediante ordem judicial, em serviço de saúde credenciado pelo órgão.", "Teste de alcoolemia, exame clínico, perícia, vídeo, prova testemunhal ou outros meios admitidos.", "Apenas a prova testemunhal, mesmo sem qualquer elemento técnico ou registro de aparelho de medição."],
+        options: ["Exclusivamente o teste de etilômetro, aplicado no local da abordagem pelo agente autuador de trânsito.", "Exclusivamente o exame de sangue, mediante ordem judicial, em serviço de saúde credenciado pelo órgão.", "Teste de alcoolemia, exame clínico, perícia, vídeo, prova testemunhal ou outros meios admitidos.", "A prova testemunhal, mesmo sem qualquer elemento técnico ou registro de aparelho de medição."],
         correctIndex: 2,
         explanation: "Correta letra C: a lei admite meios variados de prova, sempre com direito à contraprova. A A e a B são as leituras mais comuns, mas restringem demais: o bafômetro e o exame de sangue são os mais usados, não os únicos. A D inverte a lógica — a prova testemunhal é admitida, mas nunca como único elemento de constatação. A alteração da capacidade psicomotora do condutor pode ser comprovada por diversos meios de prova admitidos na legislação de trânsito.",
         legalBase: "Art. 306, § 2º do CTB",
@@ -9464,7 +9504,7 @@ const QUESTIONS_B: Question[] = [
         id: "l02_100",
         category: "legislacao",
         statement: "O condutor envolvido em sinistro de trânsito ou que for alvo de fiscalização de trânsito poderá ser submetido a:",
-        options: ["Apenas exame de sangue, colhido mediante ordem judicial em serviço de saúde previamente indicado pela autoridade de trânsito.", "Apenas o teste de etilômetro, vedada a perícia ou qualquer outro meio técnico de verificação da embriaguez do condutor.", "Teste, exame clínico ou perícia que certifique a influência de álcool ou outra substância psicoativa.", "O teste de alcoolemia aplicado a qualquer condutor, independentemente de suspeita ou de envolvimento em sinistro."],
+        options: ["Exame de sangue, colhido mediante ordem judicial em serviço de saúde previamente indicado pela autoridade de trânsito.", "O teste de etilômetro, vedada a perícia ou qualquer outro meio técnico de verificação da embriaguez do condutor.", "Teste, exame clínico ou perícia que certifique a influência de álcool ou outra substância psicoativa.", "O teste de alcoolemia aplicado a qualquer condutor, independentemente de suspeita ou de envolvimento em sinistro."],
         correctIndex: 2,
         explanation: "Correta letra C: o art. 277 admite vários procedimentos de verificação, desde que por meios técnicos ou científicos, na forma disciplinada pelo Contran. A A e a B restringem a fiscalização a um único meio e são os erros mais comuns. A D amplia a fiscalização: o art. 277 só autoriza esses procedimentos em sinistro de trânsito ou sob suspeita de alteração, nunca de forma generalizada a qualquer condutor.",
         legalBase: "Art. 277 do CTB",
@@ -9529,8 +9569,8 @@ const QUESTIONS_B: Question[] = [
         explanation: "Correta letra B: a luz vermelha individualiza a ordem — só param os veículos para os quais ela é dirigida. A A é a leitura de quem associa luz vermelha a trânsito inteiro parado e ignora que o sinal se dirige a alguém. A C confunde com o gesto de movimentos verticais e a D inverte a ordem de parada. A luz vermelha agitada pelo agente com braço estendido sinaliza ordem de parada dirigida aos veículos apontados.",
         legalBase: "Manual para Primeira Habilitação de Condutores (item 1.5.6)",
         incidence: "alta",
-        trap: false,
-        difficulty: 1,
+        trap: true,
+        difficulty: 2,
         group: "gestos-agente",
         origin: "ia"
     },
@@ -9564,13 +9604,13 @@ const QUESTIONS_B: Question[] = [
         id: "l03_110",
         category: "legislacao",
         statement: "Antes de iniciar manobra que implique deslocamento lateral, o condutor deve indicar seu propósito, de forma clara e com a devida antecedência, por meio:",
-        options: ["Apenas da luz indicadora de direção, dispensado o gesto convencional de braço em qualquer situação.", "Apenas de gesto convencional de braço, dispensada a luz indicadora por economia do veículo.", "Da luz indicadora de direção do veículo ou de gesto convencional de braço.", "Da buzina, em toque breve, seguida do pisca-alerta, que sinaliza a manobra aos demais condutores."],
+        options: ["Apenas da luz indicadora de direção, dispensado o gesto convencional de braço em qualquer situação.", "Apenas de gesto convencional de braço, dispensada a luz indicadora em qualquer situação.", "Da luz indicadora de direção do veículo ou de gesto convencional de braço.", "Da buzina, em toque breve, seguida do pisca-alerta, que sinaliza a manobra aos demais condutores."],
         correctIndex: 2,
         explanation: "Correta letra C: o art. 35 admite os dois meios, o que dá alternativa ao condutor, por exemplo, com a lâmpada queimada. A A e a B restringem a manobra a um só meio e erram porque a lei usa a conjunção ou. A D mistura a buzina (art. 41) e o pisca-alerta (art. 40), que não servem para indicar deslocamento lateral. A antecedência da sinalização dá tempo aos demais condutores de reagirem à manobra que será executada.",
         legalBase: "Art. 35 do CTB",
         incidence: "altissima",
         trap: false,
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -9706,7 +9746,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l03_149",
         category: "legislacao",
-        statement: "A via é dividida em áreas com destinações específicas e níveis distintos, e uma delas não recebe veículos: fica segregada da pista de rolamento e é reservada aos pedestres e, quando possível, à vegetação. Essa parte da via é:",
+        statement: "A via é dividida em áreas com destinações específicas e níveis distintos, e uma delas não recebe veículos: fica segregada da pista de rolamento. Essa parte da via é:",
         options: ["Destinada à parada ou estacionamento de veículos em caso de emergência, como ocorre no acostamento da via, em qualquer horário.", "Destinada à circulação normal de veículos de pequeno porte, em velocidade reduzida, junto ao bordo da pista.", "Segregada e em nível diferente, não destinada a veículos, reservada a pedestres e, quando possível, à vegetação.", "Delimitada por linhas de bordo da pista de rolamento, destinada ao estacionamento regular de veículos."],
         correctIndex: 2,
         explanation: "Correta letra C: A C é a definição literal do Anexo I. A A descreve o acostamento, que é a parte da via usada em emergência. A B inverte a finalidade — a calçada justamente não recebe veículos — e a D mistura linhas de bordo, que delimitam a pista de rolamento, com estacionamento.",
@@ -9825,7 +9865,7 @@ const QUESTIONS_B: Question[] = [
         id: "l04_162",
         category: "legislacao",
         statement: "Um proprietário circula com o veículo sem o licenciamento anual regular. Quem responde pela infração é:",
-        options: ["O proprietário, pois lhe cabe a responsabilidade pela prévia regularização e pelas formalidades exigidas.", "Sempre o condutor, por ser quem dirige o veículo no momento da abordagem realizada pelo agente de trânsito.", "O condutor e o proprietário, de forma solidária, desde a lavratura do auto de infração.", "Quem lhe emprestou o veículo, ao transferir a obrigação de cuidado ao mutuário do bem."],
+        options: ["O proprietário, pois lhe cabe a responsabilidade pela prévia regularização e pelas formalidades exigidas.", "Sempre o condutor, por ser quem dirige o veículo no momento da abordagem realizada pelo agente de trânsito.", "O condutor e o proprietário, de forma solidária, desde a lavratura do auto de infração.", "O proprietário, apenas se ele também for o condutor no momento da abordagem."],
         correctIndex: 0,
         explanation: "Correta letra A: o art. 257, § 2º, atribui ao proprietário a responsabilidade pela prévia regularização e pelas formalidades exigidas para o trânsito do veículo. A B é a mais tentadora, porque a regra geral é a do art. 257, § 3º, que impõe ao condutor as infrações decorrentes de atos praticados na direção — e licenciamento não é ato de direção. O licenciamento anual é obrigação do proprietário do veículo, e a circulação sem a regularização caracteriza infração própria.",
         legalBase: "Art. 257, § 2º, do CTB",
@@ -9839,8 +9879,8 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         statement: "Um condutor, que não é o proprietário do veículo, avança o sinal vermelho. Quem responde por essa infração?",
         options: ["Sempre do proprietário do veículo, ainda que o condutor esteja plenamente identificado no auto de infração.", "Do condutor; não sendo imediata a identificação, o proprietário dispõe de 30 dias para apresentá-lo.", "Do principal condutor, pois a notificação da autuação já o designa responsável de forma imediata.", "Do condutor, mas apenas quando o veículo estiver registrado em seu nome no prontuário do órgão."],
-        correctIndex: 2,
-        explanation: "Correta letra C: ao condutor cabem as infrações decorrentes de atos praticados na direção (art. 257, § 3º) e, não sendo imediata a identificação, o § 7º dá 30 dias, contados da notificação da autuação, ao principal condutor ou ao proprietário para apresentá-lo. A A é a pegadinha: sem a indicação tempestiva a responsabilidade migra, mas a regra parte do condutor. A responsabilidade pela infração de trânsito recai sobre o condutor, com mecanismo próprio de identificação do principal condutor.",
+        correctIndex: 1,
+        explanation: "Correta letra B: ao condutor cabem as infrações decorrentes de atos praticados na direção (art. 257, § 3º) e, não sendo imediata a identificação, o § 7º dá 30 dias, contados da notificação da autuação, ao principal condutor ou ao proprietário para apresentá-lo. A A é a pegadinha: sem a indicação tempestiva a responsabilidade migra, mas a regra parte do condutor. A responsabilidade pela infração de trânsito recai sobre o condutor, com mecanismo próprio de identificação do principal condutor.",
         legalBase: "Art. 257, §§ 3º e 7º, do CTB",
         incidence: "alta",
         trap: true,
@@ -9942,26 +9982,26 @@ const QUESTIONS_B: Question[] = [
         id: "l04_172",
         category: "legislacao",
         statement: "As medidas adotadas pelas autoridades de trânsito e seus agentes têm por objetivo prioritário:",
-        options: ["A arrecadação de recursos para o órgão de trânsito.", "A fluidez do trânsito em horários de pico.", "A punição exemplar do infrator.", "A proteção à vida e à incolumidade física da pessoa."],
+        options: ["A fluidez do trânsito, com prioridade sobre a proteção à vida e à incolumidade física.", "A fluidez do trânsito em horários de pico.", "A retirada imediata do veículo da via, em qualquer infração cometida.", "A proteção à vida e à incolumidade física da pessoa."],
         correctIndex: 3,
         explanation: "Correta letra D: o § 1º do art. 269 fixa como objetivo prioritário a proteção à vida e à incolumidade física da pessoa. A B é a mais tentadora: a fluidez é um objetivo do trânsito (art. 1º), mas não é o prioritário das medidas administrativas. A A e a C são percepções comuns sobre a fiscalização, não objetivos legais. As autoridades de trânsito adotam medidas administrativas com finalidade clara prevista na lei, e não meramente arrecadatória.",
         legalBase: "Art. 269, § 1º, do CTB",
         incidence: "media",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
         id: "l04_173",
         category: "legislacao",
         statement: "Com documentos em meio digital, como as medidas administrativas de recolhimento da CNH, PPD, CRLV e CLA devem ser realizadas?",
-        options: ["Por meio de registro no Renach ou no Renavam, conforme o caso, na forma estabelecida pelo Contran.", "Mediante retenção do veículo, até que o condutor apresente o documento em papel ou no aplicativo oficial.", "Não podem ser realizadas, por se tratar de documento digital, devendo-se aguardar a via judicial.", "Mediante impressão do documento no local da fiscalização, às expensas do órgão autuador."],
+        options: ["Por meio de registro no Renach ou no Renavam, conforme o caso, na forma estabelecida pelo Contran.", "Mediante retenção do veículo, até que o condutor apresente o documento em papel ou no aplicativo oficial.", "Por meio de anotação no prontuário do condutor, sem registro no Renach ou no Renavam.", "Por meio de registro no Renavam para todos os documentos, inclusive a CNH."],
         correctIndex: 0,
         explanation: "Correta letra A: o art. 269, § 5º, incluído pela Lei 14.071/2020, determina que, para documentos em meio digital, o recolhimento seja feito por registro no Renach ou no Renavam, conforme o caso. A C é a pegadinha: a digitalização do documento não impede a medida — apenas muda a sua forma. Com documentos em meio digital, as medidas administrativas de recolhimento passam a ser registradas nos bancos oficiais de dados.",
         legalBase: "Art. 269, § 5º, do CTB",
         incidence: "baixa",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -10058,7 +10098,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l04_197",
         category: "infracoes",
-        statement: "O condutor envolvido em sinistro grave para o qual haja contribuído deve se submeter a curso de reciclagem, mesmo sem processo judicial. Um condutor se envolve em sinistro grave para o qual haja contribuído, sem processo judicial contra ele. Ele:",
+        statement: "Um condutor se envolve em sinistro grave para o qual haja contribuído, sem processo judicial contra ele. Ele:",
         options: ["Será submetido a curso de reciclagem.", "Terá o documento de habilitação cassado.", "Fica isento de qualquer medida, por não haver processo judicial.", "Receberá apenas advertência por escrito, se for a primeira infração."],
         correctIndex: 0,
         explanation: "Correta letra A: o art. 268, III, na redação da Lei 14.599/2023, impõe o curso de reciclagem ao infrator que se envolver em sinistro grave para o qual haja contribuído, independentemente de processo judicial — a expressão \"independentemente de processo judicial\" é justamente o que a C desconhece. A B confunde com o art. 263, III, que exige condenação judicial para a cassação.",
@@ -10120,7 +10160,7 @@ const QUESTIONS_B: Question[] = [
         id: "l05_205",
         category: "legislacao",
         statement: "Os condutores da categoria B são autorizados a conduzir veículo automotor da espécie motor-casa cujo peso não exceda a:",
-        options: ["3.500 kg.", "6.000 kg.", "4.250 kg.", "8.000 kg."],
+        options: ["3.500 kg.", "6.000 kg.", "4.250 kg.", "5.000 kg."],
         correctIndex: 1,
         explanation: "Correta letra B: O art. 143, § 2º, estabelece 6.000 kg (ou lotação de até 8 lugares) para a motor-casa. A A é o limite geral da categoria B, e a C é a exceção dos veículos elétricos. A categoria B abrange determinados veículos especiais, com limite legal de peso bruto total próprio.",
         legalBase: "Art. 143, § 2º, do CTB",
@@ -10133,7 +10173,7 @@ const QUESTIONS_B: Question[] = [
         id: "l05_206",
         category: "legislacao",
         statement: "Além dos candidatos à primeira habilitação, em qual situação a avaliação psicológica será exigida?",
-        options: ["Em toda renovação da CNH, para qualquer condutor, independentemente da idade ou da categoria.", "Apenas para condutores com mais de 70 anos, na renovação do documento de habilitação.", "Apenas na mudança da categoria B para a A, quando o condutor passa a conduzir motocicletas.", "Para o condutor que pretenda exercer atividade remunerada ao veículo."],
+        options: ["Em toda renovação da CNH, para qualquer condutor, independentemente da idade ou da categoria.", "Apenas para condutores com mais de 70 anos, na renovação do documento de habilitação.", "Apenas na mudança de categoria, para qualquer categoria superior.", "Para o condutor que pretenda exercer atividade remunerada ao veículo."],
         correctIndex: 3,
         explanation: "Correta letra D: A avaliação psicológica é exigida na primeira habilitação e para quem pretenda exercer atividade remunerada ao veículo. A A é a ideia mais comum, de que \"toda renovação\" exige exame psicológico.",
         legalBase: "Art. 147, § 3º, do CTB",
@@ -10198,7 +10238,7 @@ const QUESTIONS_B: Question[] = [
         id: "l05_211",
         category: "legislacao",
         statement: "A exclusão do cadastro no RNPC ocorre, entre outras hipóteses:",
-        options: ["Quando for atribuída ao cadastrado pontuação por infração.","Quando o cadastrado completar 50 anos.","Quando o cadastrado mudar de Estado.","Quando o cadastrado for notificado de autuação, antes mesmo da pontuação."],
+        options: ["Quando for atribuída ao cadastrado pontuação por infração.", "Quando o cadastrado completar 50 anos.", "Quando o cadastrado for autuado por infração gravíssima, ainda sem pontuação atribuída.", "Quando o cadastrado for notificado de autuação, antes mesmo da pontuação."],
         correctIndex: 0,
         explanation: "Correta letra A: O art. 268-A, § 4º, lista a solicitação do cadastrado, a pontuação por infração, a suspensão, a CNH cassada ou vencida há mais de 30 dias e a pena privativa de liberdade. B, C e D não estão entre as hipóteses: a idade não exclui, a mudança de Estado é irrelevante e a mera notificação de autuação, antes da pontuação, também não exclui. O RNPC reúne dados de processos administrativos de trânsito, e o cadastro de um interessado pode ser excluído nas hipóteses previstas na regulamentação desse registro.",
         legalBase: "Art. 268-A, § 4º, do CTB",
@@ -10224,7 +10264,7 @@ const QUESTIONS_B: Question[] = [
         id: "l05_213",
         category: "legislacao",
         statement: "Os condutores de motocicletas, motonetas e ciclomotores só poderão circular nas vias:",
-        options: ["Utilizando capacete de segurança, com ou sem viseira, e vestuário de proteção apenas em rodovias.", "Com capacete com viseira ou óculos, guidom seguro pelas duas mãos e vestuário de proteção.", "Utilizando capacete de segurança com viseira e transportando apenas um passageiro com vestuário de proteção.", "Utilizando capacete de segurança e segurando o guidom com uma das mãos, se estiver sinalizando manobra."],
+        options: ["Utilizando capacete de segurança, com ou sem viseira, e vestuário de proteção apenas em rodovias.", "Com capacete com viseira ou óculos, guidom seguro pelas duas mãos e vestuário de proteção.", "Utilizando capacete com viseira, óculos de proteção e vestuário, apenas em rodovias.", "Utilizando capacete de segurança e segurando o guidom com uma das mãos, se estiver sinalizando manobra."],
         correctIndex: 1,
         explanation: "Correta letra B: O art. 54 traz três exigências: capacete com viseira ou óculos, guidom com as duas mãos e vestuário de proteção. A D é a mais tentadora, porque a indicação de manobras por gesto é admitida, mas apenas de forma eventual (art. 244, VII). Condutor de motocicleta, motoneta ou ciclomotor precisa de equipamentos e de domínio firme do guidão durante a condução.",
         legalBase: "Art. 54 do CTB",
@@ -10238,7 +10278,7 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "transporte-passageiro-moto",
         statement: "Os passageiros de motocicletas, motonetas e ciclomotores só poderão ser transportados:",
-        options: ["Utilizando capacete de segurança e vestuário de proteção, em assento à frente do condutor da motocicleta.", "Em qualquer posição do veículo, desde que utilizem capacete de segurança afivelado e viseira abaixada.", "Utilizando capacete de segurança, sentados atrás do condutor, sem a exigência de vestuário de proteção.", "Com capacete, em carro lateral ou em assento suplementar atrás do condutor, e com vestuário de proteção."],
+        options: ["Utilizando capacete de segurança e vestuário de proteção, em assento à frente do condutor da motocicleta.", "Em assento suplementar atrás do condutor, dispensado o capacete em vias urbanas.", "Utilizando capacete de segurança, sentados atrás do condutor, sem a exigência de vestuário de proteção.", "Com capacete, em carro lateral ou em assento suplementar atrás do condutor, e com vestuário de proteção."],
         correctIndex: 3,
         explanation: "Correta letra D: O art. 55 impõe capacete, posição (carro lateral ou assento suplementar atrás) e vestuário. A B é a pegadinha, porque dá a impressão de que o capacete basta. O transporte de passageiro em motocicleta é restrito a assentos próprios e exige equipamento de proteção individual do passageiro.",
         legalBase: "Art. 55 do CTB",
@@ -10291,13 +10331,13 @@ const QUESTIONS_B: Question[] = [
         id: "l05_218",
         category: "infracoes",
         statement: "Fazer malabarismo ou equilibrar-se apenas em uma roda ao conduzir motocicleta é infração de natureza e penalidade, respectivamente:",
-        options: ["Média; multa e medida administrativa de retenção do veículo.","Gravíssima; multa e suspensão do direito de dirigir.","Grave; multa e apreensão do veículo para regularização.","Gravíssima; apenas advertência por escrito, sem multa."],
+        options: ["Média; multa e medida administrativa de retenção do veículo.", "Gravíssima; multa e suspensão do direito de dirigir.", "Grave; multa e apreensão do veículo para regularização.", "Gravíssima; multa, suspensão do direito de dirigir e recolhimento da CNH."],
         correctIndex: 1,
         explanation: "Correta letra B: O art. 244, III, traz a conduta no grupo das gravíssimas, com multa e suspensão. A A é a mais tentadora: infrações vizinhas do mesmo artigo, como as dos incisos VI, VII e VIII, são de natureza média, e trocar os incisos é o erro clássico. A D combina gravidade com penalidade inexistente, pois o art. 244 não prevê advertência. Fazer malabarismo ou equilibrar-se em uma roda ao conduzir motocicleta é infração gravíssima com suspensão do direito de dirigir.",
         legalBase: "Art. 244, III, do CTB",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
@@ -10408,13 +10448,13 @@ const QUESTIONS_B: Question[] = [
         id: "l05_227",
         category: "infracoes",
         statement: "Fazer transporte remunerado de mercadorias em motocicleta fora das normas vigentes é infração de natureza e medida administrativa, respectivamente:",
-        options: ["Média; retenção do veículo até a regularização da atividade.", "Grave; apreensão do veículo para regularização.", "Gravíssima; recolhimento da CNH do condutor e do veículo.", "Leve; advertência por escrito ao condutor responsável."],
+        options: ["Média; retenção do veículo até a regularização da atividade.", "Grave; apreensão do veículo para regularização.", "Gravíssima; recolhimento da CNH do condutor e do veículo.", "Grave; multa e retenção do veículo até a regularização da atividade."],
         correctIndex: 1,
         explanation: "Correta letra B: O art. 244, IX, traz infração grave, com multa e apreensão para regularização. A A é a mais tentadora, porque a retenção é a medida mais comum nas infrações de veículo. O transporte remunerado de mercadorias em motocicleta é atividade regulamentada e sujeita a fiscalização específica.",
         legalBase: "Art. 244, IX, do CTB (incluído pela Lei 12.009/2009)",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
@@ -10422,9 +10462,9 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         statement: "O condutor que acaba de obter a primeira habilitação (Permissão para Dirigir):",
         options: ["Pode exercer a atividade de mototáxi, desde que comprove curso especializado e utilize colete refletivo.", "Não pode exercer atividade remunerada em motocicleta, que exige 2 anos de habilitação na categoria.", "Pode exercer a atividade de motofrete, desde que utilize colete refletivo e baú devidamente homologado.", "Pode exercer qualquer atividade remunerada com veículos automotores, desde que tenha 21 anos completos."],
-        correctIndex: 2,
-        explanation: "Correta letra C: O requisito de tempo de habilitação impede o primeiro habilitado. A B e a D confundem porque cumprem apenas parte dos requisitos. A permissão para dirigir dá direitos limitados, inclusive quanto às atividades remuneradas com veículos de duas rodas e de carga.",
-        legalBase: "Manual para Primeira Habilitação de Condutores (Senado Federal)",
+        correctIndex: 1,
+        explanation: "Correta letra B: O requisito de tempo de habilitação impede o primeiro habilitado. A B e a D confundem porque cumprem apenas parte dos requisitos. A permissão para dirigir dá direitos limitados, inclusive quanto às atividades remuneradas com veículos de duas rodas e de carga.",
+        legalBase: "Lei 12.009/2009, art. 2º",
         incidence: "media",
         trap: true,
         difficulty: 2,
@@ -10459,7 +10499,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l05_232",
         category: "primeiros-socorros",
-        statement: "Na atenção inicial às vítimas de sinistro, acionar o socorro especializado já é considerado prestar e providenciar socorro, sem exigir curso prévio do condutor. O condutor que, em um sinistro com vítima, chama por socorro especializado:",
+        statement: "O condutor que, em um sinistro com vítima, chama por socorro especializado:",
         options: ["Já está prestando e providenciando socorro.", "Ainda não prestou socorro, pois deve também movimentar a vítima.", "Só presta socorro se tiver curso de primeiros socorros.", "Só presta socorro se permanecer no local até a chegada da equipe."],
         correctIndex: 0,
         explanation: "Correta letra A: O manual define que deixar de prestar socorro significa não dar nenhuma assistência, e que chamar o socorro especializado já é prestar e providenciar socorro. A B é a pegadinha: movimentar a vítima é conduta que o manual proíbe.",
@@ -10630,7 +10670,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "detran_real_conv_esq_duplo",
         category: "legislacao",
-        statement: "Na conversão à esquerda em rua de mão dupla sem canteiro central, o veículo deve partir da posição mais à esquerda possível da pista. Você está em rua de mão dupla, sem canteiro, e quer virar à esquerda. Como deve se posicionar?",
+        statement: "Você está em rua de mão dupla, sem canteiro, e quer virar à esquerda. Como deve se posicionar?",
         options: ["Colar no bordo esquerdo da pista, rente à contramão, e só então iniciar a curva à esquerda com o pisca ligado.", "Chegar junto da linha do meio, sem invadir a contramão, e virar quando o sentido oposto estiver livre.", "Usar a faixa da direita para ganhar espaço, abrir a curva e cruzar a via com maior ângulo de visão.", "Parar no acostamento da direita, aguardar o fluxo e cruzar a rua de uma vez, sem parar na linha do meio."],
         correctIndex: 1,
         explanation: "Correta letra B: em pista com circulação nos dois sentidos, a conversão à esquerda é feita junto ao eixo ou à linha divisória da pista, sem invadir a contramão. O bordo esquerdo é a referência apenas para pista de um só sentido (art. 38, II).",
@@ -10645,7 +10685,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "detran_real_conv_esq_unico",
         category: "legislacao",
-        statement: "Na via de mão única, a conversão à esquerda exige posicionamento à esquerda, aproveitando toda a largura disponível da pista. Você está em via de mão única e vai virar à esquerda. Onde deve posicionar o carro?",
+        statement: "Você está em via de mão única e vai virar à esquerda. Onde deve posicionar o carro?",
         options: ["Junto da linha do meio da pista, com a seta ligada durante toda a manobra de conversão.", "O mais perto possível do bordo esquerdo, antes de iniciar a curva.", "Na faixa da direita, para abrir o raio da curva e ampliar a visibilidade do condutor.", "Parado no centro do cruzamento, até os pedestres passarem pela faixa de travessia."],
         correctIndex: 1,
         explanation: "Correta letra B: em pista de um só sentido, a conversão à esquerda é feita junto ao bordo esquerdo da pista (art. 38, II). O eixo central só é a referência nas pistas com circulação nos dois sentidos.",
@@ -10690,14 +10730,14 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "orgao-maximo-contran",
         statement: "Quais são órgãos normativos do Sistema Nacional de Trânsito (SNT)?",
-        options: ["SENATRAN, CIRETRAN e DETRAN.", "CONTRAN, CETRAN e CONTRANDIFE.", "Prefeitura e JARI.", "DNIT, DER e PMRV."],
+        options: ["SENATRAN, CIRETRAN e DETRAN.", "CONTRAN, CETRAN e CONTRANDIFE.", "SENATRAN, DETRAN e JARI.", "DNIT, DER e PMRV."],
         correctIndex: 1,
         explanation: "Correta letra B: o art. 7, I e II, do CTB apresenta o CONTRAN como órgão máximo normativo e consultivo e os CETRAN e o CONTRANDIFE como órgãos normativos, consultivos e coordenadores - nenhum outro órgão do Sistema tem essa natureza. O Sistema Nacional de Trânsito é formado por órgãos normativos, executivos e judiciários em cada esfera de governo, com funções distintas.",
         legalBase: "Art. 7, I e II, do CTB",
         commonMistake: "A e D misturam normativos com executivos: DETRAN (art. 7, III) e DNIT/DER (art. 7, IV) executam, não normatizam. Prefeitura (executiva) e JARI (art. 7, VII) também não são órgãos normativos.",
         incidence: "alta",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         origin: "real"
     },
     {
@@ -10720,8 +10760,8 @@ const QUESTIONS_B: Question[] = [
     {
         id: "ultrapass_regra_geral_02",
         category: "legislacao",
-        statement: "Em via de mão dupla, os dois sentidos de circulação são separados por marcação no pavimento, e a ultrapassagem exige cuidado redobrado do condutor. Em via de mão dupla, como deve ser feita a ultrapassagem?",
-        options: ["Sinalizar com antecedência e ultrapassar pela esquerda, se houver visibilidade.", "Sinalizar e ultrapassar pela direita, se o da frente indicar que vai converter.", "Buzinar duas vezes e ultrapassar pela esquerda, sem usar a seta.", "Ficar no centro da pista e ultrapassar pela esquerda, sem mudar a velocidade."],
+        statement: "Em via de mão dupla, como deve ser feita a ultrapassagem?",
+        options: ["Sinalizar com antecedência e ultrapassar pela esquerda, se houver visibilidade.", "Sinalizar e ultrapassar pela direita, se o da frente indicar que vai converter.", "Sinalizar e ultrapassar pela direita, quando a faixa da esquerda estiver ocupada.", "Ultrapassar pela esquerda, sem sinalizar, se a pista contrária estiver livre."],
         correctIndex: 0,
         explanation: "Correta letra A: a ultrapassagem deve ser feita pela esquerda, sinalizada com antecedência e com as condições de segurança verificadas (art. 29, IX a XI do CTB).",
         detailedExplanation: "O art. 29, IX manda que a ultrapassagem de outro veículo em movimento seja feita pela esquerda, obedecida a sinalização regulamentar, exceto quando o veículo a ser ultrapassado sinaliza o propósito de entrar à esquerda. O art. 29, XI exige indicar a manobra com antecedência (luz indicadora de direção ou gesto de braço), afastar-se com distância lateral de segurança e retomar a faixa de origem sinalizando. A buzina não substitui a seta (art. 41) e a manobra não se faz 'no centro da pista': transpõe-se para a faixa da esquerda.",
@@ -10750,7 +10790,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "moto_art54_equipamento_04",
         category: "legislacao",
-        statement: "O condutor de motocicleta deve usar equipamentos obrigatórios que protegem a cabeça, o rosto e o corpo em caso de queda, regulamentados pelo CONTRAN. Na moto, o que a norma exige do condutor em relação a esses equipamentos é:",
+        statement: "Na moto, o que a norma exige do condutor em relação aos equipamentos obrigatórios é:",
         options: ["Capacete com viseira ou óculos, e vestuário de proteção segundo o CONTRAN.", "Capacete, luvas e calçado fechado em qualquer via, conforme orientação da autoescola.", "Capacete e colete refletivo, só em rodovia, dispensados em vias urbanas de baixa velocidade.", "Capacete com viseira e, junto, óculos de proteção exigidos em rodovias e vias de trânsito rápido."],
         correctIndex: 0,
         explanation: "Correta letra A: o art. 54 exige capacete de segurança com viseira OU óculos protetores e vestuário de proteção de acordo com as especificações do CONTRAN.",
@@ -10860,7 +10900,7 @@ const QUESTIONS_B: Question[] = [
         id: "pedestre_fora_faixa_ceder",
         category: "legislacao",
         statement: "O pedestre tem preferência onde existe infraestrutura própria, mas fora dela vale a regra geral de circulação do trânsito. O pedestre atravessa fora da faixa, em local sem sinalização. O que ele deve fazer?",
-        options: ["Tem preferência, se já começou a atravessar a via, mesmo fora da faixa de pedestres.", "Ceder aos veículos: a preferência do pedestre é na faixa ou no semáforo.", "Atravessar na diagonal, para ficar menos tempo na pista de rolamento.", "Esperar o agente de trânsito, mesmo com a rua livre, antes de iniciar a travessia."],
+        options: ["Tem preferência, se já começou a atravessar a via, mesmo fora da faixa de pedestres.", "Ceder aos veículos: a preferência do pedestre é na faixa ou no semáforo.", "Atravessar com preferência, pois o pedestre sempre tem prioridade sobre os veículos.", "Ceder aos veículos apenas se houver semáforo no local."],
         correctIndex: 1,
         explanation: "Correta letra B: a preferência do pedestre está na faixa apropriada e nos locais sinalizados (arts. 69 e 70). Fora da faixa, o pedestre não tem prioridade regulamentar — o condutor ainda deve dirigir com cuidado (art. 29, § 2º).",
         legalBase: "Arts. 69 e 70 do CTB",
@@ -10874,7 +10914,7 @@ const QUESTIONS_B: Question[] = [
         id: "art1_transito_direito_todos",
         category: "legislacao",
         statement: "Sobre cidadania no trânsito, o que a lei afirma?",
-        options: ["O condutor só precisa dar preferência ao pedestre no semáforo.", "Trânsito seguro é direito de todos, e os órgãos do sistema respondem por isso.", "A segurança no trânsito é só da fiscalização e da engenharia de tráfego.", "Pedestre e ciclista só respondem pela segurança na cidade, não na zona rural."],
+        options: ["O condutor só precisa dar preferência ao pedestre no semáforo.", "Trânsito seguro é direito de todos, e os órgãos do sistema respondem por isso.", "Trânsito seguro é direito de todos, mas só os condutores respondem por ele.", "A segurança no trânsito é dever dos órgãos do sistema, sem participação dos usuários das vias."],
         correctIndex: 1,
         explanation: "Correta letra B: art. 1º, § 2º — trânsito seguro é direito de todos e dever dos órgãos do SNT. Não é exclusivo da fiscalização nem limitado à área urbana. O trânsito é tratado como bem coletivo de todos, e a segurança nele é responsabilidade compartilhada entre todos os usuários da via e os órgãos do sistema.",
         legalBase: "Art. 1º, §§ 2º e 3º, do CTB",
@@ -10888,13 +10928,13 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_01",
         category: "direcao-defensiva",
         statement: "O condutor percebe sono e cansaço no volante. Qual é a medida segura?",
-        options: ["Reduzir a velocidade e seguir, se faltar pouco para o destino.", "Trocar de faixa com mais frequência para se manter alerta.", "Parar em local seguro e descansar antes de continuar.", "Abrir o ar-condicionado no máximo e seguir em marcha reduzida."],
+        options: ["Reduzir a velocidade e seguir, se faltar pouco para o destino.", "Abrir os vidros e aumentar o volume do rádio para se manter acordado.", "Parar em local seguro e descansar antes de continuar.", "Abrir o ar-condicionado no máximo e seguir em marcha reduzida."],
         correctIndex: 2,
         explanation: "Correta letra C: com sono, a única conduta segura é parar e descansar. Café, rádio ou ar não substituem o descanso. A sonolência reduz drasticamente o tempo de reação do condutor, e abrir o ar-condicionado ou trocar de faixa não substitui o descanso diante do risco.",
         legalBase: "Manual de Direção Defensiva",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "real"
     },
     {
@@ -10954,7 +10994,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_06",
         category: "direcao-defensiva",
         statement: "Por que o ciclista exige atenção especial dos demais condutores?",
-        options: ["Porque sua proteção física é menor que a dos ocupantes de veículos.", "Porque sua circulação só é permitida em vias sinalizadas para bicicletas.", "Porque é vulnerável e precisa de espaço lateral seguro.", "Porque deve ser ultrapassado com distância menor por ocupar pouco espaço."],
+        options: ["Porque circula sempre em velocidade superior à dos veículos motorizados.", "Porque sua circulação só é permitida em vias sinalizadas para bicicletas.", "Porque é vulnerável e precisa de espaço lateral seguro.", "Porque deve ser ultrapassado com distância menor por ocupar pouco espaço."],
         correctIndex: 2,
         explanation: "Correta letra C: o ciclista é vulnerável; o condutor responde pela segurança dos não motorizados (art. 29, § 2º) e deve guardar distância lateral.",
         legalBase: "Arts. 29, § 2º, e 201 do CTB",
@@ -10967,20 +11007,20 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_07",
         category: "legislacao",
         statement: "Ao receber a notificação de uma multa, o condutor deve:",
-        options: ["Aguardar a prescrição, sem abrir o documento, para que a multa perca o efeito pela passagem do tempo.", "Recorrer sempre, mesmo sem motivo, para suspender o prazo e adiar a cobrança da penalidade aplicada.", "Pagar em qualquer prazo, pois o recurso anula automaticamente a pontuação lançada no prontuário.", "Ler o prazo, a infração e decidir com responsabilidade (pagar, indicar condutor ou recorrer)."],
+        options: ["Pagar a multa em até 30 dias, sem ler a infração, para garantir o desconto.", "Indicar outro condutor, mesmo sem ele ter dirigido, para transferir a pontuação.", "Recorrer à JARI sem apresentar defesa prévia, pois o recurso substitui a defesa.", "Ler o prazo, a infração e decidir com responsabilidade (pagar, indicar condutor ou recorrer)."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta a última: a notificação informa a conduta e os prazos. Ignorar pode gerar inscrição em dívida e pontuação. A notificação de autuação informa a infração cometida, o local, a data, a placa e os prazos de defesa e recurso, e ignorá-la gera consequências para o prontuário.",
         legalBase: "Arts. 280 a 282 do CTB",
         incidence: "media",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "real"
     },
     {
         id: "go_prova_08",
         category: "legislacao",
         statement: "Estacionar o veículo muito afastado do meio-fio é proibido porque:",
-        options: ["Estreita a pista, atrapalha o fluxo e aumenta o risco de colisão.", "Deixa o alinhamento dos pneus irregular e desgasta a suspensão do veículo.", "Impede a leitura da placa traseira pelo agente de trânsito durante a fiscalização.", "Só é irregular se ultrapassar 1,5 m da guia, medida aferida pelo agente no local."],
+        options: ["Estreita a pista, atrapalha o fluxo e aumenta o risco de colisão.", "Ocupa vaga destinada a outro veículo, gerando infração gravíssima.", "Dificulta o embarque e desembarque de passageiros pelo lado da calçada.", "Só é irregular se ultrapassar 1,5 m da guia, medida aferida pelo agente no local."],
         correctIndex: 0,
         explanation: "Correta letra A: o CTB manda estacionar junto ao meio-fio, no sentido do fluxo, em geral de 50 cm a 1 m da guia. Longe demais invade a faixa de rolamento. O estacionamento paralelo regulamentado exige aproximação da guia, para preservar a largura útil da pista e a segurança de todos os demais usuários.",
         legalBase: "Arts. 181, II, e Anexo I do CTB",
@@ -11032,7 +11072,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_12",
         category: "legislacao",
         statement: "A divisão das infrações em leve, média, grave e gravíssima reflete:",
-        options: ["O valor da multa atualizado pelo CONTRAN a cada ano, conforme a inflação do período.", "Estudos e estatísticas sobre condutas que mais geram mortes e feridos.", "A decisão isolada do agente no momento da autuação, conforme o seu critério pessoal.", "A categoria da CNH do infrator, com peso maior para as categorias profissionais."],
+        options: ["O valor da multa atualizado pelo CONTRAN a cada ano, conforme a inflação do período.", "Estudos e estatísticas sobre condutas que mais geram mortes e feridos.", "O valor da multa e a quantidade de pontos de cada infração.", "A categoria da CNH do infrator, com peso maior para as categorias profissionais."],
         correctIndex: 1,
         explanation: "Correta letra B: a gravidade segue o potencial de dano da conduta, não o humor do agente nem a categoria da CNH. A gravidade das infrações de trânsito é definida com base em estudos de risco, e cada natureza define a pontuação e a penalidade aplicável.",
         legalBase: "Art. 258 do CTB",
@@ -11058,7 +11098,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_14",
         category: "placas",
         statement: "Em uma placa azul de serviços auxiliares, o símbolo de um pneu indica qual serviço?",
-        options: ["Curva perigosa à frente.", "Fiscalização eletrônica de velocidade.", "Serviço de borracharia.", "Restrição de tráfego a veículos pesados."],
+        options: ["Posto de combustível à frente.", "Telefone de emergência nas proximidades.", "Serviço de borracharia.", "Restaurante à frente."],
         correctIndex: 2,
         explanation: "Correta letra C: fundo azul é indicação de serviço. Curva e restrição não usam esse padrão.",
         legalBase: "Anexo II do CTB — sinalização de indicação",
@@ -11071,7 +11111,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_15",
         category: "legislacao",
         statement: "A finalidade da faixa de pedestres elevada é:",
-        options: ["Facilitar ultrapassagem no cruzamento, com faixa adicional para os veículos mais rápidos.", "Reduzir a velocidade e dar travessia mais segura ao pedestre.", "Permitir estacionamento temporário junto à calçada, com vagas demarcadas ao longo da quadra.", "Substituir o semáforo em via de trânsito rápido, controlando a travessia dos pedestres."],
+        options: ["Reduzir a velocidade e dar travessia mais segura ao pedestre, apenas em vias de trânsito rápido.", "Reduzir a velocidade e dar travessia mais segura ao pedestre.", "Elevar a faixa de rolamento para facilitar o escoamento da água da chuva.", "Substituir o semáforo em via de trânsito rápido, controlando a travessia dos pedestres."],
         correctIndex: 1,
         explanation: "Correta letra B: a faixa elevada funciona como redutor e prioriza o pedestre. A travessia de pedestres em nível pode receber tratamento especial quando o risco é alto: uma faixa elevada em relação à pista de rolamento, que obriga os veículos a reduzirem.",
         legalBase: "Anexo II do CTB / direção defensiva",
@@ -11084,7 +11124,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_16",
         category: "placas",
         statement: "Por que respeitar o sentido de circulação indicado pela placa?",
-        options: ["Porque reduz o consumo de combustível no bairro.", "Porque facilita achar vaga no sentido contrário.", "Porque evita conflito com o fluxo oposto e atropelamentos.", "Porque a placa de regulamentação só vale no horário comercial."],
+        options: ["Porque a placa só vale quando há fiscalização no local.", "Porque o sentido contrário só é proibido para veículos de carga.", "Porque evita conflito com o fluxo oposto e atropelamentos.", "Porque a placa de regulamentação só vale no horário comercial."],
         correctIndex: 2,
         explanation: "Correta letra C: sentido único / proibido seguir evita confronto de fluxos. Vale o tempo todo, salvo placa com horário. A placa que indica o sentido de circulação organiza o fluxo de veículos na via e evita que um condutor adentre a rua em sentido contrário ao do tráfego.",
         legalBase: "Anexo II do CTB — R-3, R-5 e correlatas",
@@ -11097,7 +11137,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_17",
         category: "placas",
         statement: "Por que a placa A-14 (semáforo à frente) é importante em curva ou subida?",
-        options: ["Porque marca o fim da pista.", "Porque o condutor pode não ver o semáforo a tempo.", "Porque fixa o limite de velocidade da via.", "Porque indica radar imediatamente após a curva."],
+        options: ["Porque o semáforo depois da curva estará sempre verde para o condutor.", "Porque o condutor pode não ver o semáforo a tempo.", "Porque fixa o limite de velocidade da via.", "Porque indica radar imediatamente após a curva."],
         correctIndex: 1,
         explanation: "Correta letra B: a A-14 adverte o semáforo oculto por curva ou aclive. Não é limite nem radar. Placas de advertência antecipam condições que o condutor não enxerga de imediato, como semáforos escondidos por curvas ou relevo.",
         legalBase: "Anexo II do CTB — A-14",
@@ -11127,7 +11167,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "go_prova_19",
         category: "legislacao",
-        statement: "Sobre o estado em que deve ser mantido, a regra é:",
+        statement: "Sobre o estado em que o para-brisa deve ser mantido, a regra é:",
         options: ["Úmido, para reduzir o reflexo dos faróis à noite e melhorar a visibilidade do condutor.", "Limpo, sem película que prejudique a visão do condutor.", "Com película escura, para reduzir o ofuscamento provocado pelo sol e pelos faróis dos demais veículos.", "Entreaberto, para evitar embaçamento em dias de chuva e manter a ventilação interna do veículo."],
         correctIndex: 1,
         explanation: "Correta letra B: vidro sujo ou película irregular é infração (art. 230). Película tem limite; escurecer o para-brisa além da norma é proibido. O para-brisa é o elemento de visibilidade que garante ao condutor a visão frontal da via, e qualquer película ou sujeira nele compromete a segurança do trânsito.",
@@ -11141,20 +11181,20 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_20",
         category: "direcao-defensiva",
         statement: "À noite, a visibilidade dos usuários vulneráveis da via depende da iluminação das roupas e do contraste com o ambiente escuro. Nesse contexto, o que ajuda o pedestre ou o ciclista a ser visto pelos condutores?",
-        options: ["Roupas claras ou faixas refletivas, e luz na bicicleta.", "Caminhar no centro da faixa da direita, de costas para o fluxo.", "Apagar a lanterna da bike para não ofuscar o condutor.", "Usar só roupa escura, que não reflete farol alto."],
+        options: ["Roupas claras ou faixas refletivas, e luz na bicicleta.", "Caminhar no centro da faixa da direita, de costas para o fluxo.", "Apagar a lanterna da bicicleta em vias iluminadas, para não ofuscar os condutores.", "Usar roupas escuras com pequenos detalhes claros, suficientes para o contraste noturno."],
         correctIndex: 0,
         explanation: "Correta letra A: visibilidade. Ciclista deve ter iluminação; pedestre se beneficia de claro/refletivo.",
         legalBase: "Art. 58 do CTB / direção defensiva",
         incidence: "media",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "real"
     },
     {
         id: "go_prova_21",
         category: "direcao-defensiva",
         statement: "O condutor não circula isolado na via: cada decisão no volante afeta pedestres, ciclistas e outros motoristas que dividem o mesmo espaço. Por que dirigir com segurança também é um ato social de verdade?",
-        options: ["Porque cada decisão no volante afeta os outros na via.", "Porque o direito de ir e vir do condutor prevalece sobre o pedestre.", "Porque todos devem manter a mesma velocidade, qualquer que seja a via.", "Porque a CNH é um direito absoluto, sem dever correspondente."],
+        options: ["Porque cada decisão no volante afeta os outros na via.", "Porque o direito de ir e vir do condutor prevalece sobre o pedestre.", "Porque o condutor mais experiente deve impor seu ritmo aos demais usuários da via.", "Porque a CNH é um direito absoluto, sem dever correspondente."],
         correctIndex: 0,
         explanation: "Correta letra A: trânsito seguro é direito de todos (art. 1º). A CNH implica deveres.",
         legalBase: "Art. 1º do CTB",
@@ -11181,7 +11221,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_23",
         category: "mecanica",
         statement: "O volante treme forte só na hora de frear. Isso indica, na maioria das vezes:",
-        options: ["Piso irregular, sem relação com o veículo, pois o tremor vem da superfície da via naquele trecho.", "Só falta de alinhamento, sem envolver o freio, e o problema se resolve com a calibragem dos pneus.", "Possível disco de freio empenado ou falha no sistema de freio.", "Calibragem baixa; basta acelerar para estabilizar e o tremor desaparece com o aumento da velocidade."],
+        options: ["Piso irregular, sem relação com o veículo, pois o tremor vem da superfície da via naquele trecho.", "Só falta de alinhamento, sem envolver o freio, e o problema se resolve com a calibragem dos pneus.", "Possível disco de freio empenado ou falha no sistema de freio.", "Falta de balanceamento das rodas, que só aparece em velocidades acima de 80 km/h."],
         correctIndex: 2,
         explanation: "Correta letra C: vibração só na frenagem aponta disco/tambor ou freio. Alinhamento costuma tremer em velocidade, não só no pedal. Vibração no volante ao frear costuma apontar para o sistema de frenagem, enquanto em movimento pode ser problema de alinhamento ou de pneus.",
         legalBase: "Manual de Mecânica Básica",
@@ -11220,7 +11260,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_26",
         category: "legislacao",
         statement: "Aprovado na teórica e na prática da primeira habilitação, o candidato recebe:",
-        options: ["A PPD (permissão para dirigir), válida por 12 meses.", "A CNH definitiva, já com 5 anos de validade.", "A CNH nas categorias B e C, se o exame foi de carro.", "A autorização para dirigir ônibus, após o exame prático de B."],
+        options: ["A PPD (permissão para dirigir), válida por 12 meses.", "A CNH definitiva, já com 5 anos de validade.", "A CNH definitiva, válida por 12 meses, sem período de permissão.", "A ACC, válida para conduzir ciclomotores por 12 meses."],
         correctIndex: 0,
         explanation: "Correta letra A: primeiro vem a PPD por 1 ano; a definitiva só depois, se não houver infração grave/gravíssima nem reincidência média. Aprovado nos exames teórico e prático da primeira habilitação, o candidato não recebe a carteira nacional definitiva de imediato.",
         legalBase: "Art. 148, § 2º e 3º, do CTB",
@@ -11260,7 +11300,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_29",
         category: "legislacao",
         statement: "O que a via arterial (60 km/h sem placa) tem, e a de trânsito rápido em geral não tem?",
-        options: ["Acostamento para parada de emergência.", "Semáforos e faixas de pedestres em nível.", "Limite de 80 km/h, como na via rápida.", "Piso de cascalho, como na estrada."],
+        options: ["Acostamento para parada de emergência.", "Semáforos e faixas de pedestres em nível.", "Limite de 80 km/h, como na via rápida.", "Limite de 60 km/h, sem semáforos e sem faixas de pedestres."],
         correctIndex: 1,
         explanation: "Correta letra B: arterial tem interseções em nível, semáforo e acesso a lotes. Trânsito rápido não tem interseção em nível nem acesso direto (art. 60).",
         legalBase: "Art. 60 do CTB",
@@ -11273,7 +11313,7 @@ const QUESTIONS_B: Question[] = [
         id: "go_prova_30",
         category: "legislacao",
         statement: "Ao entrar em pista dupla, o motociclista deve:",
-        options: ["Ficar na faixa correta, com distância lateral e atenção às conversões.", "Ultrapassar pela direita os veículos mais lentos, aproveitando a faixa da direita.", "Circular entre as fileiras (corredor) para ganhar tempo no deslocamento.", "Usar o canteiro central se a faixa estiver parada, para escapar do congestionamento."],
+        options: ["Ficar na faixa correta, com distância lateral e atenção às conversões.", "Ultrapassar pela direita os veículos mais lentos, aproveitando a faixa da direita.", "Circular entre as fileiras (corredor) para ganhar tempo no deslocamento.", "Manter-se na faixa da esquerda, em velocidade inferior à do fluxo."],
         correctIndex: 0,
         explanation: "Correta letra A: motocicleta segue as faixas; transitar no corredor entre faixas em movimento é infração (art. 56 / 244 conforme o caso). Canteiro não é pista. O motociclista trafega entre veículos maiores e precisa respeitar as mesmas regras de faixa de rolamento que os demais condutores, com atenção redobrada.",
         legalBase: "Arts. 29, 56 e 244 do CTB",
@@ -11298,6 +11338,7 @@ const QUESTIONS_B: Question[] = [
         incidence: "alta",
         trap: true,
         difficulty: 2,
+        group: "iluminacao-veiculo",
         origin: "real"
     },
     {
@@ -11321,19 +11362,14 @@ const QUESTIONS_B: Question[] = [
     {
         id: "detran_ultrapassagem_faixa_esq_01",
         category: "direcao-defensiva",
-        statement: "O condutor na faixa da esquerda que percebe intenção de ultrapassagem deve facilitar a manobra, sem acelerar. O condutor que estiver circulando pela faixa da esquerda, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá:",
-        options: [
-            "Deslocar-se para a faixa da direita, sem acelerar a marcha.",
-            "Não deixar ultrapassar e manter a velocidade.",
-            "Deslocar-se para a faixa da esquerda, a fim de abrir caminho.",
-            "Deslocar-se para a faixa da direita, acelerando a marcha."
-        ],
+        statement: "O condutor que estiver circulando pela faixa da esquerda, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá:",
+        options: ["Deslocar-se para a faixa da direita, sem acelerar a marcha.", "Não deixar ultrapassar e manter a velocidade.", "Manter-se na faixa da esquerda e reduzir a velocidade para facilitar a passagem.", "Deslocar-se para a faixa da direita, acelerando a marcha."],
         correctIndex: 0,
         explanation: "Correta letra A: art. 30 do CTB — quem está à esquerda cede a faixa da direita e não acelera para impedir a ultrapassagem.",
         legalBase: "Art. 30 do CTB",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "real"
     },
     {
@@ -11522,7 +11558,7 @@ const QUESTIONS_B: Question[] = [
         id: "detran_co_gases_01",
         category: "meio-ambiente",
         statement: "Por falta de manutenção preventiva, os veículos automotores liberam gases prejudiciais ao meio ambiente, entre os quais se inclui o:",
-        options: ["Hidrogênio, liberado pela queima completa do combustível nos motores modernos de injeção eletrônica.", "Oxigênio, resultante do processo de combustão interna nos motores de ciclo Otto e Diesel.", "Nitrogênio, presente na composição do ar atmosférico e lançado inalterado pelo escapamento.", "Monóxido de carbono."],
+        options: ["Hidrogênio.", "Oxigênio.", "Nitrogênio.", "Monóxido de carbono."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta a última: CO (monóxido de carbono) sai da queima incompleta. O2, N2 e H2 não são o poluente cobrado nessa questão. A combustão incompleta nos veículos gera monóxido de carbono, gás tóxico incolor e inodoro.",
         legalBase: "Manual de Meio Ambiente no Trânsito",
@@ -11621,12 +11657,7 @@ const QUESTIONS_B: Question[] = [
         id: "detran_r36a_01",
         category: "placas",
         statement: "Em vias onde convivem modos diferentes de deslocamento, a sinalização define a posição que cada usuário deve ocupar na pista de rolamento durante o trajeto. A placa de regulamentação R-36a indica que:",
-        options: [
-            "É permitida a circulação apenas de pedestres na via, vedado o trânsito de ciclistas no local.",
-            "É permitida a circulação de ciclistas e de pedestres, desde que devidamente sinalizados.",
-            "É proibida a circulação de ciclistas e de pedestres na via, em qualquer horário do dia.",
-            "Ciclistas devem andar à esquerda e pedestres à direita da via."
-        ],
+        options: ["É permitida a circulação apenas de pedestres na via, vedado o trânsito de ciclistas no local.", "Ciclistas devem andar à direita e pedestres à esquerda da via.", "É proibida a circulação de ciclistas e de pedestres na via, em qualquer horário do dia.", "Ciclistas devem andar à esquerda e pedestres à direita da via."],
         correctIndex: 3,
         explanation: "Correta letra D: Correta a última: R-36a = ciclistas à esquerda e pedestres à direita. R-36b inverte os lados.",
         legalBase: "Anexo II do CTB — R-36a",
@@ -11640,18 +11671,13 @@ const QUESTIONS_B: Question[] = [
         id: "detran_a3b_sinuosa_01",
         category: "placas",
         statement: "A placa de advertência A-3b avisa sobre a geometria da via adiante, exigindo redução preventiva de velocidade do veículo. Diante da placa de advertência A-3b, o condutor deve reduzir a velocidade, pois:",
-        options: [
-            "Ocorrem ventos fortes, que podem desestabilizar o veículo naquele trecho da via.",
-            "Há um declive à direita na via à frente, com risco de sinistro para os veículos.",
-            "A via à frente é sinuosa, com a primeira curva à direita, com risco de sinistro.",
-            "A pista da via à frente é escorregadia, com risco de sinistro em dias de chuva."
-        ],
+        options: ["Ocorrem ventos fortes, que podem desestabilizar o veículo naquele trecho da via.", "A via à frente é sinuosa, com a primeira curva à esquerda, com risco de sinistro.", "A via à frente é sinuosa, com a primeira curva à direita, com risco de sinistro.", "A pista da via à frente é escorregadia, com risco de sinistro em dias de chuva."],
         correctIndex: 2,
         explanation: "Correta letra C: A-3b = pista sinuosa à direita (primeira curva à direita). A-3a é à esquerda.",
         legalBase: "Anexo II do CTB — A-3b",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "real",
         image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-pista-sinuosa-a-direita-A-3b.png"
     },
@@ -11659,18 +11685,13 @@ const QUESTIONS_B: Question[] = [
         id: "detran_visibilidade_via_01",
         category: "direcao-defensiva",
         statement: "Quais condições da via comprometem a visibilidade do condutor e podem contribuir para a ocorrência de sinistros?",
-        options: [
-            "Curvas, aclives e declives.",
-            "Pistas irregulares, saliências e depressões.",
-            "Pistas esburacadas e capeamento falho.",
-            "Retas planas com bom calçamento."
-        ],
+        options: ["Curvas, aclives e declives.", "Pistas irregulares, saliências e depressões.", "Pistas esburacadas e capeamento falho.", "Ondulações no pavimento e desníveis no acostamento."],
         correctIndex: 0,
         explanation: "Correta letra A: curva, subida e descida tapam a visão. Buraco e irregularidade são condição da pista (aderência), não de visibilidade. A geometria da via interfere diretamente na linha de visão do condutor durante a trajetória.",
         legalBase: "Manual de Direção Defensiva",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "real"
     },
     {
@@ -11732,10 +11753,10 @@ const QUESTIONS_B: Question[] = [
     {
         id: "detran_homocinetica_01",
         category: "mecanica",
-        statement: "Na tração dianteira, a junta homocinética articula o semieixo à roda e transmite a força do motor. Nos veículos com tração dianteira, a peça articulada que liga o semieixo à roda, permitindo a transmissão da força do motor às rodas, é:",
-        options: ["Embreagem.", "Caixa de câmbio.", "Junta homocinética.", "Ponta cinética da tração."],
+        statement: "Nos veículos com tração dianteira, qual é a peça articulada que liga o semieixo à roda?",
+        options: ["Embreagem.", "Caixa de câmbio.", "Junta homocinética.", "Cardã."],
         correctIndex: 2,
-        explanation: "Correta letra C: a junta homocinética liga o semieixo à roda na tração dianteira. 'Ponta cinética' não existe.",
+        explanation: "Correta letra C: a junta homocinética liga o semieixo à roda na tração dianteira. O cardã transmite a força em outro tipo de tração, não é a peça articulada do semieixo dianteiro.",
         legalBase: "Manual de Mecânica Básica",
         incidence: "alta",
         trap: true,
@@ -11843,13 +11864,13 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_005",
         category: "meio-ambiente",
         statement: "Entre os resíduos descartados de forma indevida às margens da via, o que leva mais tempo para se degradar na natureza é:",
-        options: ["O vidro.", "O plástico.", "O papel.", "O alumínio."],
+        options: ["O vidro.", "O plástico.", "O pneu.", "O alumínio."],
         correctIndex: 0,
-        explanation: "Correta letra A: o plástico é o mais lembrado, mas o vidro persiste por muito mais tempo. O lixo descartado nas vias contamina o solo e a água, e alguns materiais levam décadas para se decompor.",
-        commonMistake: "o plástico é o mais lembrado, mas o vidro persiste por muito mais tempo.",
+        explanation: "Correta letra A: o plástico é o mais lembrado, mas o vidro persiste por muito mais tempo — o vidro praticamente não se decompõe na natureza. O pneu também engana: demora séculos e não se decompõe no solo (por isso a destinação certa é o ponto de coleta, Res. CONAMA 416), mas ainda assim menos que o vidro. O lixo descartado nas vias contamina o solo e a água, e alguns materiais levam décadas para se decompor.",
+        commonMistake: "o plástico é o mais lembrado, mas o vidro persiste por muito mais tempo — e o pneu, que também demora séculos, é o segundo maior engano.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
@@ -11948,7 +11969,7 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "responsabilidade-no-transito",
         statement: "Os veículos de grande porte são responsáveis pela segurança dos veículos de:",
-        options: ["Igual porte.", "Maior porte.", "Menor porte.", "Tração animal, somente."],
+        options: ["Igual porte.", "Maior porte.", "Menor porte.", "De porte igual ou maior, conforme a via."],
         correctIndex: 2,
         explanation: "Correta letra C: grande porte → menor porte; a ordem inversa é a armadilha. Quanto maior e mais pesado o veículo, maior a responsabilidade de zelar pelos veículos menores que trafegam nas mesmas vias.",
         commonMistake: "grande porte → menor porte; a ordem inversa é a armadilha.",
@@ -11975,7 +11996,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_015",
         category: "legislacao",
         statement: "Todos os veículos, em conjunto, são responsáveis pela segurança:",
-        options: ["Dos pedestres.", "Dos ciclistas, somente.", "Dos motociclistas, somente.", "Dos animais, somente."],
+        options: ["Dos pedestres.", "Dos ciclistas, nas vias urbanas.", "Dos motociclistas, nas rodovias.", "Dos animais, nas vias rurais."],
         correctIndex: 0,
         explanation: "Correta letra A: \"todos juntos\" respondem pelos pedestres. Todos os veículos que circulam na via, juntos, assumem o dever de zelar pela segurança de quem se desloca a pé, o usuário mais vulnerável do trânsito.",
         commonMistake: "\"todos juntos\" respondem pelos pedestres.",
@@ -12028,7 +12049,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_019",
         category: "legislacao",
         statement: "É proibido o trânsito de veículos na calçada ou passeio, exceto para:",
-        options: ["Entrar ou sair de lotes lindeiros.", "Imobilização por emergência.", "Embarque e desembarque de passageiros.", "Manobras de conversão à esquerda."],
+        options: ["Entrar ou sair de lotes lindeiros.", "Imobilização por emergência.", "Embarque e desembarque de passageiros.", "Estacionamento, quando não houver vagas na via."],
         correctIndex: 0,
         explanation: "Correta letra A: as demais hipóteses são exceções do acostamento, não da calçada. O passeio é área exclusiva de pedestres, e o trânsito de veículos sobre ele só é admitido nas hipóteses expressamente previstas nas regras gerais.",
         commonMistake: "as demais hipóteses são exceções do acostamento, não da calçada.",
@@ -12112,20 +12133,20 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_026",
         category: "legislacao",
         statement: "O ciclista pode circular montado sobre o passeio quando:",
-        options: ["Autorizado e sinalizado pelo órgão competente.", "Estiver em velocidade inferior a 10 km/h.", "Houver congestionamento na pista.", "Estiver acompanhado de pedestre."],
+        options: ["Autorizado e sinalizado pelo órgão competente.", "Quando não houver ciclovia na via, em qualquer trecho urbano.", "Quando a calçada estiver livre e não houver pedestres no local.", "Estiver acompanhado de pedestre."],
         correctIndex: 0,
         explanation: "Correta letra A: a autorização depende de ato e sinalização do órgão, nunca da conveniência do ciclista. O passeio é destinado aos pedestres, e a circulação de ciclistas montados nele só é admitida em hipóteses expressamente previstas e sinalizadas pelo órgão.",
         commonMistake: "a autorização depende de ato e sinalização do órgão, nunca da conveniência do ciclista.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
         id: "ia_normas_027",
         category: "legislacao",
         statement: "É proibido o trânsito de ciclomotores:",
-        options: ["Nas vias arteriais e coletoras, onde o fluxo de veículos é mais intenso e rápido.", "No acostamento das rodovias, onde a circulação é permitida em situações de emergência.", "Nas vias de trânsito rápido e sobre a calçada das vias urbanas.", "Nas vias locais, no período noturno, quando o fluxo de veículos é reduzido no bairro."],
+        options: ["Nas vias arteriais e coletoras, onde o fluxo de veículos é mais intenso e rápido.", "No acostamento das rodovias, onde a circulação é permitida em situações de emergência.", "Nas vias de trânsito rápido e sobre a calçada das vias urbanas.", "Nas vias de trânsito rápido e nas vias arteriais."],
         correctIndex: 2,
         explanation: "Correta letra C: o acostamento admite ciclomotores; trânsito rápido e calçada, não.",
         commonMistake: "o acostamento admite ciclomotores; trânsito rápido e calçada, não.",
@@ -12204,7 +12225,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_033",
         category: "legislacao",
         statement: "A preferência pela direita nas interseções sem sinalização aplica-se:",
-        options: ["A toda interseção, sobrepondo-se às demais regras, inclusive nas rodovias e rotatórias sinalizadas.", "Em todos os demais casos, ressalvadas rodovia, rotatória e trilhos.", "Apenas em vias urbanas de mão única, onde não houver sinalização de preferência no cruzamento.", "Apenas quando as vias tiverem a mesma largura e o mesmo volume de tráfego no momento da chegada."],
+        options: ["A toda interseção, sobrepondo-se às demais regras, inclusive nas rodovias e rotatórias sinalizadas.", "Em todos os demais casos, ressalvadas rodovia, rotatória e trilhos.", "Apenas em vias urbanas de mão única, onde não houver sinalização de preferência no cruzamento.", "Apenas nas interseções em nível, sem semáforo, entre vias de mesma hierarquia."],
         correctIndex: 1,
         explanation: "Correta letra B: a preferência pela direita é a regra geral nas interseções sem sinalização, mas não vale em rodovias, rotatórias nem em cruzamentos com trilhos, que têm regra própria.",
         commonMistake: "a direita é regra residual.",
@@ -12309,7 +12330,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_041",
         category: "prioridade",
         statement: "Ao perceberem a proximidade de veículo de urgência, os pedestres deverão:",
-        options: ["Atravessar rapidamente pela faixa.", "Permanecer no bordo da pista.", "Aguardar no eixo da pista.", "Aguardar na calçada."],
+        options: ["Atravessar rapidamente pela faixa.", "Permanecer no bordo da pista.", "Seguir atravessando, pois o pedestre sempre tem preferência sobre qualquer veículo.", "Aguardar na calçada."],
         correctIndex: 3,
         explanation: "Correta letra D: o pedestre aguarda na calçada, não na pista. Veículos de urgência com sirene e giroflex acionados abrem caminho, e os pedestres também devem reagir para facilitar a passagem do veículo pelo local.",
         commonMistake: "o pedestre aguarda na calçada, não na pista.",
@@ -12505,7 +12526,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_057",
         category: "legislacao",
         statement: "O retorno em via urbana pode ser feito em locais não sinalizados desde que:",
-        options: ["O condutor tenha preferência sobre os demais.", "A via possua canteiro central de largura mínima.", "O condutor acione o pisca-alerta durante a manobra.", "Ofereçam condições de segurança e fluidez."],
+        options: ["O condutor sinalize com antecedência e verifique os retrovisores.", "O retorno seja feito em interseções, com preferência pela direita.", "O condutor acione o pisca-alerta durante a manobra.", "Ofereçam condições de segurança e fluidez."],
         correctIndex: 3,
         explanation: "Correta letra D: o critério é segurança e fluidez, não preferência ou pisca-alerta. O retorno em via urbana é manobra de mudança de sentido que nem sempre exige sinalização específica, mas depende de condições do local.",
         commonMistake: "o critério é segurança e fluidez, não preferência ou pisca-alerta.",
@@ -12545,7 +12566,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_060",
         category: "legislacao",
         statement: "As ultrapassagens devem ser realizadas pelo lado:",
-        options: ["Direito da via.", "Esquerdo da via.", "Que estiver livre.", "Do acostamento."],
+        options: ["Direito da via.", "Esquerdo da via.", "Direito, quando a faixa da esquerda estiver ocupada.", "Do acostamento."],
         correctIndex: 1,
         explanation: "Correta letra B: a regra é o lado esquerdo. A ultrapassagem é uma manobra regulada quanto ao lado em que pode ser executada, considerando o sentido de circulação, a visibilidade e as condições da pista de rolamento.",
         commonMistake: "a regra é o lado esquerdo.",
@@ -12585,7 +12606,7 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "ultrapassagem-seguranca",
         statement: "Antes de ultrapassar, o condutor deve verificar se:",
-        options: ["Nenhum condutor que o siga tenha iniciado a manobra primeiro.", "O condutor que o segue já iniciou a manobra, para ultrapassarem juntos.", "O veículo da frente indica a intenção de converter à direita.", "A faixa da direita está livre para o retorno imediato."],
+        options: ["Nenhum condutor que o siga tenha iniciado a manobra primeiro.", "O veículo da frente mantém velocidade abaixo da máxima permitida.", "O veículo da frente indica a intenção de converter à direita.", "O veículo da frente está em velocidade inferior à do fluxo da via."],
         correctIndex: 0,
         explanation: "Correta letra A: o veículo de trás pode ter iniciado a manobra antes. A ultrapassagem exige verificação de segurança antes da manobra, inclusive em relação aos veículos que seguem atrás do condutor na mesma pista de rolamento.",
         commonMistake: "o veículo de trás pode ter iniciado a manobra antes.",
@@ -12599,7 +12620,7 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "ultrapassagem-seguranca",
         statement: "Antes de ultrapassar, o condutor deve verificar se o veículo da frente:",
-        options: ["Mantém velocidade abaixo da máxima permitida.", "É de maior porte que o seu.", "Já retornou à faixa de origem.", "Não indica a intenção de ultrapassar um terceiro."],
+        options: ["Mantém velocidade abaixo da máxima permitida.", "Não sinaliza a intenção de converter à esquerda.", "Mantém distância de segurança do veículo à sua frente.", "Não indica a intenção de ultrapassar um terceiro."],
         correctIndex: 3,
         explanation: "Correta letra D: o foco é a intenção de ultrapassar um terceiro, não a velocidade ou o porte. A ultrapassagem exige que o condutor verifique todas as condições antes da manobra, inclusive o comportamento do veículo que está à frente.",
         commonMistake: "o foco é a intenção de ultrapassar um terceiro, não a velocidade ou o porte.",
@@ -12613,7 +12634,7 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "ultrapassagem-seguranca",
         statement: "Antes de ultrapassar, o condutor deve verificar se a faixa da contramão:",
-        options: ["Possui linha seccionada no eixo da pista.", "Está livre para a manobra com segurança.", "Possui canteiro central contínuo.", "Tem visibilidade para pedestres no bordo."],
+        options: ["Possui linha seccionada no eixo da pista.", "Está livre para a manobra com segurança.", "Possui canteiro central contínuo.", "Está livre apenas no trecho inicial da manobra."],
         correctIndex: 1,
         explanation: "Correta letra B: não basta a sinalização do eixo; a faixa precisa estar livre. Antes de deixar a faixa, o condutor deve avaliar se a contramão comporta a manobra com segurança, observando a marcação e a visibilidade.",
         commonMistake: "não basta a sinalização do eixo; a faixa precisa estar livre.",
@@ -12641,7 +12662,7 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "ultrapassagem-seguranca",
         statement: "Ao perceber que outro condutor pretende ultrapassá-lo, estando em faixa que não seja a da esquerda, o condutor deve:",
-        options: ["Permanecer onde está, sem acelerar o veículo.", "Deslocar-se para a direita, reduzindo a velocidade.", "Acelerar para completar a ultrapassagem antes do retorno.", "Deslocar-se para a esquerda, mantendo a distância lateral."],
+        options: ["Permanecer onde está, sem acelerar o veículo.", "Deslocar-se para a direita, reduzindo a velocidade.", "Deslocar-se para a direita, sem reduzir a velocidade.", "Deslocar-se para a esquerda, mantendo a distância lateral."],
         correctIndex: 0,
         explanation: "Correta letra A: faixa da esquerda desloca-se; demais faixas permanecem.",
         commonMistake: "faixa da esquerda desloca-se; demais faixas permanecem.",
@@ -12680,7 +12701,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_070",
         category: "legislacao",
         statement: "Nas vias rurais, a buzina pode ser utilizada:",
-        options: ["Apenas como advertência, em toque breve, para alertar outro condutor sobre situação de risco.", "Apenas para ultrapassagem, quando o condutor da frente não sinalizar a intenção de mudar de faixa.", "Como advertência ou para ultrapassar outro veículo.", "Para chamar passageiros, desde que em toque breve e em local de parada autorizada."],
+        options: ["Apenas como advertência, em toque breve, para alertar outro condutor sobre situação de risco.", "Apenas para ultrapassagem, quando o condutor da frente não sinalizar a intenção de mudar de faixa.", "Como advertência ou para ultrapassar outro veículo.", "Apenas em toque breve, para advertir pedestres sobre a aproximação do veículo."],
         correctIndex: 2,
         explanation: "Correta letra C: o uso para ultrapassar é exceção das vias rurais. A buzina é equipamento de advertência sonora, e a regra de uso varia conforme o tipo de via: nas vias rurais, onde a visibilidade é limitada, há uma exceção específica.",
         commonMistake: "o uso para ultrapassar é exceção das vias rurais.",
@@ -12707,7 +12728,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_073",
         category: "legislacao",
         statement: "Em via de duas faixas no mesmo sentido, o veículo da frente indica a intenção de converter à esquerda. A ultrapassagem pelo condutor que o segue:",
-        options: ["É vedada, pois a ultrapassagem deve ser sempre pela esquerda, em qualquer situação na via.", "Deve ser feita pelo acostamento, aproveitando o espaço livre à direita da pista.", "Deve ser feita pelo eixo da pista, entre as duas faixas de mesmo sentido de circulação.", "Pode ser feita pela direita, por tratar-se da exceção prevista."],
+        options: ["É vedada, pois a ultrapassagem deve ser sempre pela esquerda, em qualquer situação na via.", "Deve ser feita pelo acostamento, aproveitando o espaço livre à direita da pista.", "Deve ser feita pela esquerda, após o veículo da frente concluir a conversão.", "Pode ser feita pela direita, por tratar-se da exceção prevista."],
         correctIndex: 3,
         explanation: "Correta letra D: o sinal à esquerda do veículo da frente viabiliza a direita. A regra geral manda ultrapassar pela esquerda, salvo nas situações previstas na circulação.",
         commonMistake: "o sinal à esquerda do veículo da frente viabiliza a direita.",
@@ -12800,7 +12821,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_080",
         category: "legislacao",
         statement: "Em imobilização de emergência no leito viário, o condutor deve providenciar:",
-        options: ["A luz alta acesa até a chegada do socorro, para os demais perceberem o veículo a distância.", "Apenas as luzes de posição acesas, suficientes para indicar a presença do veículo na via.", "O deslocamento do veículo para o eixo da pista, ampliando a visibilidade e liberando o acostamento.", "A sinalização com luzes de emergência e outros modos regulamentados pelo CONTRAN."],
+        options: ["A luz alta acesa até a chegada do socorro, para os demais perceberem o veículo a distância.", "Apenas as luzes de posição acesas, suficientes para indicar a presença do veículo na via.", "A sinalização com o triângulo a 30 metros, sem acionar as luzes de emergência.", "A sinalização com luzes de emergência e outros modos regulamentados pelo CONTRAN."],
         correctIndex: 3,
         explanation: "Correta letra D: farol alto e luz de posição não substituem a sinalização de emergência. Imobilizado no leito viário, o veículo fica exposto a colisões, e a sinalização é a primeira providência do condutor para alertar o fluxo.",
         commonMistake: "farol alto e luz de posição não substituem a sinalização de emergência.",
@@ -12839,7 +12860,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_084",
         category: "legislacao",
         statement: "Em caso de pane que imobilize o veículo no leito viário, o condutor deve:",
-        options: ["Manter o farol alto aceso e buzinar para alertar os demais condutores sobre a pane no leito viário.", "Sinalizar com a luz de posição e aguardar o socorro no interior do veículo, com o pisca ligado.", "Acionar as luzes de emergência e outros modos regulamentados.", "Acionar apenas a seta direita, indicando aos demais que o veículo está parado naquele ponto."],
+        options: ["Sinalizar com a luz de posição e o pisca-alerta, aguardando o socorro no interior do veículo.", "Sinalizar com a luz de posição e aguardar o socorro no interior do veículo, com o pisca ligado.", "Acionar as luzes de emergência e outros modos regulamentados.", "Acionar apenas a seta direita, indicando aos demais que o veículo está parado naquele ponto."],
         correctIndex: 2,
         explanation: "Correta letra C: o pisca-alerta é para a emergência com o veículo imobilizado. A pane no leito viário expõe o veículo parado ao risco de colisão, exigindo sinalização imediata e escolha segura de onde aguardar.",
         commonMistake: "o pisca-alerta é para a emergência com o veículo imobilizado.",
@@ -12898,19 +12919,21 @@ const QUESTIONS_B: Question[] = [
         incidence: "alta",
         trap: true,
         difficulty: 2,
+        group: "iluminacao-veiculo",
         origin: "ia"
     },
     {
         id: "ia_normas_090",
         category: "legislacao",
         statement: "Em rodovia de pista simples, durante o dia, a luz baixa pode ser substituída por:",
-        options: ["Luz de rodagem diurna (DRL).", "Luz de posição, quando a visibilidade já estiver reduzida na via.", "Luz alta, quando não houver veículo em sentido contrário na via.", "Luz de emergência, sempre que o veículo estiver em movimento na rodovia."],
+        options: ["Luz de rodagem diurna (DRL).", "Luz de posição, quando a visibilidade já estiver reduzida na via.", "Luz alta, quando não houver veículo em sentido contrário na via.", "Luz baixa, apenas à noite e em túneis."],
         correctIndex: 0,
         explanation: "Correta letra A: nas rodovias de pista simples fora do perímetro urbano, o veículo que dispõe de luz de rodagem diurna (DRL) pode usá-la durante o dia no lugar do farol baixo; quem não tem DRL é que precisa manter o farol baixo aceso (art. 40, §2º, do CTB). As luzes de posição não iluminam a pista e não substituem o farol.",
         commonMistake: "Trocar a DRL pela luz de posição ou pela luz alta: a luz de posição só mostra o veículo, e a luz alta ofusca quem vem em sentido contrário.",
         incidence: "alta",
         trap: true,
         difficulty: 2,
+        group: "iluminacao-veiculo",
         origin: "ia"
     },
     {
@@ -12995,7 +13018,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_097",
         category: "legislacao",
         statement: "À noite, durante operações de carga e descarga, quais luzes devem permanecer acesas?",
-        options: ["A luz alta.", "As luzes de posição.", "Apenas o pisca-alerta.", "Nenhuma luz, para economizar energia."],
+        options: ["As luzes de emergência, junto com as luzes de posição.", "As luzes de posição.", "Apenas o pisca-alerta.", "A luz baixa, para ampliar a visibilidade da carga."],
         correctIndex: 1,
         explanation: "Correta letra B: à noite, durante a carga e a descarga, o veículo permanece imobilizado com as luzes de posição acesas, para ser visto pelos demais usuários da via.",
         commonMistake: "carga e descarga noturna = luzes de posição.",
@@ -13034,7 +13057,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_100",
         category: "legislacao",
         statement: "Os animais, quando em rebanhos, deverão ser conduzidos:",
-        options: ["Em grandes grupos, pelo eixo da pista.", "Em fila única, pela faixa da esquerda.", "Em grupos pequenos e junto ao bordo da pista.", "Em grupos pequenos, pelo canteiro central."],
+        options: ["Em grandes grupos, pelo eixo da pista.", "Em fila única, pela faixa da esquerda.", "Em grupos pequenos e junto ao bordo da pista.", "Em grupos pequenos, junto ao bordo esquerdo da pista."],
         correctIndex: 2,
         explanation: "Correta letra C: grupos pequenos junto ao bordo, nunca eixo ou canteiro. A condução de animais pelas vias obedece a regras próprias para não impedir o fluxo de veículos nem colocar os bichos em risco de sinistro nas vias urbanas e rurais.",
         commonMistake: "grupos pequenos junto ao bordo, nunca eixo ou canteiro.",
@@ -13060,7 +13083,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_102",
         category: "legislacao",
         statement: "Assinale a alternativa INCORRETA sobre o trânsito de animais:",
-        options: ["Veículos de tração animal circulam pela direita da pista, conduzidos por pessoa habilitada.", "A regulamentação é a cargo do município, que define os horários e as vias permitidas.", "Os rebanhos devem ser conduzidos em grandes grupos, pelo eixo da pista.", "Os rebanhos devem ser conduzidos junto ao bordo da pista, em grupos organizados pelo condutor."],
+        options: ["Veículos de tração animal circulam pela direita da pista, junto ao meio-fio ou acostamento.", "A regulamentação é a cargo do município, que define os horários e as vias permitidas.", "Os rebanhos devem ser conduzidos em grandes grupos, pelo eixo da pista.", "Os rebanhos devem ser conduzidos junto ao bordo da pista, em grupos organizados pelo condutor."],
         correctIndex: 2,
         explanation: "Correta letra C: grupos pequenos e junto ao bordo. A condução de animais pelas vias obedece a regras próprias de tração animal e de rebanho, definidas para não impedir o fluxo nem colocar os bichos em risco.",
         commonMistake: "grupos pequenos e junto ao bordo.",
@@ -13073,7 +13096,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_103",
         category: "legislacao",
         statement: "Os condutores de motocicletas só podem circular utilizando capacete:",
-        options: ["Sem viseira, desde que usem óculos de sol.", "Com viseira, dispensado o vestuário de proteção.", "Apenas em rodovias, acima de 80 km/h.", "Com viseira ou óculos de proteção."],
+        options: ["Sem viseira, desde que usem óculos de sol.", "Com viseira, dispensado o vestuário de proteção.", "Com viseira, somente quando a velocidade superar 80 km/h.", "Com viseira ou óculos de proteção."],
         correctIndex: 3,
         explanation: "Correta letra D: óculos de sol não são óculos de proteção. O capacete é o principal equipamento de proteção do motociclista, e sua eficácia depende do uso conjunto de viseira ou óculos de proteção.",
         commonMistake: "óculos de sol não são óculos de proteção.",
@@ -13086,26 +13109,26 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_104",
         category: "legislacao",
         statement: "O condutor de motocicleta só pode circular segurando o guidão:",
-        options: ["Com uma das mãos, em baixa velocidade, para facilitar as manobras em vias urbanas movimentadas.", "Com as duas mãos, exceto ao sinalizar com o braço.", "Com uma das mãos, ao usar a buzina, para advertir os demais condutores da aproximação da moto.", "Com uma das mãos, ao transportar passageiro no assento suplementar da motocicleta."],
+        options: ["Com as duas mãos, inclusive ao sinalizar com o braço.", "Com as duas mãos, exceto ao sinalizar com o braço.", "Com uma das mãos, desde que em velocidade inferior a 40 km/h.", "Com as duas mãos, exceto ao transportar passageiro no assento suplementar."],
         correctIndex: 1,
         explanation: "Correta letra B: a única exceção é a sinalização com o braço. Manter o guidão firme com as duas mãos garante o domínio da motocicleta em qualquer situação, salvo quando o condutor precisa sinalizar com o braço.",
         commonMistake: "a única exceção é a sinalização com o braço.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
         id: "ia_normas_105",
         category: "legislacao",
         statement: "O vestuário de proteção exigido do condutor de motocicleta é aquele:",
-        options: ["Escolhido pelo condutor, conforme o percurso.", "Exigido apenas em rodovias.", "Exigido apenas à noite.", "Regulamentado pelo CONTRAN."],
+        options: ["Regulamentado pelo DETRAN.", "Definido pelo fabricante da motocicleta, conforme o modelo.", "Exigido apenas em rodovias e vias de trânsito rápido.", "Regulamentado pelo CONTRAN."],
         correctIndex: 3,
         explanation: "Correta letra D: o vestuário de proteção do motociclista é o regulamentado pelo CONTRAN, com itens que reduzem abrasão e impacto em caso de queda.",
         commonMistake: "é obrigatório e segue o CONTRAN.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
@@ -13204,7 +13227,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_114",
         category: "legislacao",
         statement: "As bicicletas só poderão circular sobre os passeios quando:",
-        options: ["Houver congestionamento na pista e a calçada estiver livre para os pedestres.", "Estiverem em baixa velocidade e o condutor sinalizar a manobra aos pedestres.", "Houver ciclofaixa lateral sinalizada ao lado do passeio, em dias úteis.", "Autorizado e sinalizado pelo órgão competente, ou nos casos permitidos."],
+        options: ["Quando não houver ciclofaixa ou ciclovia na via.", "Estiverem em baixa velocidade e o condutor sinalizar a manobra aos pedestres.", "Quando houver ciclofaixa ao lado do passeio, mesmo sem autorização do órgão.", "Autorizado e sinalizado pelo órgão competente, ou nos casos permitidos."],
         correctIndex: 3,
         explanation: "Correta letra D: autorização e sinalização do órgão; não depende da vontade do ciclista. O passeio é área dos pedestres, e a entrada de bicicletas nele depende de autorização expressa e sinalização específica do órgão competente.",
         commonMistake: "autorização e sinalização do órgão; não depende da vontade do ciclista.",
@@ -13232,7 +13255,7 @@ const QUESTIONS_B: Question[] = [
         category: "legislacao",
         group: "ciclista-desmontado",
         statement: "O ciclista que desmonta e empurra a bicicleta equipara-se, em direitos e deveres, a:",
-        options: ["Responde como condutor de bicicleta.", "Equipara-se ao condutor de ciclomotor.", "Equipara-se ao pedestre em deveres e direitos.", "Não está sujeito às normas de circulação."],
+        options: ["Responde como condutor de bicicleta.", "Equipara-se ao condutor de ciclomotor.", "Equipara-se ao pedestre em deveres e direitos.", "Equipara-se ao pedestre apenas na travessia de faixas, não nas calçadas."],
         correctIndex: 2,
         explanation: "Correta letra C: quem desce da bicicleta e a conduz empurrando deixa de ser condutor e passa a ser equiparado ao pedestre, com os mesmos direitos e deveres na via.",
         commonMistake: "empurrando = pedestre.",
@@ -13271,13 +13294,13 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_119",
         category: "legislacao",
         statement: "Em trechos urbanos desprovidos de passeio, os pedestres devem circular:",
-        options: ["Pelo eixo da pista, em dupla, para serem vistos pelos condutores dos dois sentidos.", "Pelo bordo esquerdo, em sentido contrário, como manda a regra para vias sem passeio.", "Pelos bordos da pista e em fila, cedendo passagem aos veículos.", "Pelos bordos da pista e em fila, preservando-se a prioridade sobre os veículos."],
+        options: ["Pelos bordos da pista, em fila, no mesmo sentido dos veículos.", "Pelo bordo esquerdo, em sentido contrário, como manda a regra para vias sem passeio.", "Pelos bordos da pista e em fila, cedendo passagem aos veículos.", "Pelos bordos da pista e em fila, preservando-se a prioridade sobre os veículos."],
         correctIndex: 3,
         explanation: "Correta letra D: em fila e com preservação da prioridade do pedestre. Onde não há passeio, o pedestre divide o espaço com os veículos, e a regra define posição e sentido de marcha para preservar sua segurança.",
         commonMistake: "em fila e com preservação da prioridade do pedestre.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
@@ -13336,7 +13359,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_124",
         category: "legislacao",
         statement: "À noite, em uma rodovia sem acostamento, um pedestre caminha pelo bordo direito, no mesmo sentido do tráfego. A conduta é:",
-        options: ["Regular, pois o bordo direito é o correto para pedestres que caminham no mesmo sentido do tráfego.", "Irregular, pois deve circular em fila, pelos bordos, em sentido contrário.", "Irregular, pois deve circular pelo eixo da pista para ser visto a maior distância pelos condutores.", "Regular, desde que caminhe em dupla e use roupa clara para ser identificado pelos condutores."],
+        options: ["Regular, pois o bordo direito é o correto para pedestres que caminham no mesmo sentido do tráfego.", "Irregular, pois deve circular em fila, pelos bordos, em sentido contrário.", "Irregular, pois deve circular em fila, pelos bordos, no mesmo sentido dos veículos.", "Regular, pois à noite o pedestre pode circular pelo bordo direito, no mesmo sentido do tráfego."],
         correctIndex: 1,
         explanation: "Correta letra B: o bordo está correto, mas o sentido deve ser contrário ao dos veículos.",
         commonMistake: "o bordo está correto, mas o sentido deve ser contrário ao dos veículos.",
@@ -13638,7 +13661,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_14",
         category: "direcao-defensiva",
         statement: "Ao entrar em uma curva, por que é importante manter o olhar no ponto de saída da curva?",
-        options: ["Para reduzir o consumo de combustível.", "Para verificar o velocímetro.", "Para observar o retrovisor direito.", "Para orientar o traçado da direção e manter a trajetória estável."],
+        options: ["Para acompanhar o veículo da frente e manter a distância de seguimento.", "Para verificar o velocímetro e ajustar a velocidade no meio da curva.", "Para observar o retrovisor interno e conferir o tráfego atrás do veículo.", "Para orientar o traçado da direção e manter a trajetória estável."],
         correctIndex: 3,
         explanation: "Correta letra D: o olhar guia a mão no volante — olhar a saída faz o carro seguir o traçado certo. O olhar do condutor orienta o volante: para onde ele olha, o veículo tende a seguir durante a manobra na pista de rolamento.",
         detailedExplanation: "O carro vai para onde você olha. Focar no ponto de saída da curva ajuda a ajustar o ângulo do volante e mantém a trajetória estável, sem sair da faixa.",
@@ -13647,7 +13670,7 @@ const QUESTIONS_B: Question[] = [
         memoryHook: "Olhar na saída = carro na saída.",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "q_new_15",
@@ -13687,8 +13710,8 @@ const QUESTIONS_B: Question[] = [
     {
         id: "q_new_18",
         category: "legislacao",
-        statement: "Uma carreta combina cavalo mecânico e unidade acoplada que se apoia sobre a unidade tratora por articulação. Uma carreta é composta por cavalo mecânico e uma unidade acoplada que se apoia na unidade tratora por meio de articulação. Essa unidade é o:",
-        options: ["Reboque", "Trailer", "Caminhão-trator", "Semirreboque."],
+        statement: "Uma carreta combina cavalo mecânico e uma unidade acoplada que se apoia sobre a unidade tratora por articulação. Essa unidade acoplada é o:",
+        options: ["Reboque.", "Trailer.", "Caminhão-trator.", "Semirreboque."],
         correctIndex: 3,
         explanation: "Correta letra D: apoio na unidade tratora por articulação é característica do semirreboque.",
         commonMistake: "O reboque, que apenas é engatado atrás do veículo automotor.",
@@ -13736,7 +13759,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "q_new_22",
         category: "legislacao",
-        statement: "No transporte de carga, cada peso legal do veículo tem denominação própria, e o total transmitido ao pavimento é um deles. No transporte de carga, o peso máximo que o veículo transmite ao pavimento, constituído da soma da tara com a lotação, é denominado:",
+        statement: "No transporte de carga, o peso máximo que o veículo transmite ao pavimento, constituído da soma da tara com a lotação, é denominado:",
         options: ["Peso bruto total", "Peso líquido", "Capacidade máxima de tração", "Carga útil."],
         correctIndex: 0,
         explanation: "Correta letra A: tara mais lotação é igual ao peso bruto total.",
@@ -13806,7 +13829,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "q_new_28",
         category: "legislacao",
-        statement: "Os órgãos do Sistema Nacional de Trânsito têm competências divididas entre âmbito federal, estadual e municipal, e ao Detran estadual cabe a gestão dos veículos e dos condutores. No âmbito estadual, compete ao Detran:",
+        statement: "No âmbito estadual, compete ao Detran:",
         options: ["Elaborar as normas regulamentares do CTB", "Julgar os recursos contra infrações", "Registrar e licenciar veículos e expedir a CNH", "Fiscalizar as rodovias federais."],
         correctIndex: 2,
         explanation: "Correta letra C: Detran é executivo e cuida dos documentos de veículo e condutor.",
@@ -13903,7 +13926,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_36",
         category: "legislacao",
         statement: "Um condutor se aproxima de local onde há semáforo com luz verde e placa PARE, sem agente de trânsito. Na ordem de prevalência da sinalização, ele deve:",
-        options: ["Parar, pois a placa prevalece sobre o semáforo", "Seguir o semáforo, que prevalece sobre a sinalização vertical", "Reduzir e verificar o fluxo transversal", "Aguardar ordem de agente de trânsito."],
+        options: ["Parar, pois a placa prevalece sobre o semáforo", "Seguir o semáforo, que prevalece sobre a sinalização vertical", "Obedecer à placa PARE e aguardar o semáforo ficar verde para atravessar.", "Seguir o semáforo apenas se não houver veículos no cruzamento, pois a placa exige parada."],
         correctIndex: 1,
         explanation: "Correta letra B: bora entender — a escada da sinalização é agente › semáforo › placas › normas. Sem agente, quem manda é o semáforo: luz verde = siga, mesmo com placa PARE por perto (art. 89 do CTB). A hierarquia dos sinais de trânsito define qual equipamento prevalece quando há conflito entre eles.",
         commonMistake: "Achar que a placa PARE derruba o semáforo — placa fica abaixo dele na escada.",
@@ -13929,12 +13952,12 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_38",
         category: "placas",
         statement: "O sinal de forma octogonal e cor vermelha, com a inscrição PARE, determina:",
-        options: ["Redução de velocidade", "Que o condutor dê a preferência", "Parada obrigatória", "Parada facultativa."],
+        options: ["Redução de velocidade", "Que o condutor dê a preferência", "Parada obrigatória", "Parada obrigatória apenas quando houver outros veículos no cruzamento."],
         correctIndex: 2,
         explanation: "Correta letra C: octógono vermelho significa parada obrigatória. A placa de parada obrigatória tem formato e cores inconfundíveis, para ser reconhecida de longe pelo condutor mesmo em condições reduzidas de visibilidade.",
         commonMistake: "O dê a preferência, que é triangular e não exige parada.",
         incidence: "alta",
-        difficulty: 1
+        difficulty: 2
     },
     {
         id: "q_new_39",
@@ -14049,18 +14072,19 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_48",
         category: "prioridade",
         statement: "Dois veículos se aproximam de um cruzamento sem sinalização entre vias perpendiculares de mesma classificação. A preferência é do que:",
-        options: ["Vem pela esquerda", "Vem pela direita do outro condutor", "Trafega em maior velocidade", "Chegou primeiro ao cruzamento."],
+        options: ["Vem pela esquerda do outro condutor", "Vem pela direita do outro condutor", "Trafega em maior velocidade que o outro veículo", "Chegou primeiro ao cruzamento."],
         correctIndex: 1,
         explanation: "Correta letra B: sem sinalização, preferência de quem vem pela direita.",
         commonMistake: "Inventar critérios como velocidade ou ordem de chegada.",
         incidence: "altissima",
-        difficulty: 1
+        difficulty: 1,
+        trap: true
     },
     {
         id: "q_new_49",
         category: "prioridade",
         statement: "Um pedestre atravessa a via em faixa não semaforizada. O condutor deve:",
-        options: ["Buzinar para alertá-lo", "Passar atrás dele com atenção", "Reduzir a velocidade e passar", "Parar o veículo e dar preferência de passagem."],
+        options: ["Passar à frente do pedestre, pois ele ainda está no início da travessia.", "Passar atrás dele com atenção", "Reduzir a velocidade e passar", "Parar o veículo e dar preferência de passagem."],
         correctIndex: 3,
         explanation: "Correta letra D: bora entender — faixa de pedestres é parada quando alguém está atravessando: pare e deixe passar. Reduzir não basta — a preferência é do pedestre (art. 70 do CTB). O pedestre que atravessa sobre a faixa tem preferência, e o condutor deve antecipar a frenagem para ceder passagem com segurança.",
         commonMistake: "Achar que reduzir basta — na faixa, quem manda é o pedestre.",
@@ -14074,7 +14098,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_50",
         category: "prioridade",
         statement: "Na conversão à direita, o condutor ingressa na via transversal e deve ceder ao pedestre que já iniciou a travessia. Ao converter à direita, o condutor encontra pedestre atravessando a via transversal onde pretende ingressar. O condutor deve:",
-        options: ["Passar antes que ele conclua a travessia", "Dar preferência de passagem ao pedestre", "Buzinar e prosseguir", "Reduzir e passar atrás dele."],
+        options: ["Passar antes que ele conclua a travessia", "Dar preferência de passagem ao pedestre", "Aguardar apenas se o pedestre estiver sobre a faixa de pedestres.", "Reduzir e passar atrás dele."],
         correctIndex: 1,
         explanation: "Correta letra B: o pedestre que está atravessando a via transversal tem preferência.",
         commonMistake: "Achar que quem converte tem prioridade.",
@@ -14113,13 +14137,13 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_54",
         category: "infracoes",
         statement: "A criança com idade inferior a dez anos deve ser transportada:",
-        options: ["No banco dianteiro, com cinto de segurança", "No banco traseiro, com dispositivo de retenção adequado", "No colo do passageiro do banco dianteiro", "No banco traseiro, sem equipamento."],
+        options: ["No banco dianteiro, com cinto de segurança", "No banco traseiro, com dispositivo de retenção adequado", "No banco dianteiro, com dispositivo de retenção adequado", "No banco traseiro, sem equipamento."],
         correctIndex: 1,
         explanation: "Correta letra B: menos de dez anos vai atrás com o dispositivo adequado. O transporte de criança exige retenção compatível com a idade e a física do pequeno passageiro, e a lei fixa limite de idade para o uso do banco dianteiro.",
         commonMistake: "Trocar o banco ou dispensar o equipamento.",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "q_new_55",
@@ -14137,19 +14161,19 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_56",
         category: "legislacao",
         statement: "É proibido realizar retorno:",
-        options: ["Em curvas, aclives, declives, pontes, viadutos ou túneis.", "Em vias urbanas com estacionamento regulamentado.", "Somente à noite, quando a visibilidade estiver reduzida.", "Em trecho com acostamento largo e boa visibilidade."],
+        options: ["Em curvas, aclives, declives, pontes, viadutos ou túneis.", "Em vias urbanas, desde que sinalizado pelo órgão de trânsito.", "Em curvas, desde que haja visibilidade e o condutor sinalize a manobra.", "Em pontes e viadutos, quando não houver outro local para a manobra."],
         correctIndex: 0,
         explanation: "Correta letra A: o retorno é proibido em curvas, aclives, declives, pontes, viadutos e túneis, locais de pouca visibilidade em que a manobra surpreende quem vem no sentido oposto.",
         commonMistake: "Limitar a proibição a um tipo de via ou a um horário.",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "q_new_57",
         category: "legislacao",
         statement: "Ao aproximar-se de passagem de nível sem barreira, o condutor deve:",
-        options: ["Reduzir a velocidade, olhar os dois lados e atravessar sem parar.", "Parar antes da linha férrea e cruzar somente quando houver segurança.", "Acelerar para passar rapidamente antes da chegada do trem.", "Buzinar e atravessar sem reduzir, se não houver barreira."],
+        options: ["Reduzir a velocidade, olhar os dois lados e atravessar sem parar.", "Parar antes da linha férrea e cruzar somente quando houver segurança.", "Reduzir a velocidade e atravessar, parando apenas se houver trem à vista.", "Parar após a linha férrea, para verificar os dois lados antes de cruzar."],
         correctIndex: 1,
         explanation: "Correta letra B: parar antes de transpor a linha. A passagem de nível é ponto de risco de colisão com o trem, veículo que não pode desviar da sua trajetória, exigindo atenção redobrada.",
         commonMistake: "Achar que reduzir a velocidade basta.",
@@ -14173,31 +14197,31 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_59",
         category: "direcao-defensiva",
         statement: "Entre as situações a seguir, o condutor deve reduzir a velocidade:",
-        options: ["Em trecho reto e sem tráfego, mesmo com boa visibilidade.", "Em pista seca e com boa visibilidade, sem necessidade de ajuste.", "Ao aproximar-se de curvas ou de locais com pedestres na pista.", "Após concluir uma ultrapassagem, mesmo com faixa livre."],
+        options: ["Em trecho reto com boa visibilidade, ao avistar veículo lento a longa distância.", "Em pista seca e com boa visibilidade, ao se aproximar de cruzamento com semáforo verde.", "Ao aproximar-se de curvas ou de locais com pedestres na pista.", "Após concluir uma ultrapassagem, ao retornar à faixa de origem com o veículo ultrapassado no retrovisor."],
         correctIndex: 2,
         explanation: "Correta letra C: risco e pedestres exigem redução. Reduzir a velocidade é manobra preventiva exigida do condutor sempre que houver risco na via, como em curvas, declives e travessias de pedestres.",
         commonMistake: "Incluir situações de segurança normal.",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "q_new_60",
         category: "direcao-defensiva",
         statement: "Ao seguir outro veículo, a distância de segurança deve considerar:",
-        options: ["A velocidade, as condições da via e as condições climáticas do momento.", "O porte dos veículos, sem considerar o piso ou a velocidade.", "O horário do dia, independentemente do fluxo e do clima.", "A categoria da CNH e a potência do veículo utilizado."],
+        options: ["A velocidade, as condições da via e as condições climáticas do momento.", "O porte dos veículos e o tipo de carga transportada.", "O horário do dia e o volume de tráfego no trecho.", "A potência do motor e a categoria da CNH do condutor."],
         correctIndex: 0,
         explanation: "Correta letra A: velocidade e condições do momento. A distância de seguimento não é valor fixo: ela varia conforme a velocidade do fluxo, as condições do piso e o estado do clima naquele momento.",
         commonMistake: "Reduzir a um fator isolado.",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "q_new_61",
         category: "prioridade",
         statement: "Ao ingressar em rodovia a partir de uma via de acesso, o condutor deve:",
-        options: ["Seguir, pois está em movimento", "Dar preferência aos veículos que trafegam pela rodovia", "Buzinar e entrar", "Reduzir e entrar na faixa da esquerda."],
+        options: ["Entrar direto na faixa da esquerda, pois é a faixa de maior velocidade.", "Dar preferência aos veículos que trafegam pela rodovia", "Entrar na rodovia sem reduzir, pois o fluxo da rodovia deve abrir espaço.", "Reduzir e entrar na faixa da esquerda."],
         correctIndex: 1,
         explanation: "Correta letra B: rodovia tem preferência sobre via comum. O ingresso em rodovia exige cautela, pois o fluxo ali tem prioridade e maior velocidade, cabendo ao que entra integrar-se sem atrapalhar.",
         commonMistake: "Achar que quem entra tem prioridade.",
@@ -14209,7 +14233,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_62",
         category: "legislacao",
         statement: "O proprietário vende o veículo e deixa de comunicar a transferência ao órgão de trânsito no prazo. Ele fica sujeito a:",
-        options: ["Responsabilidade solidária por penalidades até a comunicação da venda.", "Cancelamento automático do registro do veículo após a venda.", "Suspensão do direito de dirigir por falta de comunicação.", "Cassação da CNH, independentemente de outras infrações."],
+        options: ["Responsabilidade solidária por penalidades até a comunicação da venda.", "Cancelamento automático do registro do veículo após a venda.", "Suspensão do direito de dirigir por falta de comunicação.", "Multa gravíssima, com retenção do veículo até a comunicação."],
         correctIndex: 0,
         explanation: "Correta letra A: não comunicar significa responder solidariamente. A comunicação da transferência de propriedade em prazo legal exonera o vendedor de responsabilidades posteriores.",
         commonMistake: "Achar que a venda isenta de responsabilidade.",
@@ -14247,7 +14271,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_65",
         category: "legislacao",
         statement: "Na compra e venda de veículo usado, o comprador recebe um documento que comprova a transação e dá direito à transferência de propriedade junto ao órgão executivo de trânsito. O CRV, também chamado de DUT, é o documento:",
-        options: ["Destinado à transferência de propriedade, cujo porte não é obrigatório", "Que comprova o licenciamento e deve ser portado", "De habilitação do condutor", "De identificação do condutor estrangeiro."],
+        options: ["Destinado à transferência de propriedade, cujo porte não é obrigatório", "Que comprova o licenciamento e deve ser portado", "Destinado à transferência de propriedade, de porte obrigatório no veículo.", "Que comprova o licenciamento anual e a quitação do IPVA do veículo."],
         correctIndex: 0,
         explanation: "Correta letra A: o CRV, também chamado de DUT, comprova a compra e venda e serve para transferir a propriedade; não é documento de porte obrigatório, diferente do CRLV.",
         commonMistake: "Confundi-lo com o CRLV.",
@@ -14310,7 +14334,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_70",
         category: "infracoes",
         statement: "Transitar com o veículo pela calçada constitui infração:",
-        options: ["Grave", "Gravíssima, com fator 5", "Gravíssima, com fator 10", "Gravíssima, com fator 3."],
+        options: ["Gravíssima, com fator 2", "Gravíssima, com fator 5", "Gravíssima, com fator 10", "Gravíssima, com fator 3."],
         correctIndex: 3,
         explanation: "Correta letra D: calçada e acostamento são fator 3. A calçada é área exclusiva de circulação dos pedestres, e a passagem de veículos sobre ela compromete seriamente a segurança de quem caminha a pé nas vias urbanas.",
         commonMistake: "Trocar por 5 ou 10.",
@@ -14322,14 +14346,14 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_71",
         category: "infracoes",
         statement: "Um condutor com a CNH suspensa é flagrado dirigindo. Além da multa, fica sujeito a:",
-        options: ["Advertência por escrito", "Nova suspensão", "Cassação do direito de dirigir", "Apenas curso de reciclagem."],
+        options: ["Advertência por escrito e curso de reciclagem, sem efeito sobre a habilitação.", "Nova suspensão", "Cassação do direito de dirigir", "Recolhimento da CNH e suspensão por seis meses, sem cassação."],
         correctIndex: 2,
         explanation: "Correta letra C: bora entender — você já estava suspenso e dirigiu assim: a punição não é mais uma suspensão em cima — é CASSAÇÃO (art. 263, I do CTB), que apaga a habilitação e obriga a refazer o processo. A multa vem junto, mas o golpe é a cassação. Dirigir com a CNH suspensa é conduta grave que agrava a situação do condutor já punido com a suspensão do direito de dirigir.",
         commonMistake: "Achar que só leva multa ou nova suspensão — é cassação.",
         tip: "Suspenso e dirigiu: cassação (e o processo recomeça).",
         incidence: "altissima",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "q_new_72",
@@ -14448,7 +14472,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_81",
         category: "mecanica",
         statement: "Qual equipamento ajuda a reduzir lesões cervicais por efeito chicote em uma colisão traseira?",
-        options: ["Encosto de cabeça regulado à altura adequada.", "Airbag lateral instalado no banco traseiro.", "Sistema ABS em funcionamento nas quatro rodas.", "Cinto subabdominal ajustado sobre o quadril."],
+        options: ["Encosto de cabeça regulado à altura adequada.", "Airbag lateral instalado no banco traseiro.", "Airbag frontal, que amortece o impacto da cabeça contra o volante.", "Cinto subabdominal ajustado sobre o quadril."],
         correctIndex: 0,
         explanation: "Correta letra A: o encosto de cabeça, regulado na altura do topo da cabeça, limita o movimento do pescoço e previne a lesão cervical por efeito chicote na colisão traseira.",
         commonMistake: "O airbag, que protege em outras situações.",
@@ -14459,8 +14483,8 @@ const QUESTIONS_B: Question[] = [
     {
         id: "q_new_82",
         category: "primeiros-socorros",
-        statement: "Na parada cardiorrespiratória em adultos, a reanimação cardiopulmonar combina compressões torácicas e ventilações boca a boca em proporção fixa. Em caso de parada cardiorrespiratória em adulto, a proporção de manobras de reanimação é de:",
-        options: ["5 compressões para 1 ventilação", "15 compressões para 2 ventilações", "30 compressões para 2 ventilações", "10 compressões para 1 ventilação."],
+        statement: "Em caso de parada cardiorrespiratória em adulto, a proporção de manobras de reanimação é de:",
+        options: ["5 compressões para 1 ventilação", "15 compressões para 2 ventilações", "30 compressões para 2 ventilações", "10 compressões para 1 ventilação"],
         correctIndex: 2,
         explanation: "Correta letra C: na reanimação cardiopulmonar de adulto a proporção é de 30 compressões torácicas para 2 ventilações, num ritmo de 100 a 120 compressões por minuto; essa cadência mantém a circulação até a chegada do socorro.",
         commonMistake: "Trocar os números.",
@@ -14472,7 +14496,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_83",
         category: "primeiros-socorros",
         statement: "A vítima de sinistro deve ser removida do veículo apenas:",
-        options: ["Somente diante de risco iminente, como incêndio ou explosão.", "Sempre que o veículo estiver atrapalhando o trânsito no local.", "Quando pessoas presentes considerarem que o socorro está demorando.", "Após cinco minutos, mesmo sem avaliar o risco ou receber orientação."],
+        options: ["Somente diante de risco iminente, como incêndio ou explosão.", "Sempre que o veículo estiver atrapalhando o trânsito no local.", "Quando pessoas presentes considerarem que o socorro está demorando.", "Quando a vítima pedir para ser retirada do veículo, mesmo sem risco imediato."],
         correctIndex: 0,
         explanation: "Correta letra A: remoção só em risco iminente. A remoção de vítimas pode agravar lesões, especialmente na coluna, e por isso só é indicada quando há risco iminente para a vida, como incêndio.",
         commonMistake: "Remover por precaução.",
@@ -14531,7 +14555,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_88",
         category: "mecanica",
         statement: "A luz vermelha de pressão do óleo acende no painel. O condutor deve:",
-        options: ["Trocar o pneu", "Parar e desligar o motor", "Continuar até o posto", "Encher o tanque."],
+        options: ["Seguir até o posto mais próximo.", "Parar e desligar o motor", "Completar o óleo e continuar.", "Aguardar a luz apagar sozinha."],
         correctIndex: 1,
         explanation: "Correta letra B: pressão do óleo vermelha exige desligar o motor. O indicador de pressão do óleo acende quando a lubrificação do motor está comprometida, situação que pode causar dano grave em poucos minutos.",
         commonMistake: "Ignorar a luz.",
@@ -14543,7 +14567,7 @@ const QUESTIONS_B: Question[] = [
         id: "q_new_89",
         category: "mecanica",
         statement: "O componente que transforma a energia de baixa tensão em alta tensão é a:",
-        options: ["Bateria", "Bobina", "Alternador", "Vela."],
+        options: ["Bateria", "Bobina", "Alternador", "Vela"],
         correctIndex: 1,
         explanation: "Correta letra B: baixa para alta tensão é a bobina. O sistema de ignição eleva a tensão da bateria para gerar a faísca necessária à combustão nos cilindros do motor a explosão de quatro tempos.",
         commonMistake: "O alternador, que converte energia mecânica em elétrica.",
@@ -14623,30 +14647,30 @@ const QUESTIONS_B: Question[] = [
         id: "l06_03",
         category: "legislacao",
         statement: "Sem integração ao Sistema Nacional de Trânsito, o município não pode:",
-        options: ["Autorizar a circulação de veículos em suas vias municipais.", "Conceder licenças de construção em lotes lindeiros às vias.", "Executar obras de pavimentação e conservação de vias públicas.", "Sinalizar, fiscalizar, aplicar penalidades e promover educação de trânsito."],
+        options: ["Fiscalizar o trânsito e aplicar penalidades, sem poder sinalizar as vias.", "Sinalizar e fiscalizar, mas sem aplicar penalidades aos infratores.", "Promover a educação de trânsito, sem poder sinalizar ou fiscalizar as vias.", "Sinalizar, fiscalizar, aplicar penalidades e promover educação de trânsito."],
         correctIndex: 3,
         explanation: "Correta letra D: sem a integração ao SNT o município fica de fora das tarefas próprias do sistema - sinalização, fiscalização, aplicação de penalidades e educação de trânsito. As demais alternativas tratam de matérias urbanísticas, que não dependem da integração. Integrar-se ao Sistema Nacional de Trânsito é o que habilita o município a exercer as competências de trânsito em seu território.",
         incidence: "alta",
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
         id: "l06_04",
         category: "legislacao",
         statement: "Qual a idade mínima que o condutor deve ter para transportar produtos perigosos?",
-        options: ["21 anos.", "18 anos.", "23 anos.", "Não há idade mínima."],
+        options: ["21 anos.", "18 anos.", "20 anos.", "Não há idade mínima."],
         correctIndex: 0,
         explanation: "Correta letra A: o art. 145, I, do CTB exige ser maior de 21 anos não só para as categorias D e E, mas também para conduzir veículo de transporte de produto perigoso. 18 anos é a idade mínima geral da habilitação; 23 anos não existe na legislação. O transporte de produtos perigosos é atividade de risco e por isso a lei exige mais idade do que a mínima para dirigir.",
         legalBase: "Art. 145, I, do CTB",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
         id: "l06_05",
         category: "legislacao",
         statement: "A Licença de Aprendizagem para prática de direção veicular em via pública (LADV), ou em locais autorizados para este fim, será expedida pelo DETRAN ao candidato que:",
-        options: ["Tenha completado 16 (dezesseis) anos de idade.", "Tenha completado 18 (dezoito) anos de idade.", "Tenha sido aprovado nos exames previstos na legislação de trânsito.", "Tenha prestado o exame em veículo particular."],
+        options: ["Tenha completado 16 (dezesseis) anos de idade.", "Tenha completado 18 (dezoito) anos de idade, dispensados os exames previstos na legislação de trânsito.", "Tenha sido aprovado nos exames previstos na legislação de trânsito.", "Tenha prestado o exame em veículo particular."],
         correctIndex: 2,
         explanation: "Correta letra C: a LADV é expedida ao candidato aprovado nos exames previstos na legislação de trânsito, cumpridos também os exames de aptidão física e mental, avaliação psicológica e curso de educação especializada. Idade por si só não habilita, e o exame não precisa ser feito em veículo particular. A Licença de Aprendizagem autoriza o candidato a circular em via pública antes da obtenção da CNH, e a expedição depende do resultado dos exames.",
         legalBase: "Res. CONTRAN 1.020/2025",
@@ -14660,13 +14684,13 @@ const QUESTIONS_B: Question[] = [
         id: "l06_06",
         category: "legislacao",
         statement: "De acordo com o art. 74 do CTB, a educação para o trânsito é:",
-        options: ["Um benefício destinado apenas a quem já possui habilitação.", "Uma atividade voltada somente a estudantes em idade escolar.", "Um serviço restrito a condutores profissionais e órgãos públicos.", "Direito de todos e dever prioritário dos componentes do SNT."],
+        options: ["Direito de todos, mas dever apenas dos órgãos executivos de trânsito.", "Dever prioritário dos condutores, cabendo a eles promover ações educativas.", "Direito dos condutores habilitados e dever dos Detrans, sem participação dos demais órgãos.", "Direito de todos e dever prioritário dos componentes do SNT."],
         correctIndex: 3,
         explanation: "Correta letra D: o art. 74 do CTB define a educação para o trânsito como direito de todos e dever prioritário dos componentes do SNT - não é privativa de motoristas, de alfabetizados nem de maiores de 18 anos.",
         legalBase: "Art. 74 do CTB",
         group: "edu-transito-art74",
         incidence: "altissima",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -14701,14 +14725,14 @@ const QUESTIONS_B: Question[] = [
         id: "l06_09",
         category: "infracoes",
         statement: "O condutor envolvido em acidente sem vítima tem o dever legal de remover o veículo quando isso for necessário para a segurança e a fluidez. Deixar o condutor, envolvido em acidente sem vítima, de adotar providências para remover o veículo do local, quando necessária tal medida para assegurar a segurança e a fluidez do trânsito:",
-        options: ["É falta de bom senso.", "É infração de trânsito de natureza leve com remoção do veículo.", "É infração de trânsito de natureza média.", "É necessário até a chegada de perícia."],
+        options: ["É infração de trânsito de natureza grave, com multa e retenção do veículo.", "É infração de trânsito de natureza leve com remoção do veículo.", "É infração de trânsito de natureza média.", "É necessário até a chegada de perícia."],
         correctIndex: 2,
         explanation: "Correta letra C: o art. 178 do CTB classifica a conduta como infração média, com multa. A D é a pegadinha: a perícia só é obrigatória quando há vítima ou dano que a exija; sem vítima, o veículo deve ser removido.",
         legalBase: "Art. 178 do CTB",
         commonMistake: "Achar que é preciso aguardar a polícia sempre, ou que a medida é administrativa (remoção) e não infração.",
         incidence: "alta",
         trap: true,
-        difficulty: 2,
+        difficulty: 3,
         origin: "ia"
     },
     {
@@ -14740,12 +14764,12 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l06_12",
         category: "placas",
-        statement: "A placa de indicação de serviços usa fundo azul e símbolo branco, e o \"E\" é o símbolo padrão do estacionamento. A placa SAU-01 indica:",
+        statement: "A placa de indicação de serviços usa fundo azul e símbolo branco. A placa SAU-01 indica:",
         options: ["Posto de socorro médico junto ou próximo à via.", "Escola próxima à via.", "Área de estacionamento.", "Hotel."],
         correctIndex: 2,
         explanation: "Correta letra C: o retângulo azul com \"E\" branco identifica a área de estacionamento. Posto de socorro e escola são placas de serviços com outros símbolos, e hotel é indicação de serviços turísticos.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia",
         placa: "SAU-01"
     },
@@ -14765,17 +14789,17 @@ const QUESTIONS_B: Question[] = [
         id: "l06_14",
         category: "placas",
         statement: "A placa de advertência \"crianças\" alerta que você deve:",
-        options: ["Prosseguir com atenção redobrada e reduzir a velocidade ao passar.", "Aumentar a velocidade e usar sinais luminosos para alertar as crianças.", "Buzinar continuamente para afastar pedestres da via.", "Parar imediatamente no local, mesmo sem risco ou necessidade."],
+        options: ["Prosseguir com atenção redobrada e reduzir a velocidade ao passar.", "Reduzir apenas se houver crianças atravessando a faixa naquele momento.", "Manter a velocidade, pois a placa só vale em horário escolar.", "Parar imediatamente no local, mesmo sem risco ou necessidade."],
         correctIndex: 0,
         explanation: "Correta letra A: placa de advertência avisa sobre um risco à frente, exigindo atenção e redução de velocidade. Parar imediatamente caberia em placa de regulamentação, e buzinar ou piscar as luzes não é conduta prevista. O aviso de risco à frente exige reação imediata do condutor, e a banca cobra o que fazer ao deparar com a placa que alerta para a presença de crianças na via.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
         id: "l06_15",
         category: "placas",
-        statement: "Cada grupo de placas tem um formato próprio: triangular para advertência, circular para regulamentação, retangular para indicação. Circular é a forma destinada às placas:",
+        statement: "As placas de formato circular da sinalização vertical pertencem ao grupo de:",
         options: ["De Advertência.", "De Indicação.", "De Regulamentação.", "Educativas."],
         correctIndex: 2,
         explanation: "Correta letra C: a forma circular é exclusiva das placas de regulamentação. Advertência é triangular (ponta para cima), indicação é retangular e as educativas não têm formato padronizado único.",
@@ -14838,7 +14862,7 @@ const QUESTIONS_B: Question[] = [
         id: "l06_21",
         category: "legislacao",
         statement: "A contramão é proibida de forma geral, mas o art. 186 admite uma exceção estrita, ligada à ultrapassagem. Para ultrapassar e somente pelo espaço necessário para esse fim, o condutor do veículo automotor poderá:",
-        options: ["Circular pelo acostamento, quando existir.", "Circular pela contramão, desde que a sinalização assim o permita.", "Circular em marcha à ré.", "Forçar passagem entre dois veículos que circulam em sentido contrário."],
+        options: ["Circular pelo acostamento, quando existir.", "Circular pela contramão, desde que a sinalização assim o permita.", "Circular pela contramão, em qualquer trecho sem sinalização proibitiva.", "Circular pela contramão, desde que a via esteja livre de veículos em sentido contrário."],
         correctIndex: 1,
         explanation: "Correta letra B: o art. 186, I, permite circular pela contramão apenas para ultrapassar e pelo tempo necessário, respeitada a preferência do veículo que vem em sentido contrário. Usar o acostamento para ultrapassar e forçar passagem são condutas vedadas.",
         legalBase: "Art. 186, I, do CTB",
@@ -14852,19 +14876,19 @@ const QUESTIONS_B: Question[] = [
         id: "l06_22",
         category: "legislacao",
         statement: "Nas interseções e suas proximidades, o condutor:",
-        options: ["Poderá efetuar ultrapassagem.", "Poderá estacionar.", "Não poderá efetuar ultrapassagem.", "Não precisa diminuir a velocidade do veículo."],
+        options: ["Poderá efetuar ultrapassagem.", "Poderá estacionar se não houver sinalização proibitiva.", "Não poderá efetuar ultrapassagem.", "Deverá reduzir a velocidade e só ultrapassar se houver visibilidade."],
         correctIndex: 2,
         explanation: "Correta letra C: o art. 33 do CTB proíbe efetuar ultrapassagens nas interseções e suas proximidades. Reduzir a velocidade e não estacionar também são deveres, o que torna as demais alternativas incorretas.",
         legalBase: "Art. 33 do CTB",
         incidence: "alta",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
         id: "l06_23",
         category: "legislacao",
         statement: "Havendo sinalização por semáforo num cruzamento, em que condições o condutor poderá fazer a travessia com a luz amarela?",
-        options: ["Em nenhuma hipótese.", "Somente quando não houver redutores de velocidade.", "Quando a luz amarela for acionada depois que o condutor já tiver entrado no cruzamento.", "Sempre que desejar, pois somente a luz vermelha o obriga a parar."],
+        options: ["Em nenhuma hipótese.", "Quando a luz amarela for acionada antes de o condutor entrar no cruzamento.", "Quando a luz amarela for acionada depois que o condutor já tiver entrado no cruzamento.", "Sempre que desejar, pois somente a luz vermelha o obriga a parar."],
         correctIndex: 2,
         explanation: "Correta letra C: a luz amarela significa parar, salvo quando, já iniciada a travessia, o condutor puder concluí-la com segurança. Parar de forma brusca no meio do cruzamento também gera risco, por isso a exceção.",
         incidence: "alta",
@@ -14901,11 +14925,11 @@ const QUESTIONS_B: Question[] = [
         id: "l06_26",
         category: "legislacao",
         statement: "O que significa cidadania?",
-        options: ["É o conjunto de direitos civis, políticos e sociais, com respeito à dignidade da pessoa.", "É o conjunto de regras administrativas definidas exclusivamente pelo município.", "É a liberdade individual de agir sem considerar os direitos dos demais.", "É a participação política, sem relação com direitos civis ou sociais."],
+        options: ["É o conjunto de direitos civis, políticos e sociais, com respeito à dignidade da pessoa.", "É o direito de votar e ser votado, restrito ao âmbito político.", "É o conjunto de direitos civis e políticos, sem incluir os direitos sociais.", "É a participação política, sem relação com direitos civis ou sociais."],
         correctIndex: 0,
         explanation: "Correta letra A: cidadania reúne direitos e deveres civis, políticos e sociais e pressupõe respeito à dignidade das pessoas.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -14923,11 +14947,11 @@ const QUESTIONS_B: Question[] = [
         id: "l06_28",
         category: "mecanica",
         statement: "Um dos cuidados que se deve ter periodicamente com o veículo é:",
-        options: ["Lavar os tapetes para evitar ferrugem.", "Trocar a água do radiador mensalmente.", "Lavar os pneus evitando derrapagens.", "Substituir os filtros de óleo e de ar."],
+        options: ["Verificar o nível da água do radiador e completar com água da torneira.", "Trocar a água do radiador mensalmente.", "Calibrar os pneus com o veículo carregado, acima da pressão indicada.", "Substituir os filtros de óleo e de ar."],
         correctIndex: 3,
         explanation: "Correta letra D: filtros de óleo e de ar têm troca periódica prevista no manual - filtro sujo contamina o óleo e reduz a respiração do motor. As demais medidas não têm periodicidade mensal nem evitam desgaste. A manutenção periódica do veículo inclui itens de desgaste que precisam ser trocados conforme o manual, e a banca cobra aqueles que afetam lubrificação e respiração do motor.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -14994,7 +15018,7 @@ const QUESTIONS_B: Question[] = [
         id: "l06_36",
         category: "legislacao",
         statement: "Ao transitar por uma rodovia de pista dupla sem sinalização, o condutor de uma camioneta deve saber que a velocidade mínima para seu veículo é de:",
-        options: ["90 km/h.", "80 km/h.", "30 km/h.", "55 km/h."],
+        options: ["90 km/h.", "80 km/h.", "50 km/h.", "55 km/h."],
         correctIndex: 3,
         explanation: "Correta letra D: a camioneta é automóvel para fins de limite, com 110 km/h nas rodovias de pista dupla; pela regra do art. 62, a mínima é a metade, ou seja, 55 km/h. 90 km/h é a máxima dos demais veículos, e 30 km/h é de via local.",
         legalBase: "Arts. 61, § 1º, II, a, e 62 do CTB",
@@ -15019,10 +15043,10 @@ const QUESTIONS_B: Question[] = [
         id: "l06_38",
         category: "legislacao",
         statement: "O acidente ocorre por negligência do condutor quando:",
-        options: ["Age com descuido com seu carro e com seu próprio bem-estar.", "Age com descaso na prática de direção, não obedecendo aos sinais de trânsito.", "Age com inexperiência, não sabendo reagir diante de situações adversas.", "Age com bom senso na prática de direção."],
+        options: ["Deixa de fazer a manutenção preventiva mesmo sabendo que o freio está falhando.", "Dirige em alta velocidade, assumindo o risco de perder o controle do veículo.", "Não sabe reagir diante de uma situação adversa por falta de prática e de técnica.", "Ultrapassa em local proibido porque está com pressa de chegar ao destino."],
         correctIndex: 0,
-        explanation: "Correta letra A: negligência é descuido, omissão e desatenção com os próprios bens e deveres. Desobedecer aos sinais de trânsito é imprudência (ação precipitada), e inexperiência é imperícia (falta de habilidade). Imprudência, negligência e imperícia são as três modalidades de culpa no trânsito, e a banca as separa pelo comportamento do condutor.",
-        commonMistake: "Confundir negligência com imprudência: desobedecer sinal é imprudência, não negligência.",
+        explanation: "Correta letra A: negligência é omissão — deixar de fazer o que devia, como a manutenção preventiva mesmo sabendo do defeito. Alta velocidade por pressa e ultrapassagem proibida são imprudência (fazer o que não devia); não saber reagir por falta de prática e de técnica é imperícia.",
+        commonMistake: "Confundir negligência com imprudência: negligência é não agir quando devia; imprudência é agir com pressa ou ousadia.",
         incidence: "alta",
         trap: true,
         difficulty: 2,
@@ -15047,7 +15071,7 @@ const QUESTIONS_B: Question[] = [
         id: "l06_40",
         category: "direcao-defensiva",
         statement: "A maneira correta de evitá-los consiste, principalmente, em:",
-        options: ["Conduzir o veículo em velocidade reduzida.", "Conduzir o veículo em velocidade sempre baixa.", "Planejar sua rota.", "Planejar e prever suas ações."],
+        options: ["Conduzir o veículo em velocidade compatível com as condições da via e do tráfego.", "Reduzir a velocidade sempre que houver qualquer veículo à frente.", "Planejar sua rota.", "Planejar e prever suas ações."],
         correctIndex: 3,
         explanation: "Correta letra D: a direção defensiva é planejar e prever, antecipando-se ao erro do outro. Velocidade adequada ajuda, mas sozinha não cobre a previsão; rota é parte do planejamento, não o todo. Direção defensiva parte da premissão de que o erro alheio e as condições adversas existem, e o condutor deve se antecipar a eles. Erros de outros condutores e condições adversas podem causar acidentes.",
         incidence: "alta",
@@ -15110,7 +15134,7 @@ const QUESTIONS_B: Question[] = [
         id: "l06_45",
         category: "direcao-defensiva",
         statement: "Ao passar sobre ponto de alagamento e perceber que o freio começa a apresentar falhas, o condutor deve:",
-        options: ["Engrenar a primeira marcha para manter o motor acelerado.", "Reduzir a velocidade, testar o freio e, se necessário, sinalizar, parar e procurar socorro.", "Engrenar a primeira marcha, desacelerar o motor e acionar o freio de mão.", "Acionar o freio de mão imediatamente."],
+        options: ["Engrenar a primeira marcha para manter o motor acelerado.", "Reduzir a velocidade, testar o freio e, se necessário, sinalizar, parar e procurar socorro.", "Acelerar e frear alternadamente para secar as pastilhas de freio.", "Acionar o freio de mão imediatamente."],
         correctIndex: 1,
         explanation: "Correta letra B: a conduta é reduzir, testar o freio em velocidade baixa e, se a falha persistir, sinalizar, parar em local seguro e buscar socorro. Freio de mão e 1ª marcha não recuperam a pressão hidráulica e podem provocar travamento. Água no sistema de freio diminui a pressão e o freio \"afunda\", exigindo uma conduta de contenção e sinalização.",
         incidence: "media",
@@ -15135,11 +15159,11 @@ const QUESTIONS_B: Question[] = [
         id: "l06_47",
         category: "mecanica",
         statement: "O motor tem sua parte inferior protegida com uma tampa denominada cárter, cuja função é:",
-        options: ["Guardar e coletar óleo lubrificante.", "Proteger o bloco do motor.", "Coletar a água do sistema.", "Proteger o cabeçote."],
+        options: ["Guardar e coletar óleo lubrificante.", "Proteger o bloco do motor.", "Resfriar o óleo lubrificante antes de enviá-lo ao filtro.", "Proteger o cabeçote."],
         correctIndex: 0,
         explanation: "Correta letra A: o cárter fecha a base do motor e guarda o óleo lubrificante, que retorna à bomba. Água é do sistema de arrefecimento e o cabeçote fica na parte superior. A parte inferior do motor é fechada por uma tampa que também forma o reservatório de lubrificação.",
         incidence: "media",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -15158,7 +15182,7 @@ const QUESTIONS_B: Question[] = [
         id: "l06_49",
         category: "legislacao",
         statement: "Nas paradas e nos estacionamentos, como regra geral, o veículo deve estar posicionado:",
-        options: ["No sentido do fluxo de veículos, perpendicular ao bordo da pista.", "Próximo ao bordo de alinhamento da via, a menos de 5 metros.", "Sobre o passeio, quando não houver estacionamento regulamentado.", "No sentido do fluxo de veículos, paralelamente ao bordo da pista."],
+        options: ["No sentido do fluxo de veículos, perpendicular ao bordo da pista.", "No sentido contrário ao fluxo, paralelamente ao bordo da pista.", "No sentido do fluxo, perpendicular ao bordo, quando não houver vagas paralelas.", "No sentido do fluxo de veículos, paralelamente ao bordo da pista."],
         correctIndex: 3,
         explanation: "Correta letra D: a regra geral é paralelo ao bordo da pista e no mesmo sentido do fluxo. Perpendicular (baliza) só em locais autorizados, estacionar a menos de 5 metros da esquina é infração média e o passeio é vedado. O posicionamento de parada e estacionamento é padronizado pelo CTB para não atrapalhar o fluxo nem a arrumação das vias.",
         legalBase: "Art. 181, IV, do CTB",
@@ -15185,7 +15209,7 @@ const QUESTIONS_B: Question[] = [
         id: "l06_51",
         category: "prioridade",
         statement: "O desconhecimento das regras de preferência de passagem em cruzamentos é causa importante de acidentes, principalmente daqueles:",
-        options: ["Que envolvem colisões traseiras.", "Cuja causa não é identificada pelo condutor.", "Nos quais os veículos são atingidos na frente.", "Nos quais os veículos são atingidos nas laterais."],
+        options: ["Que envolvem colisões traseiras.", "Que envolvem capotamentos em curvas fechadas da via.", "Nos quais os veículos são atingidos na frente.", "Nos quais os veículos são atingidos nas laterais."],
         correctIndex: 3,
         explanation: "Correta letra D: quem não conhece a preferência entra ou atravessa no momento errado e atinge ou é atingido na lateral, que é a zona menos protegida do veículo. Colisão traseira típica vem de desatenção à frente, não da preferência no cruzamento. Cruzamentos concentram acidentes porque ali as trajetórias se cruzam e a confusão sobre quem tem preferência é a principal causa.",
         incidence: "alta",
@@ -15201,6 +15225,7 @@ const QUESTIONS_B: Question[] = [
         explanation: "Correta letra B: a lanterna de freio é vermelha, como as traseiras. Âmbar e amarela são das setas e lanternas dianteiras laterais, e a branca é restrita ao retrovisor e à placa traseira. A lanterna de freio avisa quem vem atrás que o veículo está parando, e a cor é padronizada pelo CONTRAN para não se confundir com as de marcha à ré.",
         incidence: "alta",
         difficulty: 1,
+        group: "iluminacao-veiculo",
         origin: "ia"
     },
     {
@@ -15277,11 +15302,11 @@ const QUESTIONS_B: Question[] = [
         id: "l06_59",
         category: "meio-ambiente",
         statement: "O crescente acúmulo de gás na atmosfera, para o qual a queima de combustível em veículos colabora, pode manter o ar quente próximo à superfície da Terra, provocando aumento de sua temperatura. Esse fenômeno é conhecido como:",
-        options: ["Camada de ozônio.", "Convecção térmica.", "Efeito estufa.", "Efeito da temperatura."],
+        options: ["Camada de ozônio.", "Convecção térmica.", "Efeito estufa.", "Aquecimento global."],
         correctIndex: 2,
         explanation: "Correta letra C: é o efeito estufa, ampliado pela emissão de CO₂. Camada de ozônio é outro fenômeno (associação com radiação ultravioleta) e as outras duas alternativas não são nomes do fenômeno. A queima de combustíveis pelos veículos aumenta os gases que retêm calor na atmosfera, fenômeno ligado ao aquecimento global.",
         incidence: "alta",
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -15330,14 +15355,14 @@ const QUESTIONS_B: Question[] = [
         id: "l06_63",
         category: "legislacao",
         statement: "O licenciamento anual de veículo particular é comprovado mediante o seguinte documento:",
-        options: ["CRLV físico ou digital, que comprova o licenciamento anual do veículo.", "CRV, documento que registra a propriedade e a transferência do veículo.", "Comprovante do seguro obrigatório, quando devido.", "CNH do proprietário, que habilita a pessoa a conduzir veículos."],
+        options: ["CRLV físico ou digital, que comprova o licenciamento anual do veículo.", "CRV, documento que registra a propriedade e a transferência do veículo.", "Comprovante do seguro obrigatório, quando devido.", "CRV digital, que comprova o licenciamento anual do veículo."],
         correctIndex: 0,
         explanation: "Correta letra A: o CRLV - físico ou digital - prova o licenciamento, conforme o art. 133 do CTB. O CRV é o registro do veículo e é transferido na venda; o DPVAT é seguro e a CNH habilita o condutor. O documento que comprova o licenciamento anual é o CRLV, hoje aceito também em meio digital, com validade reconhecida em qualquer fiscalização.",
         legalBase: "Art. 133 do CTB",
         commonMistake: "Marcar o CRV, documento do registro, e não do licenciamento.",
         incidence: "alta",
         trap: true,
-        difficulty: 1,
+        difficulty: 2,
         origin: "ia"
     },
     {
@@ -15415,7 +15440,7 @@ const QUESTIONS_B: Question[] = [
         id: "l07_05",
         category: "legislacao",
         statement: "Considere uma tacha com elemento refletivo vermelho. Em regra, essa cor é empregada para informar ao condutor que:",
-        options: ["Existe um estacionamento regulamentado ao longo do bordo da pista.", "A ultrapassagem é permitida somente pelo lado direito da via.", "A velocidade regulamentar do trecho foi reduzida por razões ambientais.", "Ele transita em sentido contrário ao permitido para a via."],
+        options: ["Ele se aproxima de um trecho com ultrapassagem permitida nos dois sentidos.", "A ultrapassagem é permitida somente pelo lado direito da via.", "A via à frente é de mão única, com fluxo no mesmo sentido.", "Ele transita em sentido contrário ao permitido para a via."],
         correctIndex: 3,
         explanation: "Correta letra D: a face vermelha das tachas refletivas (conhecidas como \"olhos de gato\") é vista apenas por quem circula na contramão, ou seja, informa que o condutor está transitando em sentido contrário ao permitido. Quem segue no sentido correto enxerga branco ou amarelo.",
         commonMistake: "Associar vermelha a estacionamento ou a restrição ambiental: a face vermelha só aparece para quem vem na contramão.",
@@ -15455,12 +15480,7 @@ const QUESTIONS_B: Question[] = [
         id: "dinamica_equilibrio_carro_moto_01",
         category: "direcao-defensiva",
         statement: "Na dinâmica dos veículos, o carro e a moto apresentam comportamentos distintos quanto ao equilíbrio. Considerando essa diferença fundamental, assinale a alternativa que apresenta corretamente o tipo de equilíbrio de cada veículo.",
-        options: [
-            "O carro possui equilíbrio estático, enquanto a moto apresenta equilíbrio dinâmico, dependente do movimento e das forças giroscópicas e de esterçamento.",
-            "Ambos os veículos possuem equilíbrio estático, diferenciando-se apenas pela estabilidade lateral em curvas de menor raio.",
-            "O carro apresenta equilíbrio dinâmico em razão do centro de gravidade mais baixo, enquanto a moto mantém equilíbrio estático por conta das duas rodas alinhadas.",
-            "A moto possui equilíbrio estático quando em deslocamento contínuo, ao passo que o carro depende exclusivamente de equilíbrio dinâmico em via plana."
-        ],
+        options: ["O carro possui equilíbrio estático, enquanto a moto apresenta equilíbrio dinâmico, dependente do movimento e das forças giroscópicas e de esterçamento.", "Ambos os veículos possuem equilíbrio estático, diferenciando-se apenas pela estabilidade lateral em curvas de menor raio.", "O carro apresenta equilíbrio dinâmico em razão do centro de gravidade mais baixo, enquanto a moto mantém equilíbrio estático por conta das duas rodas alinhadas.", "A moto possui equilíbrio estático quando em deslocamento contínuo, ao passo que o carro depende exclusivamente de equilíbrio dinâmico em via plana."],
         correctIndex: 0,
         explanation: "Correta letra A: o carro se apoia estavelmente em quatro rodas mesmo parado. Em condução normal, a moto depende do movimento, do esterçamento, das ações do condutor e também de efeitos giroscópicos para manter o equilíbrio.",
         detailedExplanation: "A moto não se sustenta em pé parada sem apoio, ao contrário do carro. Durante o deslocamento, o equilíbrio da moto é dinâmico e resulta de vários fatores, incluindo esterçamento, geometria da direção, ações do condutor e efeitos giroscópicos. Esses efeitos contribuem, mas não são a única causa; com descanso ou outro apoio, uma moto parada também pode estar em equilíbrio estático.",
@@ -15468,7 +15488,7 @@ const QUESTIONS_B: Question[] = [
         tip: "Carro parado: apoio estável em quatro rodas. Moto em movimento: equilíbrio dinâmico com controle e esterçamento.",
         incidence: "alta",
         trap: true,
-        difficulty: 2
+        difficulty: 3
     },
     {
         id: "placas_educativas_cores_01",
@@ -15545,6 +15565,201 @@ const QUESTIONS_B: Question[] = [
         incidence: "alta",
         trap: true,
         difficulty: 2
+    },
+    {
+        id: "termo_bolsao_01",
+        category: "legislacao",
+        statement: "No semáforo fechado, há um espaço demarcado no asfalto entre a linha de retenção dos carros e a faixa de pedestres. O que é esse espaço?",
+        options: ["O bolsão, área de espera destinada a motocicletas, motonetas e ciclomotores.", "A faixa de pedestres, destinada à travessia de quem está a pé.", "A linha de retenção, onde todos os veículos devem parar.", "Uma vaga de estacionamento para motos no semáforo."],
+        correctIndex: 0,
+        explanation: "Correta letra A: o bolsão (área de espera) fica entre a linha de retenção e a faixa de pedestres e é só para motos, motonetas e ciclomotores aguardarem o sinal abrir.",
+        legalBase: "Resolução CONTRAN nº 886/2021 — área de espera para motocicletas",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "termo-bolsao"
+    },
+    {
+        id: "termo_bolsao_02",
+        category: "legislacao",
+        statement: "No semáforo vermelho, um carro para sobre o espaço demarcado entre a linha de retenção e a faixa de pedestres, à frente dos demais veículos. A conduta é:",
+        options: ["Regular, pois o espaço é de espera para qualquer veículo no semáforo.", "Regular, se não houver moto aguardando no local.", "Irregular, pois o bolsão é exclusivo de motocicletas, motonetas e ciclomotores.", "Irregular, pois o carro deveria parar sobre a faixa de pedestres."],
+        correctIndex: 2,
+        explanation: "Correta letra C: só motos, motonetas e ciclomotores podem usar o bolsão; o carro deve parar atrás da linha de retenção, sem avançar sobre o espaço das motos nem sobre a faixa de pedestres.",
+        legalBase: "Resolução CONTRAN nº 886/2021 — área de espera para motocicletas",
+        incidence: "media",
+        trap: true,
+        difficulty: 3,
+        group: "termo-bolsao"
+    },
+    {
+        id: "termo_faixa_dominio_01",
+        category: "legislacao",
+        statement: "Pela definição do CTB, o que é a faixa de domínio?",
+        options: ["A parte da via destinada à parada de emergência, fora da pista de rolamento.", "A superfície lindeira às vias rurais, delimitada por lei específica e sob responsabilidade do órgão de trânsito competente.", "O obstáculo físico que separa duas pistas de rolamento.", "A faixa da pista destinada à circulação de bicicletas."],
+        correctIndex: 1,
+        explanation: "Correta letra B: faixa de domínio é a superfície lindeira às vias rurais, delimitada por lei específica, sob responsabilidade do órgão com circunscrição sobre a via. A parada de emergência é o acostamento; o separador de pistas é o canteiro central.",
+        legalBase: "Anexo I do CTB",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "termo-faixa-dominio"
+    },
+    {
+        id: "termo_faixa_dominio_02",
+        category: "legislacao",
+        statement: "Um terreno ao lado de uma rodovia está dentro da faixa de domínio. A quem cabe a responsabilidade sobre essa faixa?",
+        options: ["Ao proprietário do terreno, sem qualquer regra do trânsito.", "Ao órgão ou entidade de trânsito competente com circunscrição sobre a via.", "À prefeitura do município mais próximo, em qualquer rodovia.", "Ao condutor que trafega pela rodovia."],
+        correctIndex: 1,
+        explanation: "Correta letra B: a faixa de domínio é a superfície lindeira às vias rurais, delimitada por lei específica e sob responsabilidade do órgão ou entidade de trânsito competente com circunscrição sobre a via.",
+        legalBase: "Anexo I do CTB",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "termo-faixa-dominio"
+    },
+    {
+        id: "termo_paralelo_01",
+        category: "infracoes",
+        statement: "Um carro estaciona paralelo ao meio-fio, afastado 60 cm da guia da calçada. Essa conduta configura infração de natureza:",
+        options: ["Leve.", "Média.", "Grave.", "Gravíssima."],
+        correctIndex: 0,
+        explanation: "Correta letra A: estacionar afastado da guia de 50 cm a 1 m é infração leve (art. 181, II do CTB). A regra é estacionar paralelo ao bordo e junto à guia (art. 48); acima de 1 m passa a grave, e em desacordo com as posições do Código, média.",
+        legalBase: "Art. 181, II do CTB",
+        incidence: "alta",
+        trap: true,
+        difficulty: 3,
+        group: "termo-estacionamento"
+    },
+    {
+        id: "termo_perpendicular_01",
+        category: "infracoes",
+        statement: "Sem sinalização que determine outra condição, um carro é estacionado perpendicular à guia da calçada. Essa conduta configura infração de natureza:",
+        options: ["Leve.", "Média.", "Grave.", "Gravíssima."],
+        correctIndex: 1,
+        explanation: "Correta letra B: estacionar em desacordo com as posições estabelecidas no Código é infração média (art. 181, IV do CTB). A posição perpendicular é só para veículos motorizados de duas rodas (art. 48, § 2º); o carro estaciona paralelo ao bordo e junto à guia.",
+        legalBase: "Art. 181, IV e art. 48, § 2º do CTB",
+        incidence: "alta",
+        trap: true,
+        difficulty: 3,
+        group: "termo-estacionamento"
+    },
+    {
+        id: "termo_lindeiro_01",
+        category: "legislacao",
+        statement: "Pela definição do CTB, o que é um lote lindeiro?",
+        options: ["O terreno situado ao longo da via e que com ela se limita.", "O terreno afastado da via, sem acesso direto a ela.", "A faixa de terra ao lado da rodovia, sob responsabilidade do órgão de trânsito.", "O obstáculo físico que separa duas pistas de rolamento."],
+        correctIndex: 0,
+        explanation: "Correta letra A: lote lindeiro é aquele situado ao longo das vias urbanas ou rurais e que com elas se limita. A faixa ao lado da rodovia é a faixa de domínio; o separador de pistas é o canteiro central.",
+        legalBase: "Anexo I do CTB",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "termo-lindeiro"
+    },
+    {
+        id: "termo_linha_retencao_01",
+        category: "legislacao",
+        statement: "No semáforo vermelho, onde o carro deve parar?",
+        options: ["Sobre a faixa de pedestres, para ficar mais perto do cruzamento.", "Na linha de retenção, sem avançar sobre ela.", "No bolsão, junto às motos que aguardam o sinal.", "Depois da faixa de pedestres, no meio do cruzamento."],
+        correctIndex: 1,
+        explanation: "Correta letra B: a linha de retenção é a linha no chão onde o veículo deve parar; o bolsão é só para motos e a faixa é dos pedestres.",
+        legalBase: "Anexo II do CTB — sinalização horizontal",
+        incidence: "alta",
+        trap: true,
+        difficulty: 2,
+        group: "termo-linha-retencao"
+    },
+    {
+        id: "termo_conversao_retorno_01",
+        category: "legislacao",
+        statement: "Sobre conversão e retorno, assinale a alternativa correta:",
+        options: ["Conversão é inverter o sentido na mesma via; retorno é entrar em outra via.", "Conversão é entrar em outra via; retorno é inverter o sentido na mesma via.", "Conversão e retorno são a mesma manobra, com nomes diferentes.", "Retorno é entrar em outra via à esquerda; conversão é voltar pelo mesmo caminho."],
+        correctIndex: 1,
+        explanation: "Correta letra B: conversão muda a direção para entrar em outra via; retorno inverte o sentido na mesma via.",
+        legalBase: "Anexo I do CTB (conversão); art. 39 do CTB (retorno)",
+        incidence: "alta",
+        trap: true,
+        difficulty: 2,
+        group: "termo-conversao-retorno"
+    },
+    {
+        id: "termo_lotacao_01",
+        category: "legislacao",
+        statement: "Pela definição do CTB, o que é a lotação de um veículo?",
+        options: ["O peso máximo que o veículo transmite ao pavimento, soma da tara com a lotação.", "A carga útil máxima, incluindo condutor e passageiros, que o veículo transporta.", "O peso do veículo vazio, sem carga e sem passageiros.", "O máximo peso que a unidade de tração é capaz de tracionar."],
+        correctIndex: 1,
+        explanation: "Correta letra B: lotação é a carga útil máxima, incluindo condutor e passageiros, expressa em quilogramas para carga ou em número de pessoas para passageiros. A soma da tara com a lotação é o peso bruto total; o peso do veículo vazio é a tara.",
+        legalBase: "Anexo I do CTB",
+        incidence: "alta",
+        trap: true,
+        difficulty: 3,
+        group: "termo-lotacao"
+    },
+    {
+        id: "termo_ciclofaixa_01",
+        category: "legislacao",
+        statement: "Qual é a diferença entre ciclofaixa e ciclovia?",
+        options: ["Ciclofaixa é a pista própria, separada fisicamente da pista; ciclovia é parte da pista só para bicicletas.", "Ciclofaixa é parte da pista destinada só a bicicletas; ciclovia é a pista própria, separada fisicamente da pista de rolamento.", "Ciclofaixa é o acostamento usado por ciclistas; ciclovia é a faixa de pedestres.", "Não há diferença: os dois termos designam a mesma coisa."],
+        correctIndex: 1,
+        explanation: "Correta letra B: ciclofaixa é parte da pista, só para bicicletas; ciclovia é pista própria, separada fisicamente do tráfego comum.",
+        legalBase: "Anexo I do CTB",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "termo-ciclofaixa"
+    },
+    {
+        id: "termo_canteiro_01",
+        category: "legislacao",
+        statement: "Pela definição do CTB, o que é o canteiro central?",
+        options: ["O obstáculo físico construído como separador de duas pistas de rolamento.", "A parte da via fora da pista, destinada à parada em emergência.", "O obstáculo físico na pista que ordena os fluxos numa interseção.", "A superfície lindeira às vias rurais, delimitada por lei específica."],
+        correctIndex: 0,
+        explanation: "Correta letra A: canteiro central é o obstáculo físico construído como separador de duas pistas, eventualmente substituído por marcas viárias (canteiro fictício). A parada de emergência é o acostamento; o obstáculo que ordena fluxos na interseção é a ilha; a superfície lindeira às vias rurais é a faixa de domínio.",
+        legalBase: "Anexo I do CTB",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "termo-canteiro"
+    },
+    {
+        id: "termo_intersecao_01",
+        category: "legislacao",
+        statement: "Pela definição do CTB, o que é uma interseção?",
+        options: ["Somente o cruzamento de duas vias com semáforo.", "Todo cruzamento em nível, entroncamento ou bifurcação, incluindo as áreas formadas por eles.", "Somente a rotatória com ilha no centro.", "O trecho da via entre dois semáforos seguidos."],
+        correctIndex: 1,
+        explanation: "Correta letra B: interseção é todo cruzamento em nível, entroncamento ou bifurcação, incluindo as áreas formadas por eles. Cruzamento, sozinho, é a interseção de duas vias em nível.",
+        legalBase: "Anexo I do CTB",
+        incidence: "media",
+        trap: true,
+        difficulty: 2,
+        group: "termo-intersecao"
+    },
+    {
+        id: "termo_sinistro_01",
+        category: "legislacao",
+        statement: "No trânsito, o que caracteriza um sinistro?",
+        options: ["Qualquer susto do condutor, mesmo sem dano e sem lesão.", "O acidente que causa dano ao veículo, à carga ou lesão a pessoas ou animais.", "Somente a colisão entre dois veículos com vítima fatal.", "Apenas a infração de trânsito, sem acidente."],
+        correctIndex: 1,
+        explanation: "Correta letra B: sinistro é o acidente de trânsito que causa dano ao veículo, à carga ou lesão a pessoas ou animais — por isso o termo substituiu 'acidente', para evidenciar que a maioria desses eventos é evitável e decorre de falha humana.",
+        legalBase: "Doutrina de trânsito — conceito de sinistro",
+        incidence: "alta",
+        trap: true,
+        difficulty: 2,
+        group: "termo-sinistro"
+    },
+    {
+        id: "termo_impericia_01",
+        category: "direcao-defensiva",
+        statement: "Um condutor recém-habilitado não sabe dosar o freio numa descida, perde o controle e causa um sinistro. A causa está ligada a:",
+        options: ["Negligência, pois deixou de fazer o que devia.", "Imprudência, pois agiu com pressa e ousadia.", "Imperícia, pois faltou habilidade e técnica para a manobra.", "Sorte, pois o sinistro foi um acaso inevitável."],
+        correctIndex: 2,
+        explanation: "Correta letra C: imperícia é a falta de habilidade ou de técnica. Negligência é deixar de fazer o que devia (omissão); imprudência é fazer o que não devia, com pressa ou ousadia.",
+        legalBase: "Doutrina da culpa no trânsito",
+        incidence: "alta",
+        trap: true,
+        difficulty: 3,
+        group: "termo-culpa"
     },
 ];
 
@@ -15853,12 +16068,45 @@ export function getDisabledQuestionIds(): ReadonlySet<string> {
     return overrideDisabled;
 }
 
+// ---------------------------------------------------------------------------
+// Trava contra pergunta repetida no simulado.
+// O sorteio sempre dedupou por id (e por group), mas dois ids diferentes
+// podem ter o MESMO enunciado — ex.: custom-aeo-2376 / custom-aeo-2395,
+// criadas no painel admin sem group. Para quem responde, é a mesma pergunta
+// duas vezes na mesma prova. A chave abaixo identifica o "conteúdo" da
+// questão: enunciado normalizado (minúsculas, sem acento, sem pontuação,
+// espaços extras) + identificador visual.
+// Exceção das placas: questões de placas compartilham o enunciado genérico
+// ("A qual tipo de sinalização vertical ela pertence?") e só se distinguem
+// pela placa mostrada — por isso placa/image_url entram na chave. Duas
+// placas diferentes com o mesmo enunciado NÃO são repetidas; a mesma placa
+// (ou nenhuma imagem) com o mesmo enunciado é. No banco estático atual os
+// pares de placas já compartilham o mesmo group, então a trava é uma segunda
+// camada — ela protege principalmente os customs do admin, que não têm group.
+// ---------------------------------------------------------------------------
+export function normalizarEnunciado(statement: string): string {
+    return statement
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+/** Chave de conteúdo de uma questão para o sorteio (enunciado + visual). */
+export function chaveSorteio(q: Question): string {
+    return `${normalizarEnunciado(q.statement)}|${q.placa ?? q.image_url ?? ""}`;
+}
+
 export function getRandomizedQuestions(count: number, opts?: {
     categories?: Category[];
     seed?: number;
     exclude?: string[];
     placasCount?: number;
     questionsList?: Question[];
+    /** Chaves de enunciado (chaveSorteio) já sorteadas noutra chamada — o fill não as repete. */
+    excludeStatements?: string[];
 }): Question[] {
     let pool = opts?.questionsList || getQuestionBank();
     if (opts?.categories?.length) {
@@ -15874,18 +16122,35 @@ export function getRandomizedQuestions(count: number, opts?: {
     if (opts?.placasCount && opts.placasCount > 0 && !opts.categories?.length) {
         const placasPool = pool.filter((q) => q.category === "placas");
         const restPool = pool.filter((q) => q.category !== "placas");
-        const pickWeighted = (arr: Question[], n: number) => arr
-            .map((q) => ({
-            q,
-            s: Math.random() *
-                INCIDENCE_META[q.incidence].weight *
-                (q.trap ? 2.5 : 1) *
-                (1 + (q.difficulty - 1) * 0.3) *
-                reviewFactor(q.id), // repetição espaçada
-        }))
-            .sort((a, b) => b.s - a.s)
-            .slice(0, n)
-            .map((x) => x.q);
+        // Trava de repetida: o mesmo enunciado não cai 2x na prova, nem
+        // dividido entre o sorteio de placas e o das demais categorias — e
+        // nem dentro de um mesmo sorteio: a chave é registrada à medida que
+        // cada questão é escolhida (filtrar só no início não bastaria, pois
+        // duas com o mesmo enunciado poderiam cair juntas no mesmo corte).
+        // Chaves vindas de outro sorteio (fill): já começam bloqueadas.
+        const pickedKeys = new Set<string>(opts?.excludeStatements ?? []);
+        const pickWeighted = (arr: Question[], n: number): Question[] => {
+            const scored = arr
+                .filter((q) => !pickedKeys.has(chaveSorteio(q)))
+                .map((q) => ({
+                    q,
+                    s: Math.random() *
+                        INCIDENCE_META[q.incidence].weight *
+                        (q.trap ? 2.5 : 1) *
+                        (1 + (q.difficulty - 1) * 0.3) *
+                        reviewFactor(q.id), // repetição espaçada
+                }))
+                .sort((a, b) => b.s - a.s);
+            const picked: Question[] = [];
+            for (const { q } of scored) {
+                if (picked.length >= n) break;
+                const key = chaveSorteio(q);
+                if (pickedKeys.has(key)) continue;
+                pickedKeys.add(key);
+                picked.push(q);
+            }
+            return picked;
+        };
         const placas = pickWeighted(placasPool, Math.min(opts.placasCount, placasPool.length));
         const rest = pickWeighted(restPool, Math.max(0, count - placas.length));
         const merged = [...placas, ...rest];
@@ -15907,7 +16172,17 @@ export function getRandomizedQuestions(count: number, opts?: {
     }))
         .sort((a, b) => b.score - a.score)
         .map((x) => x.q);
-    const picked = weighted.slice(0, Math.min(count, weighted.length));
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    // Chaves vindas de outro sorteio (fill): já começam bloqueadas.
+    const picked: Question[] = [];
+    const pickedKeys = new Set<string>(opts?.excludeStatements ?? []);
+    for (const q of weighted) {
+        if (picked.length >= Math.min(count, weighted.length)) break;
+        const key = chaveSorteio(q);
+        if (pickedKeys.has(key)) continue;
+        pickedKeys.add(key);
+        picked.push(q);
+    }
     return picked.map(shuffleOptions);
 }
 /**
@@ -16007,17 +16282,27 @@ export function getBalancedQuestions(opts?: BalancedOptions): Question[] {
 
     const pickFromLevel = (level: 1 | 2 | 3, n: number): Question[] => {
         const arr = pool.filter(
-            (q) => q.difficulty === level && (!q.group || !usedGroups.has(q.group)),
+            (q) => q.difficulty === level && (!q.group || !usedGroups.has(q.group)) && !usedStatements.has(chaveSorteio(q)),
         );
         const shuffled = [...arr].sort(() => Math.random() - 0.5);
-        const picked = shuffled.slice(0, n);
-        picked.forEach((q) => {
+        // Trava de repetida: registra a chave ao escolher cada questão —
+        // filtrar só no início deixaria duas com o mesmo enunciado caírem
+        // juntas no mesmo corte.
+        const picked: Question[] = [];
+        for (const q of shuffled) {
+            if (picked.length >= n) break;
+            const key = chaveSorteio(q);
+            if (usedStatements.has(key)) continue;
+            usedStatements.add(key);
             if (q.group) usedGroups.add(q.group);
-        });
+            picked.push(q);
+        }
         return picked;
     };
 
     const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>();
 
     let selected: Question[] = [
         ...pickFromLevel(3, n3),
@@ -16029,9 +16314,17 @@ export function getBalancedQuestions(opts?: BalancedOptions): Question[] {
     const usedIds = new Set(selected.map((q) => q.id));
     if (selected.length < total) {
         const rest = pool
-            .filter((q) => !usedIds.has(q.id) && (!q.group || !usedGroups.has(q.group)))
+            .filter((q) => !usedIds.has(q.id) && (!q.group || !usedGroups.has(q.group)) && !usedStatements.has(chaveSorteio(q)))
             .sort(() => Math.random() - 0.5);
-        selected = [...selected, ...rest].slice(0, total);
+        // Trava de repetida: registra a chave ao escolher cada questão.
+        for (const q of rest) {
+            if (selected.length >= total) break;
+            const key = chaveSorteio(q);
+            if (usedStatements.has(key)) continue;
+            usedStatements.add(key);
+            selected.push(q);
+        }
+        selected = selected.slice(0, total);
     }
 
     // Embaralha a ordem final para não ficar agrupado por nível
@@ -16065,20 +16358,24 @@ export function getGeneralSimuladoQuestions(opts?: GeneralSimuladoOptions): Ques
 
     const used = new Set<string>();
     const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>();
     const collect = (qs: Question[]) => {
         qs.forEach((q) => {
             used.add(q.id);
             if (q.group) usedGroups.add(q.group);
+            usedStatements.add(chaveSorteio(q));
         });
     };
     // Modo normal: só questões ainda não vistas (exclude). allowSeen=true libera
     // reusar vistas — usado apenas quando o banco inteiro de inéditas esgotar.
-    const draw = (arr: Question[], n: number, allowSeen: boolean): Question[] =>
-        [...arr]
+    const draw = (arr: Question[], n: number, allowSeen: boolean): Question[] => {
+        const ranked = [...arr]
             .filter(
                 (q) =>
                     (allowSeen || !ex.has(q.id)) &&
                     !used.has(q.id) &&
+                    !usedStatements.has(chaveSorteio(q)) &&
                     (!q.group || !usedGroups.has(q.group)),
             )
             .map((q) => ({
@@ -16086,9 +16383,21 @@ export function getGeneralSimuladoQuestions(opts?: GeneralSimuladoOptions): Ques
                 priority: allowSeen && ex.has(q.id) ? 2 : reals.has(q.id) ? 0 : 1,
                 rnd: Math.random(),
             }))
-            .sort((a, b) => a.priority - b.priority || a.rnd - b.rnd)
-            .slice(0, Math.min(n, arr.length))
-            .map((x) => x.q);
+            .sort((a, b) => a.priority - b.priority || a.rnd - b.rnd);
+        // Trava de repetida: registra a chave ao escolher cada questão —
+        // filtrar só no início deixaria duas com o mesmo enunciado caírem
+        // juntas no mesmo corte. (O registro global fica no collect().)
+        const picked: Question[] = [];
+        const pickedKeys = new Set<string>();
+        for (const { q } of ranked) {
+            if (picked.length >= Math.min(n, arr.length)) break;
+            const key = chaveSorteio(q);
+            if (pickedKeys.has(key)) continue;
+            pickedKeys.add(key);
+            picked.push(q);
+        }
+        return picked;
+    };
 
     const level3Pool = getQuestionBank().filter((q) => q.difficulty === 3);
     const level2TrapPool = getQuestionBank().filter((q) => q.difficulty === 2 && q.trap);
@@ -16140,6 +16449,9 @@ export function getGeneralSimuladoQuestions(opts?: GeneralSimuladoOptions): Ques
 // incidência/dificuldade.
 // ---------------------------------------------------------------------------
 export const OFFICIAL_EXAM_TOTAL = 30;
+// Nota de corte da prova real do DETRAN: 20 acertos em 30 (66,7%), conforme
+// a Resolução CONTRAN nº 1.020/2025, em vigor desde dez/2025. Antes era 21
+// (70%) — a regra atual é 20. Quem fica em 18-19 está no "limbo" e reprova.
 export const OFFICIAL_EXAM_PASS_SCORE = 20;
 export const OFFICIAL_EXAM_DETRAN_MIN = 5;
 export const OFFICIAL_EXAM_DETRAN_MAX = 8;
@@ -16179,8 +16491,13 @@ export interface OfficialSimuladoOptions {
     questionsList?: Question[];
     detranMin?: number;
     detranMax?: number;
+    /** Chaves de enunciado (chaveSorteio) já sorteadas noutra chamada — não voltam. */
+    excludeStatements?: string[];
 }
 
+// Legado: sorteio com a distribuição aproximada ANTIGA por eixo
+// (12/10/3/3/2) — mantido por compatibilidade; o modo Prova Oficial /
+// Espelho usa getEspelhoSimuladoQuestions (sorteio BNQ, sem cota por eixo).
 export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Question[] {
     const total = EIXOS_SIMULADO.reduce((acc, e) => acc + e.count, 0);
     const ex = new Set(opts?.exclude ?? []);
@@ -16197,6 +16514,8 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
 
     const used = new Set<string>();
     const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>(opts?.excludeStatements ?? []);
     const perCat = new Map<Category, number>();
     const perEixo = new Map<string, number>();
     let detranPicked = 0;
@@ -16211,6 +16530,7 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
     const eligible = (q: Question, allowSeen: boolean): boolean =>
         (allowSeen || !ex.has(q.id)) &&
         !used.has(q.id) &&
+        !usedStatements.has(chaveSorteio(q)) &&
         (!q.group || !usedGroups.has(q.group));
     /** Ainda cabe nessa questão no eixo dela E no teto da categoria? */
     const withinQuota = (q: Question): boolean =>
@@ -16220,6 +16540,7 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
         selected.push(q);
         used.add(q.id);
         if (q.group) usedGroups.add(q.group);
+        usedStatements.add(chaveSorteio(q));
         const eixo = eixoDeCategoria(q.category);
         perCat.set(q.category, (perCat.get(q.category) ?? 0) + 1);
         perEixo.set(eixo, (perEixo.get(eixo) ?? 0) + 1);
@@ -16323,4 +16644,291 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
         [selected[i], selected[j]] = [selected[j], selected[i]];
     }
     return selected.slice(0, total).map(shuffleOptions);
+}
+// ---------------------------------------------------------------------------
+// Prova Oficial / Espelho (BNQ — Banco Nacional de Questões da Senatran,
+// Revisão 1, jul/2026, Ofício-Circular nº 911/2026/GAB-SENATRAN, referência
+// única que substitui os bancos estaduais — Res. CONTRAN 1.020/2025, art.
+// 33). A prova real são 30 questões sorteadas do BNQ (1.510 questões: 808
+// fáceis, 530 intermediárias, 172 difíceis), 4 alternativas, 20 acertos para
+// passar. A Portaria Senatran 923/2025 organiza o conteúdo em 4 blocos, mas
+// a norma NÃO estabelece quantas questões de cada bloco compõem o exame — a
+// distribuição varia a cada sorteio e cada candidato recebe uma combinação
+// diferente. Por isso este sorteio NÃO usa cota fixa por eixo (a antiga
+// 12/10/3/3/2 era uma distribuição aproximada, não regra): sorteia 30 do
+// banco com peso por nível, numa prova típica cerca de 15 fáceis, 11
+// intermediárias e 4 difíceis, mantendo 5-8 do lote oficial (detran_*),
+// no máximo 2 de placas e sem repetir group. O DETRAN não publica o
+// algoritmo exato do sorteio — este é um espelho fiel no formato, não uma
+// cópia do algoritmo.
+// ---------------------------------------------------------------------------
+
+/** Mix de nível de uma prova típica do BNQ (15 fáceis + 11 médias + 4 difíceis = 30). */
+export const ESPELHO_FACEIS = 15;
+export const ESPELHO_MEDIAS = 11;
+export const ESPELHO_DIFICEIS = 4;
+
+export function getEspelhoSimuladoQuestions(opts?: OfficialSimuladoOptions): Question[] {
+    const total = OFFICIAL_EXAM_TOTAL;
+    const ex = new Set(opts?.exclude ?? []);
+    const base = opts?.questionsList ? [...opts.questionsList] : getQuestionBank();
+    const detranMin = opts?.detranMin ?? OFFICIAL_EXAM_DETRAN_MIN;
+    const detranMax = opts?.detranMax ?? OFFICIAL_EXAM_DETRAN_MAX;
+    const detranTarget = detranMin + Math.floor(Math.random() * (detranMax - detranMin + 1));
+    const bandOf = (q: Question): number => q.difficulty;
+    const bandTarget: Record<number, number> = {
+        1: ESPELHO_FACEIS,
+        2: ESPELHO_MEDIAS,
+        3: ESPELHO_DIFICEIS,
+    };
+
+    const used = new Set<string>();
+    const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>(opts?.excludeStatements ?? []);
+    const perBand = new Map<number, number>();
+    const perCat = new Map<Category, number>();
+    let detranPicked = 0;
+    const selected: Question[] = [];
+
+    const scoreOf = (q: Question): number =>
+        Math.random() *
+        INCIDENCE_META[q.incidence].weight *
+        (q.trap ? 2.5 : 1) *
+        reviewFactor(q.id);
+    const eligible = (q: Question, allowSeen: boolean): boolean =>
+        (allowSeen || !ex.has(q.id)) &&
+        !used.has(q.id) &&
+        !usedStatements.has(chaveSorteio(q)) &&
+        (!q.group || !usedGroups.has(q.group));
+    const withinBand = (q: Question): boolean =>
+        (perBand.get(bandOf(q)) ?? 0) < bandTarget[bandOf(q)] &&
+        (perCat.get(q.category) ?? 0) < (q.category === "placas" ? OFFICIAL_EXAM_PLACAS_MAX : Infinity);
+    const take = (q: Question): void => {
+        selected.push(q);
+        used.add(q.id);
+        if (q.group) usedGroups.add(q.group);
+        usedStatements.add(chaveSorteio(q));
+        perBand.set(bandOf(q), (perBand.get(bandOf(q)) ?? 0) + 1);
+        perCat.set(q.category, (perCat.get(q.category) ?? 0) + 1);
+        if (q.id.startsWith("detran_")) detranPicked++;
+    };
+    const ordered = (arr: Question[]): Question[] =>
+        arr.map((q) => ({ q, s: scoreOf(q) })).sort((a, b) => b.s - a.s).map((x) => x.q);
+
+    // 0) Repetição espaçada: questões com revisão vencida entram primeiro e
+    //    contam para a banda de nível delas.
+    const dueCap = Math.min(10, total);
+    let duePicked = 0;
+    for (const q of ordered(base.filter((q) => isReviewDue(q.id) && eligible(q, true)))) {
+        if (duePicked >= dueCap) break;
+        if (q.id.startsWith("detran_") && detranPicked >= detranTarget) continue;
+        if (!withinBand(q)) continue;
+        take(q);
+        duePicked++;
+    }
+
+    // 1) Lote oficial primeiro (5-8 detran_*), respeitando a banda de nível.
+    for (const q of ordered(base.filter((q) => q.id.startsWith("detran_") && eligible(q, false)))) {
+        if (detranPicked >= detranTarget) break;
+        if (!eligible(q, true) || !withinBand(q)) continue;
+        take(q);
+    }
+
+    // 2) Completa cada banda de nível: inéditas -> qualquer inédita -> reuso.
+    for (const band of [1, 2, 3]) {
+        let need = bandTarget[band] - (perBand.get(band) ?? 0);
+        if (need <= 0) continue;
+        const stages: Question[][] = [
+            base.filter((q) => bandOf(q) === band && !q.id.startsWith("detran_") && eligible(q, false)),
+            base.filter((q) => bandOf(q) === band && eligible(q, false)),
+            base.filter((q) => bandOf(q) === band && eligible(q, true)),
+        ];
+        for (const stage of stages) {
+            for (const q of ordered(stage)) {
+                if (need <= 0) break;
+                if (!eligible(q, true) || !withinBand(q)) continue;
+                take(q);
+                need--;
+            }
+            if (need <= 0) break;
+        }
+    }
+
+    // 3) Garantia final: se alguma banda secou, completa com qualquer questão
+    //    do banco — respeitando o teto de placas (máx. 2 na prova inteira).
+    const fillCap = (q: Question): boolean =>
+        q.category !== "placas" || (perCat.get("placas") ?? 0) < OFFICIAL_EXAM_PLACAS_MAX;
+    if (selected.length < total) {
+        for (const q of ordered(base.filter((q) => eligible(q, false) && fillCap(q)))) {
+            if (selected.length >= total) break;
+            take(q);
+        }
+    }
+    if (selected.length < total) {
+        for (const q of ordered(base.filter((q) => eligible(q, true) && fillCap(q)))) {
+            if (selected.length >= total) break;
+            take(q);
+        }
+    }
+
+    // Embaralha a ordem final e as alternativas.
+    for (let i = selected.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [selected[i], selected[j]] = [selected[j], selected[i]];
+    }
+    return selected.slice(0, total).map(shuffleOptions);
+}
+
+
+// ---------------------------------------------------------------------------
+// Simulado adaptativo (DIFERENCIAL DE TREINO do Nexia — NÃO é o formato da
+// prova oficial). A prova teórica oficial do DETRAN-MG NÃO é adaptativa por
+// erro: são 30 questões sorteadas do Banco Nacional de Questões (BNQ), com
+// cotas por eixo e 20 acertos para passar (Res. CONTRAN nº 1.020/2025). O
+// DETRAN não publica o algoritmo exato do sorteio — a impressão de que "cai
+// muita iluminação" numa prova e "muita infração" noutra vem do sorteio
+// aleatório + do banco ser organizado por famílias de regras (cada regra
+// cobre várias perguntas parecidas). Por isso o modo "completo" (Prova
+// Oficial / Espelho) continua fiel ao oficial, SEM adaptação durante a prova,
+// e o adaptativo vive num modo separado, o "Simulado Inteligente": durante o
+// TREINO, errar um tema puxa mais questões daquele tema (ex.: errou farol
+// alto -> caem seta, luz de teto, sistema de iluminação, sinalização
+// luminosa para ultrapassar), para forçar o domínio do ponto fraco. O
+// sorteio inicial continua sendo o getEspelhoSimuladoQuestions (30
+// questões, cotas por eixo, sem repetir group); a adaptação troca UMA questão
+// futura ainda não respondida por outra do mesmo tema. Cada erro injeta mais
+// uma do tema errado. A vaga herdada preserva o eixo, o lote oficial
+// (detran_*) e o nível difícil, então as cotas e os mínimos da prova não se
+// quebram.
+// ---------------------------------------------------------------------------
+
+/** Tema transversal detectado por palavra-chave no enunciado/opções. */
+export interface AdaptiveTopicDef {
+    topic: string;
+    label: string;
+    keywords: string[];
+}
+
+export const ADAPTIVE_TOPICS: AdaptiveTopicDef[] = [
+    {
+        topic: "iluminacao-veiculo",
+        label: "Iluminação do veículo",
+        keywords: [
+            "farol",
+            "ilumina",
+            "luz de teto",
+            "farolete",
+            "lanterna",
+            "luz alta",
+            "luz baixa",
+            "luz de condução diurna",
+            "luz de rodagem diurna",
+            "drl",
+            "sinalização luminosa",
+            "pisca-alerta",
+            "luz de posição",
+            "seta",
+        ],
+    },
+    { topic: "ultrapassagem", label: "Ultrapassagem", keywords: ["ultrapass"] },
+    { topic: "velocidade", label: "Velocidade", keywords: ["velocidade máxima", "limite de velocidade"] },
+    {
+        topic: "cnh-habilitacao",
+        label: "CNH e habilitação",
+        keywords: ["cnh", "habilitação", "permissão para dirigir", "categoria a", "categoria b", "categoria c", "categoria d", "categoria e"],
+    },
+    { topic: "pedestre", label: "Pedestre", keywords: ["pedestre"] },
+];
+
+/**
+ * Tema adaptativo de uma questão: primeiro os temas por palavra-chave (ex.:
+ * iluminação reúne farol, seta e luz de teto mesmo em categorias diferentes),
+ * depois o group da questão e, por último, a categoria. A palavra "seta" não
+ * conta para questões de placas (lá ela é o desenho da placa, não a seta do
+ * veículo).
+ */
+export function adaptiveTopicOf(q: Question): { topic: string; label: string } {
+    // Só o enunciado conta para o tema: as opções costumam citar farol, seta
+    // etc. como distrator de questões de outro assunto, e isso classificaria
+    // errado (ex.: uma questão de pedestre com "farol alto" numa opção).
+    const text = q.statement.toLowerCase();
+    for (const def of ADAPTIVE_TOPICS) {
+        const hit = def.keywords.some((k) => {
+            if (k === "seta" && q.category === "placas") return false;
+            return text.includes(k);
+        });
+        if (hit) return { topic: def.topic, label: def.label };
+    }
+    if (q.group) return { topic: `group:${q.group}`, label: q.group };
+    return { topic: `categoria:${q.category}`, label: CATEGORY_LABELS[q.category] ?? q.category };
+}
+
+export interface AdaptiveReplacementOptions {
+    /** IDs que não podem voltar (toda a prova atual + questões já vistas). */
+    excludeIds: string[];
+    /** Questões da prova atual (para não repetir group com elas). */
+    examQuestions: Question[];
+    /** Questão que será trocada: a vaga herda o eixo e a cota dela. */
+    replace: Question;
+}
+
+/**
+ * Busca uma questão do MESMO tema da questão errada para ocupar a vaga de
+ * outra questão futura. Retorna null quando não há candidata válida — nesse
+ * caso a prova segue sem trocar nada. Regras de preservação:
+ * - mesmo eixo da vaga (a composição da prova não muda);
+ * - lote oficial preservado: vaga detran_* só aceita detran_*, e vaga comum
+ *   não puxa detran_* (a contagem 5-8 não se move);
+ * - nível difícil preservado: vaga difficulty 3 só aceita difficulty 3
+ *   (o mix de nível da prova não cai);
+ * - teto de placas preservado: vaga de placas só aceita placas, e vaga
+ *   comum não puxa placas (máx. 2 na prova);
+ * - sem repetir group com as demais questões da prova.
+ * A questão devolvida já vem com as opções embaralhadas (shuffleOptions),
+ * como todas as outras da prova.
+ */
+export function getAdaptiveReplacement(missed: Question, opts: AdaptiveReplacementOptions): Question | null {
+    const { topic } = adaptiveTopicOf(missed);
+    const replaceEixo = eixoDeCategoria(opts.replace.category);
+    const examGroups = new Set(
+        opts.examQuestions
+            .filter((q) => q.id !== opts.replace.id && q.group)
+            .map((q) => q.group as string),
+    );
+    // Trava de repetida: a substituta não pode ter o mesmo enunciado de
+    // nenhuma questão que continua na prova (a vaga trocada sai, então o
+    // enunciado dela fica livre — por isso ela é excluída do conjunto).
+    const examStatements = new Set(
+        opts.examQuestions
+            .filter((q) => q.id !== opts.replace.id)
+            .map((q) => chaveSorteio(q)),
+    );
+    const excluded = new Set(opts.excludeIds);
+    const replaceIsDetran = opts.replace.id.startsWith("detran_");
+    const replaceIsHard = opts.replace.difficulty === 3;
+    const replaceIsPlacas = opts.replace.category === "placas";
+    const scored = getQuestionBank()
+        .filter((q) => {
+            if (excluded.has(q.id) || q.id === opts.replace.id) return false;
+            if (examStatements.has(chaveSorteio(q))) return false;
+            if (eixoDeCategoria(q.category) !== replaceEixo) return false;
+            if (adaptiveTopicOf(q).topic !== topic) return false;
+            if (q.group && examGroups.has(q.group)) return false;
+            if (replaceIsDetran !== q.id.startsWith("detran_")) return false;
+            if (replaceIsHard && q.difficulty !== 3) return false;
+            if (replaceIsPlacas !== (q.category === "placas")) return false;
+            return true;
+        })
+        .map((q) => ({
+            q,
+            score:
+                (q.category === opts.replace.category ? 2 : 0) +
+                (q.difficulty === opts.replace.difficulty ? 1 : 0) +
+                (q.trap ? 0.5 : 0) +
+                Math.random(),
+        }))
+        .sort((a, b) => b.score - a.score);
+    const best = scored[0];
+    return best ? shuffleOptions(best.q) : null;
 }
