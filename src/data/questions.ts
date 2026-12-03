@@ -16068,6 +16068,37 @@ export function getDisabledQuestionIds(): ReadonlySet<string> {
     return overrideDisabled;
 }
 
+// ---------------------------------------------------------------------------
+// Trava contra pergunta repetida no simulado.
+// O sorteio sempre dedupou por id (e por group), mas dois ids diferentes
+// podem ter o MESMO enunciado — ex.: custom-aeo-2376 / custom-aeo-2395,
+// criadas no painel admin sem group. Para quem responde, é a mesma pergunta
+// duas vezes na mesma prova. A chave abaixo identifica o "conteúdo" da
+// questão: enunciado normalizado (minúsculas, sem acento, sem pontuação,
+// espaços extras) + identificador visual.
+// Exceção das placas: questões de placas compartilham o enunciado genérico
+// ("A qual tipo de sinalização vertical ela pertence?") e só se distinguem
+// pela placa mostrada — por isso placa/image_url entram na chave. Duas
+// placas diferentes com o mesmo enunciado NÃO são repetidas; a mesma placa
+// (ou nenhuma imagem) com o mesmo enunciado é. No banco estático atual os
+// pares de placas já compartilham o mesmo group, então a trava é uma segunda
+// camada — ela protege principalmente os customs do admin, que não têm group.
+// ---------------------------------------------------------------------------
+export function normalizarEnunciado(statement: string): string {
+    return statement
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+/** Chave de conteúdo de uma questão para o sorteio (enunciado + visual). */
+export function chaveSorteio(q: Question): string {
+    return `${normalizarEnunciado(q.statement)}|${q.placa ?? q.image_url ?? ""}`;
+}
+
 export function getRandomizedQuestions(count: number, opts?: {
     categories?: Category[];
     seed?: number;
@@ -16089,18 +16120,34 @@ export function getRandomizedQuestions(count: number, opts?: {
     if (opts?.placasCount && opts.placasCount > 0 && !opts.categories?.length) {
         const placasPool = pool.filter((q) => q.category === "placas");
         const restPool = pool.filter((q) => q.category !== "placas");
-        const pickWeighted = (arr: Question[], n: number) => arr
-            .map((q) => ({
-            q,
-            s: Math.random() *
-                INCIDENCE_META[q.incidence].weight *
-                (q.trap ? 2.5 : 1) *
-                (1 + (q.difficulty - 1) * 0.3) *
-                reviewFactor(q.id), // repetição espaçada
-        }))
-            .sort((a, b) => b.s - a.s)
-            .slice(0, n)
-            .map((x) => x.q);
+        // Trava de repetida: o mesmo enunciado não cai 2x na prova, nem
+        // dividido entre o sorteio de placas e o das demais categorias — e
+        // nem dentro de um mesmo sorteio: a chave é registrada à medida que
+        // cada questão é escolhida (filtrar só no início não bastaria, pois
+        // duas com o mesmo enunciado poderiam cair juntas no mesmo corte).
+        const pickedKeys = new Set<string>();
+        const pickWeighted = (arr: Question[], n: number): Question[] => {
+            const scored = arr
+                .filter((q) => !pickedKeys.has(chaveSorteio(q)))
+                .map((q) => ({
+                    q,
+                    s: Math.random() *
+                        INCIDENCE_META[q.incidence].weight *
+                        (q.trap ? 2.5 : 1) *
+                        (1 + (q.difficulty - 1) * 0.3) *
+                        reviewFactor(q.id), // repetição espaçada
+                }))
+                .sort((a, b) => b.s - a.s);
+            const picked: Question[] = [];
+            for (const { q } of scored) {
+                if (picked.length >= n) break;
+                const key = chaveSorteio(q);
+                if (pickedKeys.has(key)) continue;
+                pickedKeys.add(key);
+                picked.push(q);
+            }
+            return picked;
+        };
         const placas = pickWeighted(placasPool, Math.min(opts.placasCount, placasPool.length));
         const rest = pickWeighted(restPool, Math.max(0, count - placas.length));
         const merged = [...placas, ...rest];
@@ -16122,7 +16169,16 @@ export function getRandomizedQuestions(count: number, opts?: {
     }))
         .sort((a, b) => b.score - a.score)
         .map((x) => x.q);
-    const picked = weighted.slice(0, Math.min(count, weighted.length));
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const picked: Question[] = [];
+    const pickedKeys = new Set<string>();
+    for (const q of weighted) {
+        if (picked.length >= Math.min(count, weighted.length)) break;
+        const key = chaveSorteio(q);
+        if (pickedKeys.has(key)) continue;
+        pickedKeys.add(key);
+        picked.push(q);
+    }
     return picked.map(shuffleOptions);
 }
 /**
@@ -16222,17 +16278,27 @@ export function getBalancedQuestions(opts?: BalancedOptions): Question[] {
 
     const pickFromLevel = (level: 1 | 2 | 3, n: number): Question[] => {
         const arr = pool.filter(
-            (q) => q.difficulty === level && (!q.group || !usedGroups.has(q.group)),
+            (q) => q.difficulty === level && (!q.group || !usedGroups.has(q.group)) && !usedStatements.has(chaveSorteio(q)),
         );
         const shuffled = [...arr].sort(() => Math.random() - 0.5);
-        const picked = shuffled.slice(0, n);
-        picked.forEach((q) => {
+        // Trava de repetida: registra a chave ao escolher cada questão —
+        // filtrar só no início deixaria duas com o mesmo enunciado caírem
+        // juntas no mesmo corte.
+        const picked: Question[] = [];
+        for (const q of shuffled) {
+            if (picked.length >= n) break;
+            const key = chaveSorteio(q);
+            if (usedStatements.has(key)) continue;
+            usedStatements.add(key);
             if (q.group) usedGroups.add(q.group);
-        });
+            picked.push(q);
+        }
         return picked;
     };
 
     const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>();
 
     let selected: Question[] = [
         ...pickFromLevel(3, n3),
@@ -16244,9 +16310,17 @@ export function getBalancedQuestions(opts?: BalancedOptions): Question[] {
     const usedIds = new Set(selected.map((q) => q.id));
     if (selected.length < total) {
         const rest = pool
-            .filter((q) => !usedIds.has(q.id) && (!q.group || !usedGroups.has(q.group)))
+            .filter((q) => !usedIds.has(q.id) && (!q.group || !usedGroups.has(q.group)) && !usedStatements.has(chaveSorteio(q)))
             .sort(() => Math.random() - 0.5);
-        selected = [...selected, ...rest].slice(0, total);
+        // Trava de repetida: registra a chave ao escolher cada questão.
+        for (const q of rest) {
+            if (selected.length >= total) break;
+            const key = chaveSorteio(q);
+            if (usedStatements.has(key)) continue;
+            usedStatements.add(key);
+            selected.push(q);
+        }
+        selected = selected.slice(0, total);
     }
 
     // Embaralha a ordem final para não ficar agrupado por nível
@@ -16280,20 +16354,24 @@ export function getGeneralSimuladoQuestions(opts?: GeneralSimuladoOptions): Ques
 
     const used = new Set<string>();
     const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>();
     const collect = (qs: Question[]) => {
         qs.forEach((q) => {
             used.add(q.id);
             if (q.group) usedGroups.add(q.group);
+            usedStatements.add(chaveSorteio(q));
         });
     };
     // Modo normal: só questões ainda não vistas (exclude). allowSeen=true libera
     // reusar vistas — usado apenas quando o banco inteiro de inéditas esgotar.
-    const draw = (arr: Question[], n: number, allowSeen: boolean): Question[] =>
-        [...arr]
+    const draw = (arr: Question[], n: number, allowSeen: boolean): Question[] => {
+        const ranked = [...arr]
             .filter(
                 (q) =>
                     (allowSeen || !ex.has(q.id)) &&
                     !used.has(q.id) &&
+                    !usedStatements.has(chaveSorteio(q)) &&
                     (!q.group || !usedGroups.has(q.group)),
             )
             .map((q) => ({
@@ -16301,9 +16379,21 @@ export function getGeneralSimuladoQuestions(opts?: GeneralSimuladoOptions): Ques
                 priority: allowSeen && ex.has(q.id) ? 2 : reals.has(q.id) ? 0 : 1,
                 rnd: Math.random(),
             }))
-            .sort((a, b) => a.priority - b.priority || a.rnd - b.rnd)
-            .slice(0, Math.min(n, arr.length))
-            .map((x) => x.q);
+            .sort((a, b) => a.priority - b.priority || a.rnd - b.rnd);
+        // Trava de repetida: registra a chave ao escolher cada questão —
+        // filtrar só no início deixaria duas com o mesmo enunciado caírem
+        // juntas no mesmo corte. (O registro global fica no collect().)
+        const picked: Question[] = [];
+        const pickedKeys = new Set<string>();
+        for (const { q } of ranked) {
+            if (picked.length >= Math.min(n, arr.length)) break;
+            const key = chaveSorteio(q);
+            if (pickedKeys.has(key)) continue;
+            pickedKeys.add(key);
+            picked.push(q);
+        }
+        return picked;
+    };
 
     const level3Pool = getQuestionBank().filter((q) => q.difficulty === 3);
     const level2TrapPool = getQuestionBank().filter((q) => q.difficulty === 2 && q.trap);
@@ -16418,6 +16508,8 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
 
     const used = new Set<string>();
     const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>();
     const perCat = new Map<Category, number>();
     const perEixo = new Map<string, number>();
     let detranPicked = 0;
@@ -16432,6 +16524,7 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
     const eligible = (q: Question, allowSeen: boolean): boolean =>
         (allowSeen || !ex.has(q.id)) &&
         !used.has(q.id) &&
+        !usedStatements.has(chaveSorteio(q)) &&
         (!q.group || !usedGroups.has(q.group));
     /** Ainda cabe nessa questão no eixo dela E no teto da categoria? */
     const withinQuota = (q: Question): boolean =>
@@ -16441,6 +16534,7 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
         selected.push(q);
         used.add(q.id);
         if (q.group) usedGroups.add(q.group);
+        usedStatements.add(chaveSorteio(q));
         const eixo = eixoDeCategoria(q.category);
         perCat.set(q.category, (perCat.get(q.category) ?? 0) + 1);
         perEixo.set(eixo, (perEixo.get(eixo) ?? 0) + 1);
@@ -16584,6 +16678,8 @@ export function getEspelhoSimuladoQuestions(opts?: OfficialSimuladoOptions): Que
 
     const used = new Set<string>();
     const usedGroups = new Set<string>();
+    // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    const usedStatements = new Set<string>();
     const perBand = new Map<number, number>();
     const perCat = new Map<Category, number>();
     let detranPicked = 0;
@@ -16597,6 +16693,7 @@ export function getEspelhoSimuladoQuestions(opts?: OfficialSimuladoOptions): Que
     const eligible = (q: Question, allowSeen: boolean): boolean =>
         (allowSeen || !ex.has(q.id)) &&
         !used.has(q.id) &&
+        !usedStatements.has(chaveSorteio(q)) &&
         (!q.group || !usedGroups.has(q.group));
     const withinBand = (q: Question): boolean =>
         (perBand.get(bandOf(q)) ?? 0) < bandTarget[bandOf(q)] &&
@@ -16605,6 +16702,7 @@ export function getEspelhoSimuladoQuestions(opts?: OfficialSimuladoOptions): Que
         selected.push(q);
         used.add(q.id);
         if (q.group) usedGroups.add(q.group);
+        usedStatements.add(chaveSorteio(q));
         perBand.set(bandOf(q), (perBand.get(bandOf(q)) ?? 0) + 1);
         perCat.set(q.category, (perCat.get(q.category) ?? 0) + 1);
         if (q.id.startsWith("detran_")) detranPicked++;
@@ -16792,6 +16890,14 @@ export function getAdaptiveReplacement(missed: Question, opts: AdaptiveReplaceme
             .filter((q) => q.id !== opts.replace.id && q.group)
             .map((q) => q.group as string),
     );
+    // Trava de repetida: a substituta não pode ter o mesmo enunciado de
+    // nenhuma questão que continua na prova (a vaga trocada sai, então o
+    // enunciado dela fica livre — por isso ela é excluída do conjunto).
+    const examStatements = new Set(
+        opts.examQuestions
+            .filter((q) => q.id !== opts.replace.id)
+            .map((q) => chaveSorteio(q)),
+    );
     const excluded = new Set(opts.excludeIds);
     const replaceIsDetran = opts.replace.id.startsWith("detran_");
     const replaceIsHard = opts.replace.difficulty === 3;
@@ -16799,6 +16905,7 @@ export function getAdaptiveReplacement(missed: Question, opts: AdaptiveReplaceme
     const scored = getQuestionBank()
         .filter((q) => {
             if (excluded.has(q.id) || q.id === opts.replace.id) return false;
+            if (examStatements.has(chaveSorteio(q))) return false;
             if (eixoDeCategoria(q.category) !== replaceEixo) return false;
             if (adaptiveTopicOf(q).topic !== topic) return false;
             if (q.group && examGroups.has(q.group)) return false;
