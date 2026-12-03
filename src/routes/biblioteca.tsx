@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchLibraryItems, type LibraryItem } from "@/lib/library";
 import { Book, ExternalLink, Lock, FileText, BookOpen, Loader2, Play, Image as ImageIcon, X, Headphones, Download } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { NativePdfModal } from "@/components/NativePdfModal";
 import { baixarArquivo, nomeArquivoPdf } from "@/lib/download";
 
 export const Route = createFileRoute("/biblioteca")({
@@ -197,7 +196,6 @@ function formatData(iso: string | null | undefined): string {
 
 function FeedPost({ item }: { item: LibraryItem }) {
   const [showLightbox, setShowLightbox] = useState(false);
-  const [showPdfModal, setShowPdfModal] = useState(false);
   const isVideo = item.item_type === "video";
   const isImage = item.item_type === "image";
   const isCarousel = item.item_type === "carousel";
@@ -230,11 +228,8 @@ function FeedPost({ item }: { item: LibraryItem }) {
       setShowLightbox(true);
       return;
     }
-    if (isPdf) {
-      e.preventDefault();
-      setShowPdfModal(true);
-      return;
-    }
+    // PDF gratuito não é interceptado: o link abre o PDF em nova aba
+    // (leitor nativo do navegador, com troca de página, zoom e download).
   };
 
   const handleDownload = (e: React.MouseEvent) => {
@@ -244,14 +239,17 @@ function FeedPost({ item }: { item: LibraryItem }) {
   };
 
   // Link do post: carrossel/flipbook/imagem narrada abrem o visualizador;
-  // vídeo não embutível abre fora; o resto abre no próprio post.
+  // vídeo não embutível e PDF gratuito abrem fora, em nova aba;
+  // o resto abre no próprio post.
   const href = isCarousel || (isImage && item.narrated)
     ? `/biblioteca/${item.id}`
     : isVideo && !videoInline
       ? item.url
-      : undefined;
-  const target = isVideo && !videoInline ? "_blank" : undefined;
-  const rel = isVideo && !videoInline ? "noreferrer" : undefined;
+      : isPdf && !locked
+        ? item.url
+        : undefined;
+  const target = (isVideo && !videoInline) || (isPdf && !locked) ? "_blank" : undefined;
+  const rel = target ? "noreferrer" : undefined;
 
   return (
     <article className="glass rounded-3xl overflow-hidden">
@@ -382,16 +380,14 @@ function FeedPost({ item }: { item: LibraryItem }) {
         {/* Ações do post */}
         <div className="flex items-center gap-2 mt-3">
           {isPdf && !item.is_paid && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                setShowPdfModal(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl gradient-primary text-primary-foreground text-sm font-semibold shadow-glow cursor-pointer"
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl gradient-primary text-primary-foreground text-sm font-semibold shadow-glow"
             >
               <BookOpen className="h-4 w-4" /> Ler livrinho
-            </button>
+            </a>
           )}
           {isPdf && item.is_paid && (
             <button
@@ -471,13 +467,6 @@ function FeedPost({ item }: { item: LibraryItem }) {
         )}
       </AnimatePresence>
 
-      {showPdfModal && (
-        <NativePdfModal
-          pdfUrl={item.url || ""}
-          title={item.title}
-          onClose={() => setShowPdfModal(false)}
-        />
-      )}
     </article>
   );
 }
