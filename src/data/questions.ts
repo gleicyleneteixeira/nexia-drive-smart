@@ -16105,6 +16105,8 @@ export function getRandomizedQuestions(count: number, opts?: {
     exclude?: string[];
     placasCount?: number;
     questionsList?: Question[];
+    /** Chaves de enunciado (chaveSorteio) já sorteadas noutra chamada — o fill não as repete. */
+    excludeStatements?: string[];
 }): Question[] {
     let pool = opts?.questionsList || getQuestionBank();
     if (opts?.categories?.length) {
@@ -16125,7 +16127,8 @@ export function getRandomizedQuestions(count: number, opts?: {
         // nem dentro de um mesmo sorteio: a chave é registrada à medida que
         // cada questão é escolhida (filtrar só no início não bastaria, pois
         // duas com o mesmo enunciado poderiam cair juntas no mesmo corte).
-        const pickedKeys = new Set<string>();
+        // Chaves vindas de outro sorteio (fill): já começam bloqueadas.
+        const pickedKeys = new Set<string>(opts?.excludeStatements ?? []);
         const pickWeighted = (arr: Question[], n: number): Question[] => {
             const scored = arr
                 .filter((q) => !pickedKeys.has(chaveSorteio(q)))
@@ -16170,8 +16173,9 @@ export function getRandomizedQuestions(count: number, opts?: {
         .sort((a, b) => b.score - a.score)
         .map((x) => x.q);
     // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
+    // Chaves vindas de outro sorteio (fill): já começam bloqueadas.
     const picked: Question[] = [];
-    const pickedKeys = new Set<string>();
+    const pickedKeys = new Set<string>(opts?.excludeStatements ?? []);
     for (const q of weighted) {
         if (picked.length >= Math.min(count, weighted.length)) break;
         const key = chaveSorteio(q);
@@ -16487,6 +16491,8 @@ export interface OfficialSimuladoOptions {
     questionsList?: Question[];
     detranMin?: number;
     detranMax?: number;
+    /** Chaves de enunciado (chaveSorteio) já sorteadas noutra chamada — não voltam. */
+    excludeStatements?: string[];
 }
 
 // Legado: sorteio com a distribuição aproximada ANTIGA por eixo
@@ -16509,7 +16515,7 @@ export function getOfficialSimuladoQuestions(opts?: OfficialSimuladoOptions): Qu
     const used = new Set<string>();
     const usedGroups = new Set<string>();
     // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
-    const usedStatements = new Set<string>();
+    const usedStatements = new Set<string>(opts?.excludeStatements ?? []);
     const perCat = new Map<Category, number>();
     const perEixo = new Map<string, number>();
     let detranPicked = 0;
@@ -16679,7 +16685,7 @@ export function getEspelhoSimuladoQuestions(opts?: OfficialSimuladoOptions): Que
     const used = new Set<string>();
     const usedGroups = new Set<string>();
     // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
-    const usedStatements = new Set<string>();
+    const usedStatements = new Set<string>(opts?.excludeStatements ?? []);
     const perBand = new Map<number, number>();
     const perCat = new Map<Category, number>();
     let detranPicked = 0;

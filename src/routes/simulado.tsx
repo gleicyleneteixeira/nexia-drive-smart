@@ -9,6 +9,7 @@ import {
   getAdaptiveReplacement,
   adaptiveTopicOf,
   getQuestionBank,
+  chaveSorteio,
   eixoDeCategoria,
   OFFICIAL_EXAM_PASS_SCORE,
   CATEGORY_LABELS,
@@ -136,16 +137,21 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo"): Question[] {
       exclude: allExcluded,
     });
     if (fresh.length < TOTAL) {
+      // Fill do modo prova-real: o segundo sorteio não pode devolver um
+      // enunciado que o primeiro lote já trouxe (mesmo com outro id).
+      const freshKeys = new Set(fresh.map((q) => chaveSorteio(q)));
       const retry = getRandomizedQuestions(TOTAL, {
         questionsList: realPool,
         exclude: sessionSeen,
+        excludeStatements: [...freshKeys],
       });
       const ids = new Set(fresh.map((q) => q.id));
       for (const q of retry) {
         if (fresh.length >= TOTAL) break;
-        if (!ids.has(q.id)) {
+        if (!ids.has(q.id) && !freshKeys.has(chaveSorteio(q))) {
           fresh.push(q);
           ids.add(q.id);
+          freshKeys.add(chaveSorteio(q));
         }
       }
       fresh = fresh.slice(0, TOTAL);
@@ -159,9 +165,12 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo"): Question[] {
     });
     if (fresh.length < TOTAL) {
       const picked = new Set(fresh.map((q) => q.id));
+      // Fill do modo por categoria: o reuso não devolve um enunciado que
+      // o primeiro lote já trouxe (mesmo com outro id).
       const reuse = getRandomizedQuestions(TOTAL - fresh.length, {
         exclude: Array.from(picked),
         categories: [mode],
+        excludeStatements: fresh.map((q) => chaveSorteio(q)),
       });
       fresh = [...fresh, ...reuse].slice(0, TOTAL);
     }
@@ -173,8 +182,11 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo"): Question[] {
       const needed = TOTAL - fresh.length;
       const freshIds = new Set(fresh.map((q) => q.id));
       const remainingPool = getQuestionBank().filter((q) => !freshIds.has(q.id) && !allExcluded.includes(q.id));
+      // Fill geral: o sorteio de complemento não devolve um enunciado que
+      // o primeiro lote já trouxe (mesmo com outro id).
       const fillQuestions = getRandomizedQuestions(needed, {
         questionsList: remainingPool,
+        excludeStatements: fresh.map((q) => chaveSorteio(q)),
       });
       fresh = [...fresh, ...fillQuestions].slice(0, TOTAL);
     }
@@ -183,6 +195,7 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo"): Question[] {
       const anyPool = getQuestionBank().filter((q) => !freshIds.has(q.id));
       const fillSeen = getRandomizedQuestions(TOTAL - fresh.length, {
         questionsList: anyPool,
+        excludeStatements: fresh.map((q) => chaveSorteio(q)),
       });
       fresh = [...fresh, ...fillSeen].slice(0, TOTAL);
     }
