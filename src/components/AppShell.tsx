@@ -150,7 +150,9 @@ export function AppShell() {
   });
 
   const [cronogramaOpen, setCronogramaOpen] = useState(false);
-  const [supportLink, setSupportLink] = useState<string | null>(null);
+  // Link padrão do WhatsApp: o botão não depende da busca em app_settings —
+  // se a busca falhar ou não trouxer o link, o botão continua aparecendo.
+  const [supportLink, setSupportLink] = useState<string | null>("https://wa.link/6sc2qc");
   const [showSupportButton, setShowSupportButton] = useState(true);
   const [subscriptionDialogOpen, setSubscriptionDialogOpen] = useState(false);
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
