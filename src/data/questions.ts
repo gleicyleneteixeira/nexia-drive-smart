@@ -15272,14 +15272,14 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l06_44",
         category: "placas",
-        statement: "Sinais luminosos servem tanto para veículos quanto para pedestres, inclusive nos semáforos de travessia. Os sinais luminosos têm a função de:",
+        statement: "Os sinais luminosos têm a função de:",
         options: ["Orientação de motoristas e pedestres.", "Orientar os motoristas.", "Controlar o fluxo de veículos.", "Controlar o fluxo de veículos e pedestres."],
         correctIndex: 3,
         explanation: "Correta letra D: os sinais luminosos controlam o fluxo de veículos e de pedestres. A A parece correta, mas o verbo \"orientar\" é o papel das placas; a função do semáforo é controlar a circulação.",
         commonMistake: "Escolher \"orientação\", que é a função das placas, não dos sinais luminosos.",
         incidence: "alta",
         trap: true,
-        difficulty: 1,
+        difficulty: 3,
         origin: "ia"
     },
     {
