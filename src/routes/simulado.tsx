@@ -6,6 +6,10 @@ import {
   getRandomizedQuestions,
   getRealExamQuestions,
   getEspelhoSimuladoQuestions,
+  getStateSimuladoQuestions,
+  ESTADOS_UF,
+  ESTADO_NOME,
+  type EstadoUF,
   getAdaptiveReplacement,
   adaptiveTopicOf,
   getQuestionBank,
@@ -75,8 +79,9 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 // Modos do simulado: geral (Prova Oficial / Espelho, fiel ao DETRAN),
 // inteligente/adaptativo (treino: errar um tema puxa mais dele), por
-// categoria ou só validadas (Prova Real).
-type SimMode = "completo" | "adaptativo" | Category | "prova-real";
+// categoria, só validadas (Prova Real) ou por estado (estado-MG, ...).
+type EstadoSimulado = `estado-${string}`;
+type SimMode = "completo" | "adaptativo" | Category | "prova-real" | EstadoSimulado;
 
 function loadSeen(): string[] {
   if (typeof window === "undefined") return [];
@@ -114,7 +119,7 @@ function saveSessionSeen(ids: string[], category?: string) {
     window.sessionStorage.setItem(SESSION_SEEN_KEY, JSON.stringify(existing));
   } catch {}
 }
-function buildFresh(mode?: Category | "prova-real" | "adaptativo"): Question[] {
+function buildFresh(mode?: Category | "prova-real" | "adaptativo" | EstadoSimulado): Question[] {
   const seen = loadSeen();
   const sessionSeen = loadSessionSeen(mode);
   const allExcluded = [...seen, ...sessionSeen];
@@ -152,6 +157,28 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo"): Question[] {
           fresh.push(q);
           ids.add(q.id);
           freshKeys.add(chaveSorteio(q));
+        }
+      }
+      fresh = fresh.slice(0, TOTAL);
+    }
+  } else if (mode.startsWith("estado-")) {
+    // Simulado por estado: SÓ as 30 questões do simulado estadual daquele
+    // estado (o site usa as mesmas 30 para todos os estados). Como o pool
+    // tem exatamente 30, ao esgotar as não vistas reusa só do mesmo estado
+    // — nunca mistura com o banco geral (senão quebra a promessa do modo).
+    const uf = mode.slice("estado-".length);
+    fresh = getStateSimuladoQuestions(uf, { exclude: allExcluded });
+    if (fresh.length < TOTAL) {
+      const picked = new Set(fresh.map((q) => q.id));
+      const reuse = getStateSimuladoQuestions(uf, {
+        exclude: sessionSeen,
+        excludeStatements: fresh.map((q) => chaveSorteio(q)),
+      });
+      for (const q of reuse) {
+        if (fresh.length >= TOTAL) break;
+        if (!picked.has(q.id)) {
+          fresh.push(q);
+          picked.add(q.id);
         }
       }
       fresh = fresh.slice(0, TOTAL);
@@ -414,9 +441,13 @@ function SimuladoPage() {
           ? "adaptativo"
           : search.modo === "prova-real"
             ? "prova-real"
-            : search.categoria && (search.categoria as Category) in CATEGORY_LABELS
-              ? (search.categoria as Category)
-              : null;
+            : typeof search.modo === "string" &&
+                search.modo.startsWith("estado-") &&
+                (ESTADOS_UF as readonly string[]).includes(search.modo.slice(7))
+              ? (search.modo as EstadoSimulado)
+              : search.categoria && (search.categoria as Category) in CATEGORY_LABELS
+                ? (search.categoria as Category)
+                : null;
     if (!wanted) return;
     autoStartedRef.current = true;
     const saved = loadPersisted();
@@ -434,6 +465,10 @@ function SimuladoPage() {
     if (!m || m === "completo") return "Simulado completo (Prova Oficial)";
     if (m === "adaptativo") return "Simulado Inteligente (Adaptativo)";
     if (m === "prova-real") return "Prova Real";
+    if (m.startsWith("estado-")) {
+      const uf = m.slice("estado-".length) as EstadoUF;
+      return `Simulado por estado — ${ESTADO_NOME[uf] ?? uf} (${uf})`;
+    }
     return CATEGORY_LABELS[m];
   }
 
@@ -1139,6 +1174,7 @@ function DetailedFeedback({
 }
 
 function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?: () => void }) {
+  const [uf, setUf] = useState<EstadoUF>("MG");
   const cats: { id: Category; icon: string }[] = [
     { id: "legislacao", icon: "📘" },
     { id: "placas", icon: "🚸" },
@@ -1226,6 +1262,37 @@ function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?:
           <ArrowRight className="h-5 w-5 text-primary-glow mt-2 shrink-0" />
         </div>
       </button>
+
+      <div className="mt-6">
+        <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold flex items-center gap-1.5 mb-1">
+          🌎 Ou treine por estado
+        </p>
+        <p className="text-xs text-muted-foreground mb-3">
+          As 30 questões do simulado estadual, com 20 acertos para passar — iguais para todos os
+          estados, com o selo do estado escolhido.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <select
+            value={uf}
+            onChange={(e) => setUf(e.target.value as EstadoUF)}
+            aria-label="Escolha o estado"
+            className="h-11 flex-1 rounded-2xl border border-border bg-background px-3 text-sm font-medium"
+          >
+            {ESTADOS_UF.map((u) => (
+              <option key={u} value={u}>
+                {u} — {ESTADO_NOME[u]}
+              </option>
+            ))}
+          </select>
+          <button
+            onClick={() => onPick(`estado-${uf}`)}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+          >
+            Iniciar simulado de {ESTADO_NOME[uf]}
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
 
       <div className="mt-6">
         <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold flex items-center gap-1.5 mb-3">
