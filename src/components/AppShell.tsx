@@ -852,9 +852,9 @@ export function AppShell() {
 
         {/* Carrinho de Dicas — mascote flutuante no canto inferior
             esquerdo (lado oposto ao WhatsApp, que fica à direita).
-            Aparece em todas as páginas, inclusive no simulado,
-            porque ajuda a estudar. */}
-        <CarrinhoDicas />
+            Aparece SÓ no módulo teórico: escondido no hub, no
+            psicotécnico, na direção e nas demais seções. */}
+        {activeModule === "teorico" && <CarrinhoDicas />}
 
         {/* Main Content — o simulado gerencia o próprio espaço (altura fixa). */}
         <main
