@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { CronogramaModal } from "./CronogramaModal";
 import { DailyCheckinBanner } from "./DailyCheckinBanner";
+import { CarrinhoDicas } from "./CarrinhoDicas";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/hooks/use-theme";
 import { themes } from "@/lib/themes";
@@ -848,6 +849,12 @@ export function AppShell() {
             </svg>
           </a>
         )}
+
+        {/* Carrinho de Dicas — mascote flutuante no canto inferior
+            esquerdo (lado oposto ao WhatsApp, que fica à direita).
+            Aparece em todas as páginas, inclusive no simulado,
+            porque ajuda a estudar. */}
+        <CarrinhoDicas />
 
         {/* Main Content — o simulado gerencia o próprio espaço (altura fixa). */}
         <main
