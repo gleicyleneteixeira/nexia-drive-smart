@@ -1,12 +1,13 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { X, Lightbulb, ArrowRight, Car } from "lucide-react";
 import { DICAS_CARRINHO, TIPO_DICA_ROTULO, type DicaCarrinho } from "@/data/dicas-carrinho";
 
 // ============================================================
 // CARRINHO DE DICAS — mascote flutuante que, a cada clique,
-// mostra uma dica diferente da prova: palavra difícil, sigla
+// mostra uma dica NOVA da prova: palavra difícil, sigla
 // ou regra. Embaralha todas e só repete depois de mostrar
-// todas. A imagem do mascote é /mascote-carrinho.png; se ela
+// todas. Sem contador (sem "Dica X de 77").
+// A imagem do mascote é /mascote-carrinho.png; se ela
 // ainda não estiver publicada, aparece um carrinho em SVG.
 // O botão fica no canto inferior ESQUERDO, do lado oposto ao
 // botão do WhatsApp (que fica à direita).
@@ -43,11 +44,25 @@ export function CarrinhoDicas() {
   const [imagemOk, setImagemOk] = useState(true);
   const [ordem, setOrdem] = useState<DicaCarrinho[]>(() => embaralhar(DICAS_CARRINHO));
   const [indice, setIndice] = useState(0);
+  const [jaAbriu, setJaAbriu] = useState(false);
 
   const dica = ordem[indice] ?? DICAS_CARRINHO[0];
-  const total = useMemo(() => DICAS_CARRINHO.length, []);
+
+  function avancar() {
+    if (indice + 1 >= ordem.length) {
+      // Já mostrou todas: embaralha de novo e recomeça.
+      setOrdem(embaralhar(DICAS_CARRINHO));
+      setIndice(0);
+    } else {
+      setIndice(indice + 1);
+    }
+  }
 
   function abrir() {
+    // Cada clique no carrinho mostra uma dica NOVA: na primeira vez
+    // mostra a primeira; nas seguintes, avança antes de abrir.
+    if (jaAbriu) avancar();
+    setJaAbriu(true);
     setAberto(true);
   }
 
@@ -56,13 +71,7 @@ export function CarrinhoDicas() {
   }
 
   function proximaDica() {
-    if (indice + 1 >= ordem.length) {
-      // Já mostrou todas: embaralha de novo e recomeça.
-      setOrdem(embaralhar(DICAS_CARRINHO));
-      setIndice(0);
-    } else {
-      setIndice(indice + 1);
-    }
+    avancar();
   }
 
   return (
@@ -130,9 +139,6 @@ export function CarrinhoDicas() {
               </span>
               <div>
                 <p className="text-sm font-bold leading-tight">Carrinho de Dicas</p>
-                <p className="text-xs text-muted-foreground">
-                  Dica {indice + 1} de {total}
-                </p>
               </div>
               <span
                 className={`ml-auto rounded-full border px-2.5 py-1 text-[11px] font-bold ${CORES_TIPO[dica.tipo]}`}
