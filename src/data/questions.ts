@@ -17452,7 +17452,7 @@ const QUESTIONS_B: Question[] = [
     },
     {
         id: "q_new_57",
-        category: "legislacao",
+        category: "direcao-defensiva",
         statement: "Ao aproximar-se de passagem de nível sem barreira, o condutor deve:",
         options: ["Reduzir a velocidade, olhar os dois lados e atravessar sem parar.", "Parar antes da linha férrea e cruzar somente quando houver segurança.", "Reduzir a velocidade e atravessar, parando apenas se houver trem à vista.", "Parar após a linha férrea, para verificar os dois lados antes de cruzar."],
         correctIndex: 1,
