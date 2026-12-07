@@ -140,7 +140,8 @@ export function AppShell() {
     pathname === "/cadastro" ||
     pathname === "/auth" ||
     pathname === "/reset-password" ||
-    pathname === "/simulado-demo";
+    pathname === "/simulado-demo" ||
+    pathname.startsWith("/pre-teste");
   const isActive = (profile?.status === "ativo" && !isProfileExpired(profile)) || isAdmin;
 
   const [activeModule, setActiveModule] = useState<"hub" | "teorico" | "psicotecnico" | "direcao">(() => {

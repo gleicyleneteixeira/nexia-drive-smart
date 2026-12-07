@@ -1928,6 +1928,46 @@ export const sendViperConnectWelcome = createServerFn({ method: "POST" })
     return { success: true };
   });
 
+/**
+ * Pré-teste por link: envia o resultado (acertos de 30, se passou, e as
+ * questões que errou com as respostas certas) no WhatsApp de quem fez o
+ * pré-teste. Só aceita com o código do link — sem ele, nada é enviado.
+ * O número é só o de quem fez; nunca envia para outro número.
+ */
+export const sendPreTesteResult = createServerFn({ method: "POST" })
+  .inputValidator(
+    (d: {
+      token: string;
+      to: string;
+      name?: string;
+      score: number;
+      total: number;
+      wrong: { statement: string; correct: string }[];
+    }) => d,
+  )
+  .handler(async ({ data }) => {
+    const { PRE_TESTE_TOKEN, PRE_TESTE_TOTAL, buildPreTesteResultParts } = await import("@/lib/pre-teste");
+    if (data.token !== PRE_TESTE_TOKEN) throw new Error("Link inválido.");
+    if (data.total !== PRE_TESTE_TOTAL) throw new Error("Resultado inválido.");
+    if (!Number.isInteger(data.score) || data.score < 0 || data.score > data.total) {
+      throw new Error("Resultado inválido.");
+    }
+    if (!Array.isArray(data.wrong) || data.wrong.length !== data.total - data.score) {
+      throw new Error("Resultado inválido.");
+    }
+    for (const w of data.wrong) {
+      if (!w?.statement?.trim() || !w?.correct?.trim()) throw new Error("Resultado inválido.");
+    }
+    const { normalizePhone, sendWhatsAppSequence } = await import("@/lib/viperconnect");
+    const dest = normalizePhone(data.to);
+    if (dest.length < 12 || dest.length > 13) throw new Error("Número de WhatsApp inválido.");
+    const displayName = (data.name || "aluno(a)").trim() || "aluno(a)";
+    const parts = buildPreTesteResultParts({ name: displayName, score: data.score, total: data.total, wrong: data.wrong });
+    const res = await sendWhatsAppSequence({ to: dest, body: parts[0], name: displayName, delaySec: 1, parts });
+    if (!res.ok) throw new Error(res.error || "Falha ao enviar mensagem.");
+    return { success: true, parts: res.parts };
+  });
+
 export const getViperConnectSettingsAdmin = createServerFn({ method: "POST" })
   .handler(async () => {
     const { getViperConnectSettings } = await import("@/lib/viperconnect");
