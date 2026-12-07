@@ -995,7 +995,7 @@ function EditUserModal({ user, onClose, onSaved }: { user: ProfileRow; onClose: 
 // ==========================================
 type OverrideRow = { id: string; data: Record<string, unknown>; disabled: boolean };
 
-const QCATS: Category[] = ["legislacao", "placas", "direcao-defensiva", "primeiros-socorros", "infracoes", "meio-ambiente", "mecanica", "prioridade"];
+const QCATS: Category[] = ["legislacao", "placas", "direcao-defensiva", "primeiros-socorros", "infracoes", "meio-ambiente", "mecanica", "prioridade", "cidadania"];
 const QINC = ["altissima", "alta", "media", "baixa"] as const;
 const LETTERS = ["A", "B", "C", "D"];
 

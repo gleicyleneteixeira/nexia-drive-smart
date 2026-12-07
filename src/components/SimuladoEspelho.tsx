@@ -39,6 +39,7 @@ const CATEGORY_HOOKS: Record<Category, string> = {
   "meio-ambiente": "Poluir = punir. Fumaça preta, buzina desnecessária e descarte irregular caem como infração ambiental. Associe à imagem de um cano soltando fumaça.",
   mecanica: "Antes de girar a chave, faça o 'ABC': Água (radiador), Bateria e Combustível. Pneu e óleo entram no check semanal.",
   prioridade: "Ordem de prioridade em cruzamento sem sinalização: 1) veículo na rotatória; 2) trilhos (trem/VLT); 3) quem vem pela direita.",
+  cidadania: "Cidadania no trânsito: respeite vagas reservadas, pedestres e o direito de todos — quem autoriza é a credencial, não a pressa nem a vaga livre.",
 };
 
 function getMemoryHook(q: Question): string {
