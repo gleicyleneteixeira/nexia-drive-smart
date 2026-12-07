@@ -28,6 +28,7 @@ import { Route as SimuladoRouteImport } from './routes/simulado'
 import { Route as SimuladoDemoRouteImport } from './routes/simulado-demo'
 import { Route as TurboRouteImport } from './routes/turbo'
 import { Route as BibliotecaIdRouteImport } from './routes/biblioteca.$id'
+import { Route as PreTesteCodigoRouteImport } from './routes/pre-teste.$codigo'
 import { Route as ApiPixCreateRouteImport } from './routes/api/pix/create'
 import { Route as ApiPixStatusRouteImport } from './routes/api/pix/status'
 import { Route as ApiPixWebhookRouteImport } from './routes/api/pix/webhook'
@@ -128,6 +129,11 @@ const BibliotecaIdRoute = BibliotecaIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => BibliotecaRoute,
 } as any)
+const PreTesteCodigoRoute = PreTesteCodigoRouteImport.update({
+  id: '/pre-teste/$codigo',
+  path: '/pre-teste/$codigo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPixCreateRoute = ApiPixCreateRouteImport.update({
   id: '/api/pix/create',
   path: '/api/pix/create',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/simulado-demo': typeof SimuladoDemoRoute
   '/turbo': typeof TurboRoute
   '/biblioteca/$id': typeof BibliotecaIdRoute
+  '/pre-teste/$codigo': typeof PreTesteCodigoRoute
   '/api/pix/create': typeof ApiPixCreateRoute
   '/api/pix/status': typeof ApiPixStatusRoute
   '/api/pix/webhook': typeof ApiPixWebhookRouteWithChildren
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/simulado-demo': typeof SimuladoDemoRoute
   '/turbo': typeof TurboRoute
   '/biblioteca/$id': typeof BibliotecaIdRoute
+  '/pre-teste/$codigo': typeof PreTesteCodigoRoute
   '/api/pix/create': typeof ApiPixCreateRoute
   '/api/pix/status': typeof ApiPixStatusRoute
   '/api/pix/webhook': typeof ApiPixWebhookRouteWithChildren
@@ -220,6 +228,7 @@ export interface FileRoutesById {
   '/simulado-demo': typeof SimuladoDemoRoute
   '/turbo': typeof TurboRoute
   '/biblioteca/$id': typeof BibliotecaIdRoute
+  '/pre-teste/$codigo': typeof PreTesteCodigoRoute
   '/api/pix/create': typeof ApiPixCreateRoute
   '/api/pix/status': typeof ApiPixStatusRoute
   '/api/pix/webhook': typeof ApiPixWebhookRouteWithChildren
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '/simulado-demo'
     | '/turbo'
     | '/biblioteca/$id'
+    | '/pre-teste/$codigo'
     | '/api/pix/create'
     | '/api/pix/status'
     | '/api/pix/webhook'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/simulado-demo'
     | '/turbo'
     | '/biblioteca/$id'
+    | '/pre-teste/$codigo'
     | '/api/pix/create'
     | '/api/pix/status'
     | '/api/pix/webhook'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/simulado-demo'
     | '/turbo'
     | '/biblioteca/$id'
+    | '/pre-teste/$codigo'
     | '/api/pix/create'
     | '/api/pix/status'
     | '/api/pix/webhook'
@@ -322,6 +334,7 @@ export interface RootRouteChildren {
   SimuladoRoute: typeof SimuladoRoute
   SimuladoDemoRoute: typeof SimuladoDemoRoute
   TurboRoute: typeof TurboRoute
+  PreTesteCodigoRoute: typeof PreTesteCodigoRoute
   ApiPixCreateRoute: typeof ApiPixCreateRoute
   ApiPixStatusRoute: typeof ApiPixStatusRoute
   ApiPixWebhookRoute: typeof ApiPixWebhookRouteWithChildren
@@ -462,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BibliotecaIdRouteImport
       parentRoute: typeof BibliotecaRoute
     }
+    '/pre-teste/$codigo': {
+      id: '/pre-teste/$codigo'
+      path: '/pre-teste/$codigo'
+      fullPath: '/pre-teste/$codigo'
+      preLoaderRoute: typeof PreTesteCodigoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/pix/create': {
       id: '/api/pix/create'
       path: '/api/pix/create'
@@ -536,6 +556,7 @@ const rootRouteChildren: RootRouteChildren = {
   SimuladoRoute: SimuladoRoute,
   SimuladoDemoRoute: SimuladoDemoRoute,
   TurboRoute: TurboRoute,
+  PreTesteCodigoRoute: PreTesteCodigoRoute,
   ApiPixCreateRoute: ApiPixCreateRoute,
   ApiPixStatusRoute: ApiPixStatusRoute,
   ApiPixWebhookRoute: ApiPixWebhookRouteWithChildren,
