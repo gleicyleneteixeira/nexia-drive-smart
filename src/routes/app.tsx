@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { isProfileExpired } from "@/lib/subscription";
 import { fetchLibraryItems } from "@/lib/library";
-import { CATEGORY_LABELS, type Category } from "@/data/questions";
+import { CATEGORY_LABELS, ESTADOS_UF, ESTADO_NOME, type Category, type EstadoUF } from "@/data/questions";
 import { GroupPopups } from "@/components/WhatsAppGroupPopup";
 import { NativePdfModal } from "@/components/NativePdfModal";
 import { RankingAprovacao } from "@/components/RankingAprovacao";
@@ -255,6 +255,7 @@ const TEORICO_CATS: { id: Category; icon: string }[] = [
 
 function TeoricoDashboard() {
   const { user } = useAuth();
+  const [uf, setUf] = useState<EstadoUF>("MG");
 
   return (
     <motion.div
@@ -298,6 +299,38 @@ function TeoricoDashboard() {
             </div>
             <ChevronRight className="h-5 w-5 text-primary-glow mt-2 shrink-0" />
           </Link>
+        </div>
+
+        <div className="mt-6">
+          <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold flex items-center gap-1.5 mb-1">
+            🌎 Ou treine por estado
+          </p>
+          <p className="text-xs text-muted-foreground mb-3">
+            As 30 questões do simulado estadual, com 20 acertos para passar — iguais para todos os
+            estados, com o selo do estado escolhido.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <select
+              value={uf}
+              onChange={(e) => setUf(e.target.value as EstadoUF)}
+              aria-label="Escolha o estado"
+              className="h-11 flex-1 rounded-2xl border border-border bg-background px-3 text-sm font-medium"
+            >
+              {ESTADOS_UF.map((u) => (
+                <option key={u} value={u}>
+                  {u} — {ESTADO_NOME[u]}
+                </option>
+              ))}
+            </select>
+            <Link
+              to="/simulado"
+              search={{ modo: `estado-${uf}`, categoria: undefined }}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+            >
+              Iniciar simulado de {ESTADO_NOME[uf]}
+              <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
         <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold mt-5 mb-2">
