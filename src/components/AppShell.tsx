@@ -16,6 +16,7 @@ import {
   ListChecks,
   Settings,
   Brain,
+  ClipboardList,
   Moon,
   Sun,
   UserRound,
@@ -24,6 +25,7 @@ import { CronogramaModal } from "./CronogramaModal";
 import { DailyCheckinBanner } from "./DailyCheckinBanner";
 import { CarrinhoDicas } from "./CarrinhoDicas";
 import { useAuth } from "@/hooks/use-auth";
+import { SUPER_ADMIN_EMAIL } from "@/lib/library";
 import { useTheme } from "@/hooks/use-theme";
 import { themes } from "@/lib/themes";
 import { supabase } from "@/integrations/supabase/client";
@@ -93,6 +95,7 @@ const ADMIN_ITEMS: NavItemLegacy[] = [
 ];
 
 const SUPER_ADMIN_ITEMS: NavItemLegacy[] = [
+  { to: "/admin", label: "Pré-teste", icon: ClipboardList, adminSection: "preteste" },
   { to: "/admin", label: "DETRAN", icon: BarChart3, adminSection: "detran" },
   { to: "/admin", label: "Teste MIG (Preview Admin)", icon: Brain, adminSection: "mig" },
   { to: "/admin", label: "Simulado Divulgacao", icon: Video, adminSection: "espelho" },
@@ -488,10 +491,13 @@ export function AppShell() {
     setProfileEditing(false);
   };
 
-  // Itens de admin viram NavItem (mesmos destinos de sempre)
+  // Itens de admin viram NavItem (mesmos destinos de sempre).
+  // Os itens de super admin só aparecem para a super admin — os demais
+  // admins veem só os itens comuns.
+  const isSuper = user?.email === SUPER_ADMIN_EMAIL;
   const adminNavItems: NavItem[] = useMemo(
     () =>
-      [...ADMIN_ITEMS, ...SUPER_ADMIN_ITEMS]
+      [...ADMIN_ITEMS, ...(isSuper ? SUPER_ADMIN_ITEMS : [])]
         .filter((i) => i.adminSection)
         .map((i) => ({
           id: `admin-${i.adminSection}`,
@@ -500,7 +506,7 @@ export function AppShell() {
           action: { kind: "link" as const, to: "/admin", search: { tab: i.adminSection! } },
           keywords: ["admin", "painel"],
         })),
-    [],
+    [isSuper],
   );
 
   // Query string atual, vinda do roteador (reage a navigate/replace sem reload).

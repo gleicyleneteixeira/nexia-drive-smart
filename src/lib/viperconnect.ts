@@ -12,6 +12,8 @@ interface ViperConnectSettings {
   access_enabled: string;
   /** Texto da mensagem final de acesso ({email} é resolvido no envio). */
   access_message: string;
+  /** JID do grupo de alunos (opcional — sem ele, resolve pelo nome). */
+  group_jid: string;
 }
 
 const VIPER_KEYS = [
@@ -23,6 +25,7 @@ const VIPER_KEYS = [
   "viperconnect_welcome_media_url",
   "viperconnect_welcome_access_enabled",
   "viperconnect_welcome_access_message",
+  "viperconnect_group_jid",
 ] as const;
 
 /**
@@ -55,6 +58,8 @@ export async function getViperConnectSettings(): Promise<ViperConnectSettings> {
     // Nascem LIGADOS por padrão: a mensagem de acesso vai sempre que há e-mail.
     access_enabled: map.viperconnect_welcome_access_enabled ?? "true",
     access_message: map.viperconnect_welcome_access_message || WELCOME_ACCESS_DEFAULT,
+    // JID do grupo de alunos (ex.: "1203630...@g.us"). Vazio = resolve pelo nome.
+    group_jid: map.viperconnect_group_jid ?? "",
   };
 }
 
@@ -463,5 +468,267 @@ export async function sendPixWelcomeForUser(userId: string): Promise<void> {
     }
   } catch (err) {
     console.error("Erro ao disparar boas-vindas ViperConnect:", err);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GRUPO DE WHATSAPP — adição automática após pagamento aprovado
+// Grupo: "Mão na Roda". A conta conectada é admin do grupo.
+// SÓ o webhook de pagamento chama isto (addBuyerToGroup): quem ganha acesso
+// manual por fora nunca passa por aqui e NÃO entra no grupo.
+// Endpoints ViperConnect (formato WhatsApp Cloud API, Bearer token):
+//   GET  /v15.0/{sessao}/groups                          → lista grupos
+//   GET  /v15.0/{sessao}/groups/{groupJid}/participants  → participantes
+//   POST /v15.0/{sessao}/groups/{groupJid}/participants  → adiciona
+//   GET  /v15.0/{sessao}/groups/{groupJid}/invite_link   → link de convite
+// Atenção: as rotas de grupo exigem UNOAPI_META_GROUPS_ENABLED=true na
+// instância; desligada, devolvem 404. E o POST de adicionar existe no código
+// e nos testes do ViperConnect, mas não está no openapi.yaml oficial —
+// precisa de 1 teste real na instância dela antes de confiar 100%.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const GROUP_NAME = "Mão na Roda";
+
+interface ViperGroup {
+  jid?: string;
+  id?: string;
+  subject?: string;
+  participantsCount?: number;
+  participants_count?: number;
+}
+
+interface ViperGroupParticipant {
+  jid?: string;
+  wa_id?: string;
+  id?: string;
+  user_id?: string;
+  name?: string;
+  is_admin?: boolean;
+}
+
+function viperAuth(token: string): string {
+  const t = token.trim();
+  return t.toLowerCase().startsWith("bearer ") ? t : `Bearer ${t}`;
+}
+
+interface ViperFetchResult {
+  ok: boolean;
+  status: number;
+  text: string;
+  json: any;
+}
+
+/** Chamada genérica às rotas do ViperConnect (mesmo auth/timeout do envio). */
+async function viperFetch(path: string, init?: RequestInit): Promise<ViperFetchResult> {
+  const s = await getViperConnectSettings();
+  if (!s.api_url || !s.token) {
+    throw new Error("ViperConnect não configurado (URL ou token ausente).");
+  }
+  // {SESSAO} = número do WhatsApp conectado (só dígitos, com DDI 55).
+  const sessionDigits = normalizePhone(s.instance_id);
+  if (sessionDigits.length < 10) {
+    throw new Error("Sessão do WhatsApp não configurada (número da sessão).");
+  }
+  const endpoint = `${s.api_url.replace(/\/$/, "")}/v15.0/${sessionDigits}${path}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    const res = await fetch(endpoint, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: viperAuth(s.token),
+        ...(init?.headers ?? {}),
+      },
+      signal: controller.signal,
+    });
+    const text = await res.text().catch(() => "");
+    let json: any = null;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      /* corpo não-JSON */
+    }
+    return { ok: res.ok, status: res.status, text, json };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Resolve o JID do grupo pelo nome. Se houver viperconnect_group_jid em
+ * system_settings, usa ele direto (sem listar grupos).
+ */
+export async function resolveGroupJid(groupName: string = GROUP_NAME): Promise<string | null> {
+  const s = await getViperConnectSettings();
+  const override = (s.group_jid ?? "").trim();
+  if (override) return override;
+  let res: ViperFetchResult;
+  try {
+    res = await viperFetch("/groups");
+  } catch (err) {
+    console.error("ViperConnect: listar grupos falhou:", err);
+    return null;
+  }
+  if (!res.ok) {
+    console.error(`ViperConnect: listar grupos falhou (${res.status}):`, res.text.slice(0, 200));
+    return null;
+  }
+  const groups: ViperGroup[] = Array.isArray(res.json?.groups) ? res.json.groups : [];
+  // Formato Meta usa `id`; formato legado usa `jid`.
+  const found = groups.find((g) => (g.subject ?? "").trim() === groupName.trim());
+  const jid = found?.jid ?? found?.id ?? null;
+  if (!jid) {
+    console.warn(`ViperConnect: grupo "${groupName}" não encontrado entre ${groups.length} grupos.`);
+  }
+  return jid;
+}
+
+/** Confere se um telefone já é participante do grupo (idempotência). */
+export async function isGroupParticipant(groupJid: string, phone: string): Promise<boolean> {
+  const target = normalizePhone(phone);
+  let res: ViperFetchResult;
+  try {
+    res = await viperFetch(`/groups/${encodeURIComponent(groupJid)}/participants`);
+  } catch (err) {
+    console.error("ViperConnect: listar participantes falhou:", err);
+    return false;
+  }
+  if (!res.ok) {
+    console.error(`ViperConnect: listar participantes falhou (${res.status}):`, res.text.slice(0, 200));
+    return false;
+  }
+  const list: ViperGroupParticipant[] = Array.isArray(res.json?.participants) ? res.json.participants : [];
+  return list.some((p) => {
+    for (const raw of [p.wa_id, p.jid, p.id]) {
+      if (!raw) continue;
+      const digits = raw.replace(/\D/g, "");
+      // Compara exato ou por sufixo (jid pode vir sem DDI).
+      if (digits && (digits === target || digits.endsWith(target) || target.endsWith(digits))) return true;
+    }
+    return false;
+  });
+}
+
+export interface AddGroupParticipantResult {
+  /** HTTP 2xx da API. */
+  ok: boolean;
+  /** O número voltou em `added`. */
+  added: boolean;
+  /** O número voltou em `failed` (ou não voltou em `added`). */
+  failed: boolean;
+  status?: number;
+  error?: string;
+}
+
+/** Adiciona um participante ao grupo — só wa_id (o servidor resolve o LID). */
+export async function addGroupParticipant(groupJid: string, phone: string): Promise<AddGroupParticipantResult> {
+  const waId = normalizePhone(phone);
+  if (waId.length < 10) {
+    return { ok: false, added: false, failed: true, error: "Número inválido." };
+  }
+  let res: ViperFetchResult;
+  try {
+    res = await viperFetch(`/groups/${encodeURIComponent(groupJid)}/participants`, {
+      method: "POST",
+      body: JSON.stringify({ participants: [{ wa_id: waId }] }),
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Erro de rede";
+    console.error("ViperConnect: adicionar ao grupo falhou:", msg);
+    return { ok: false, added: false, failed: true, error: msg };
+  }
+  if (!res.ok) {
+    console.error(`ViperConnect: adicionar ao grupo falhou (${res.status}):`, res.text.slice(0, 200));
+    return { ok: false, added: false, failed: true, status: res.status, error: `Falha ${res.status}: ${res.text.slice(0, 200)}` };
+  }
+  const added: unknown[] = Array.isArray(res.json?.added) ? res.json.added : [];
+  const failed: unknown[] = Array.isArray(res.json?.failed) ? res.json.failed : [];
+  const digitsOf = (x: unknown) => String(x).replace(/\D/g, "");
+  const inAdded = added.some((x) => digitsOf(x) === waId);
+  const inFailed = failed.some((x) => digitsOf(x) === waId);
+  return { ok: true, added: inAdded, failed: inFailed || !inAdded, status: res.status };
+}
+
+/** Pega o link de convite do grupo (fallback quando a adição direta falha). */
+export async function getGroupInviteLink(groupJid: string): Promise<string | null> {
+  let res: ViperFetchResult;
+  try {
+    res = await viperFetch(`/groups/${encodeURIComponent(groupJid)}/invite_link`);
+  } catch (err) {
+    console.error("ViperConnect: link de convite falhou:", err);
+    return null;
+  }
+  if (!res.ok) {
+    console.error(`ViperConnect: link de convite falhou (${res.status}):`, res.text.slice(0, 200));
+    return null;
+  }
+  const link = res.json?.invite_link ?? res.json?.inviteLink ?? null;
+  return typeof link === "string" && link.startsWith("http") ? link : null;
+}
+
+export type AddBuyerToGroupResult = "added" | "already" | "invite_sent" | "invite_failed" | "skipped" | "error";
+
+/**
+ * Adiciona um comprador ao grupo "Mão na Roda" após pagamento aprovado.
+ * Chamado SOMENTE pelo webhook de pagamento — nunca lança: qualquer falha
+ * vira log e o webhook segue (o acesso pago nunca é bloqueado por isto).
+ * Idempotente: se já é participante, não faz nada (webhook reenviado não
+ * adiciona duas vezes). Se a adição direta falha (ex.: privacidade da
+ * pessoa bloqueia), envia o link de convite no WhatsApp para ela entrar
+ * sozinha.
+ */
+export async function addBuyerToGroup(userId: string): Promise<AddBuyerToGroupResult> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: profile } = await supabaseAdmin
+      .from("profiles")
+      .select("phone, display_name")
+      .eq("id", userId)
+      .maybeSingle();
+
+    const phone = (profile?.phone ?? "").trim();
+    if (!phone) {
+      console.warn(`Grupo: usuário ${userId} sem telefone no perfil — não adicionado.`);
+      return "skipped";
+    }
+
+    const groupJid = await resolveGroupJid();
+    if (!groupJid) {
+      console.warn(`Grupo: JID do grupo "${GROUP_NAME}" não resolvido — não adicionado.`);
+      return "error";
+    }
+
+    if (await isGroupParticipant(groupJid, phone)) {
+      console.log(`Grupo: ${userId} já é participante do grupo — nada a fazer.`);
+      return "already";
+    }
+
+    const add = await addGroupParticipant(groupJid, phone);
+    if (add.added) {
+      console.log(`Grupo: ${userId} adicionado ao grupo "${GROUP_NAME}".`);
+      return "added";
+    }
+
+    // Adição direta falhou: manda o link de convite no WhatsApp.
+    console.warn(`Grupo: adição direta falhou para ${userId} — enviando link de convite.`);
+    const link = await getGroupInviteLink(groupJid);
+    if (!link) {
+      console.error(`Grupo: não foi possível obter o link de convite para ${userId}.`);
+      return "invite_failed";
+    }
+    const res = await sendWhatsAppMessage({
+      to: phone,
+      body: `Olá ${primeiroNome(profile?.display_name)}! 👋\n\nSeu acesso ao Nexia Drive já está liberado — e você também faz parte do nosso grupo de alunos no WhatsApp, o *${GROUP_NAME}*. Entra por aqui:\n\n${link}\n\nTe vejo lá! 🚀`,
+    });
+    if (!res.ok) {
+      console.error(`Grupo: link de convite não enviado para ${userId}: ${res.error}`);
+      return "invite_failed";
+    }
+    console.log(`Grupo: link de convite enviado para ${userId}.`);
+    return "invite_sent";
+  } catch (err) {
+    console.error("Grupo: erro ao adicionar comprador ao grupo:", err);
+    return "error";
   }
 }

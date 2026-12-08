@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchLibraryItems, checkIsAdmin, SUPER_ADMIN_EMAIL, CRONOGRAMA_BOOK_KEY, fetchCronogramaBookId, type LibraryItem, type LibraryItemType } from "@/lib/library";
-import { QUESTIONS, CATEGORY_LABELS, INCIDENCE_META, getQuestionBank, getDisabledQuestionIds, setQuestionOverrides, shuffleOptions, type Question, type Category } from "@/data/questions";
+import { QUESTIONS, CATEGORY_LABELS, INCIDENCE_META, getQuestionBank, getDisabledQuestionIds, setQuestionOverrides, shuffleOptions, PRE_TESTE_IDS, type Question, type Category } from "@/data/questions";
+import { PRE_TESTE_TOKEN, PRE_TESTE_TOTAL, PRE_TESTE_PASS_SCORE } from "@/lib/pre-teste";
 import { useQuestionBank } from "@/hooks/use-question-bank";
 import { Placa, PLACA_SVG_IDS, type PlacaId } from "@/components/Placa";
 import { cn } from "@/lib/utils";
@@ -45,7 +46,7 @@ import catalogoPlacas from "@/data/placas-catalog-named.json";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Loader2, Upload, Trash2, Pencil, Ban, LogOut, ArrowLeft, ArrowUpDown, ArrowUp, ArrowDown, Search, Download, Users, KeyRound, UserX, X, XCircle, Star, Heart, Volume2, CheckCircle2, Check, AlertTriangle, Settings, ExternalLink, ShoppingBag, MessageCircle, LockOpen, Video, BadgeDollarSign, Gift, CheckCheck, CalendarClock, Lock, ChevronUp, ChevronDown, ChevronsUpDown, GripVertical, BarChart3, Brain, Play, Eye, EyeOff, ListChecks } from "lucide-react";
+import { Loader2, Upload, Trash2, Pencil, Ban, LogOut, ArrowLeft, ArrowUpDown, ArrowUp, ArrowDown, Search, Download, Users, KeyRound, UserX, X, XCircle, Star, Heart, Volume2, CheckCircle2, Check, AlertTriangle, Settings, ExternalLink, ShoppingBag, MessageCircle, LockOpen, Video, BadgeDollarSign, Gift, CheckCheck, CalendarClock, Lock, ChevronUp, ChevronDown, ChevronsUpDown, GripVertical, BarChart3, Brain, Play, Eye, EyeOff, ListChecks, ClipboardList, Copy } from "lucide-react";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 import * as XLSX from "xlsx";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
@@ -249,6 +250,7 @@ function AdminDashboard({ email, onSignOut }: { email: string | null; onSignOut:
   ];
 
   const superItems = [
+    { id: "preteste", label: "Pré-teste", icon: ClipboardList },
     { id: "detran", label: "DETRAN", icon: BarChart3 },
     { id: "mig", label: "Teste MIG (Preview Admin)", icon: Brain },
     { id: "espelho", label: "Simulado p/ divulgação", icon: Video },
@@ -272,7 +274,7 @@ function AdminDashboard({ email, onSignOut }: { email: string | null; onSignOut:
         className="lg:hidden sticky top-14 z-20 px-4 py-2 bg-background/80 backdrop-blur-xl border-b border-white/10"
       >
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
-          {[...menuItems, ...superItems].map((m) => {
+          {[...menuItems, ...(isSuper ? superItems : [])].map((m) => {
             const Icon = m.icon;
             const active = tab === m.id;
             return (
@@ -309,6 +311,7 @@ function AdminDashboard({ email, onSignOut }: { email: string | null; onSignOut:
           {tab === "questoes" && <QuestionsPanel />}
           {tab === "detran" && <AdminDetranStats />}
           {tab === "mig" && <AdminMigPreview />}
+          {tab === "preteste" && isSuper && <PreTestePanel />}
           {tab === "library" && (
             <div className="space-y-6">
               <ItemForm
@@ -433,6 +436,67 @@ function dayKey(iso: string): string {
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${m}-${day}`;
+}
+
+// Pré-teste por link — aba só da super admin. O link é montado com o token
+// de src/lib/pre-teste.ts; trocar o token lá troca o link aqui sozinho.
+// Nada aqui muda o sorteio, a rota ou o envio do resultado no WhatsApp.
+export function PreTestePanel() {
+  const [copied, setCopied] = useState(false);
+  const link =
+    typeof window !== "undefined"
+      ? `${window.location.origin}/pre-teste/${PRE_TESTE_TOKEN}`
+      : `/pre-teste/${PRE_TESTE_TOKEN}`;
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      // Fallback para navegadores sem acesso à área de transferência.
+      const ta = document.createElement("textarea");
+      ta.value = link;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    toast.success("Link copiado");
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="glass rounded-2xl p-4 space-y-3">
+        <h2 className="font-display font-bold">Pré-teste por link</h2>
+        <p className="text-sm text-muted-foreground">
+          Cada aluno faz {PRE_TESTE_TOTAL} questões sorteadas de {PRE_TESTE_IDS.length},
+          com mínimo de {PRE_TESTE_PASS_SCORE} acertos para passar. O aluno não vê o
+          resultado na tela — recebe no WhatsApp com a nota e as questões que errou.
+          Você, como super admin, faz o teste pelo link e vê o resultado na tela.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <Input
+            value={link}
+            readOnly
+            onFocus={(e) => e.target.select()}
+            aria-label="Link do pré-teste"
+            className="flex-1"
+          />
+          <div className="flex gap-2">
+            <Button onClick={copyLink}>
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              {copied ? "Copiado!" : "Copiar link"}
+            </Button>
+            <Button variant="outline" onClick={() => window.open(link, "_blank")}>
+              <ExternalLink className="h-4 w-4" />
+              Abrir pré-teste
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function SalesPanel() {
