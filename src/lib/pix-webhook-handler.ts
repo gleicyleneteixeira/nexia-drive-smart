@@ -116,6 +116,19 @@ export async function handlePixWebhook(request: Request): Promise<Response> {
             const { sendPixWelcomeForUser } = await import("@/lib/viperconnect");
             await sendPixWelcomeForUser(tx.user_id);
           }
+
+          // Adição automática ao grupo "Mão na Roda" (só quem pagou: este
+          // handler é o ÚNICO caminho que adiciona — acesso manual por fora
+          // nunca passa por aqui). NÃO depende de alreadyPaid: se o polling
+          // já tinha confirmado, a boas-vindas foi por lá, mas o grupo só
+          // entra aqui. Idempotente (checa se já é participante) e nunca
+          // quebra o webhook: falha vira log.
+          try {
+            const { addBuyerToGroup } = await import("@/lib/viperconnect");
+            await addBuyerToGroup(tx.user_id);
+          } catch (err) {
+            console.error("Grupo: falha na adição após pagamento (webhook segue):", err);
+          }
         } else {
           console.warn(`Transação com txid ${txid} não encontrada no banco.`);
         }
