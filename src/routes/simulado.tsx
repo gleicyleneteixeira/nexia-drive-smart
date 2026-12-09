@@ -123,6 +123,11 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo" | EstadoSimula
   const seen = loadSeen();
   const sessionSeen = loadSessionSeen(mode);
   const allExcluded = [...seen, ...sessionSeen];
+  // Groups das perguntas já escolhidas: o fill/retry não pode trazer o
+  // mesmo fato com outro enunciado (mesmo group) para a mesma prova.
+  const groupsOf = (qs: Question[]): string[] => [
+    ...new Set(qs.map((q) => q.group).filter((g): g is string => !!g)),
+  ];
 
   let fresh: Question[];
   if (!mode || mode === "adaptativo") {
@@ -143,12 +148,14 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo" | EstadoSimula
     });
     if (fresh.length < TOTAL) {
       // Fill do modo prova-real: o segundo sorteio não pode devolver um
-      // enunciado que o primeiro lote já trouxe (mesmo com outro id).
+      // enunciado que o primeiro lote já trouxe (mesmo com outro id),
+      // nem o mesmo fato com outro enunciado (mesmo group).
       const freshKeys = new Set(fresh.map((q) => chaveSorteio(q)));
       const retry = getRandomizedQuestions(TOTAL, {
         questionsList: realPool,
         exclude: sessionSeen,
         excludeStatements: [...freshKeys],
+        excludeGroups: groupsOf(fresh),
       });
       const ids = new Set(fresh.map((q) => q.id));
       for (const q of retry) {
@@ -173,6 +180,7 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo" | EstadoSimula
       const reuse = getStateSimuladoQuestions(uf, {
         exclude: sessionSeen,
         excludeStatements: fresh.map((q) => chaveSorteio(q)),
+        excludeGroups: groupsOf(fresh),
       });
       for (const q of reuse) {
         if (fresh.length >= TOTAL) break;
@@ -193,11 +201,13 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo" | EstadoSimula
     if (fresh.length < TOTAL) {
       const picked = new Set(fresh.map((q) => q.id));
       // Fill do modo por categoria: o reuso não devolve um enunciado que
-      // o primeiro lote já trouxe (mesmo com outro id).
+      // o primeiro lote já trouxe (mesmo com outro id), nem o mesmo fato
+      // com outro enunciado (mesmo group).
       const reuse = getRandomizedQuestions(TOTAL - fresh.length, {
         exclude: Array.from(picked),
         categories: [mode],
         excludeStatements: fresh.map((q) => chaveSorteio(q)),
+        excludeGroups: groupsOf(fresh),
       });
       fresh = [...fresh, ...reuse].slice(0, TOTAL);
     }
@@ -210,10 +220,12 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo" | EstadoSimula
       const freshIds = new Set(fresh.map((q) => q.id));
       const remainingPool = getQuestionBank().filter((q) => !freshIds.has(q.id) && !allExcluded.includes(q.id));
       // Fill geral: o sorteio de complemento não devolve um enunciado que
-      // o primeiro lote já trouxe (mesmo com outro id).
+      // o primeiro lote já trouxe (mesmo com outro id), nem o mesmo fato
+      // com outro enunciado (mesmo group).
       const fillQuestions = getRandomizedQuestions(needed, {
         questionsList: remainingPool,
         excludeStatements: fresh.map((q) => chaveSorteio(q)),
+        excludeGroups: groupsOf(fresh),
       });
       fresh = [...fresh, ...fillQuestions].slice(0, TOTAL);
     }
@@ -223,6 +235,7 @@ function buildFresh(mode?: Category | "prova-real" | "adaptativo" | EstadoSimula
       const fillSeen = getRandomizedQuestions(TOTAL - fresh.length, {
         questionsList: anyPool,
         excludeStatements: fresh.map((q) => chaveSorteio(q)),
+        excludeGroups: groupsOf(fresh),
       });
       fresh = [...fresh, ...fillSeen].slice(0, TOTAL);
     }
