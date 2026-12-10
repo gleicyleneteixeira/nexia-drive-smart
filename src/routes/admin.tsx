@@ -499,6 +499,46 @@ export function PreTestePanel() {
   );
 }
 
+// Ranking de horas (0h–23h) para os picos de horário: maior contagem
+// primeiro, 3 melhores horas em destaque. Horas sem nada não aparecem.
+function HourRanking({ title, rows, countLabel }: { title: string; rows: [number, number][]; countLabel: string }) {
+  return (
+    <div>
+      <h3 className="text-sm font-semibold mb-2">{title}</h3>
+      {rows.length === 0 ? (
+        <p className="text-sm text-muted-foreground text-center py-6">Sem dados no período.</p>
+      ) : (
+        <div className="overflow-x-auto rounded-lg border border-border/40">
+          <table className="w-full text-sm">
+            <thead className="bg-background/50 text-xs uppercase text-muted-foreground">
+              <tr>
+                <th className="text-center px-3 py-2 w-16">#</th>
+                <th className="text-left px-3 py-2">Hora</th>
+                <th className="text-center px-3 py-2">{countLabel}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([hour, count], index) => (
+                <tr key={hour} className={`border-t border-border/30 ${index < 3 ? "bg-primary/5" : ""}`}>
+                  <td className="text-center px-3 py-2">
+                    {index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : (
+                      <span className="text-muted-foreground">{index + 1}º</span>
+                    )}
+                  </td>
+                  <td className="px-3 py-2 font-medium">{String(hour).padStart(2, "0")}h</td>
+                  <td className="text-center px-3 py-2">
+                    <span className="font-bold text-primary">{count}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SalesPanel() {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -514,7 +554,7 @@ export function SalesPanel() {
       const buyers = new Map<string, SalesReportProfile>(
         (result.profiles ?? []).map((p) => [p.id, p]),
       );
-      return { sales: result.sales ?? [], buyers };
+      return { sales: result.sales ?? [], buyers, registrations: result.registrations ?? [] };
     },
   });
 
@@ -530,6 +570,27 @@ export function SalesPanel() {
   const totalSales = filtered.length;
   const revenue = filtered.reduce((acc, s) => acc + (s.amount ?? 0), 0);
   const uniqueBuyers = new Set(filtered.map((s) => s.user_id)).size;
+
+  // Cadastros no período (mesmo filtro De/Até) e conversão por coorte: dos
+  // cadastros do período, quantos têm Pix confirmado em qualquer data.
+  const registrationsInPeriod = (data?.registrations ?? []).filter((r) => withinRange(r.created_at));
+  const buyerIds = new Set((data?.sales ?? []).map((s) => s.user_id));
+  const convertedCount = registrationsInPeriod.filter((r) => buyerIds.has(r.id)).length;
+  const conversionRate =
+    registrationsInPeriod.length > 0 ? convertedCount / registrationsInPeriod.length : null;
+
+  // Picos de horário (hora local, mesma base do dayKey): ranking da maior
+  // para a menor contagem. Hora 0h–23h.
+  const rankHours = (items: { created_at: string }[]): [number, number][] => {
+    const counts = new Map<number, number>();
+    for (const it of items) {
+      const h = new Date(it.created_at).getHours();
+      counts.set(h, (counts.get(h) ?? 0) + 1);
+    }
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  };
+  const signupHours = rankHours(registrationsInPeriod);
+  const salesHours = rankHours(filtered);
 
   const byDay = new Map<string, number>();
   for (const s of filtered) {
@@ -667,6 +728,25 @@ export function SalesPanel() {
         </div>
       </div>
 
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="glass rounded-2xl p-4">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider">Cadastros no período</p>
+          <p className="text-3xl font-display font-bold mt-1 text-primary">{registrationsInPeriod.length}</p>
+        </div>
+        <div className="glass rounded-2xl p-4">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider">Cadastros que compraram</p>
+          <p className="text-3xl font-display font-bold mt-1 text-success">{convertedCount}</p>
+          <p className="text-xs text-muted-foreground mt-1">Dos cadastros do período, quantos compraram (em qualquer data).</p>
+        </div>
+        <div className="glass rounded-2xl p-4">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider">Taxa de conversão</p>
+          <p className="text-3xl font-display font-bold mt-1 text-warning">
+            {conversionRate === null ? "—" : `${(conversionRate * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`}
+          </p>
+          <p className="text-xs text-muted-foreground mt-1">Cadastros recentes ainda podem comprar depois.</p>
+        </div>
+      </div>
+
       <div className="glass rounded-2xl p-4">
         <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
           <h2 className="font-display font-bold">Vendas por dia</h2>
@@ -695,6 +775,17 @@ export function SalesPanel() {
             </BarChart>
           </ChartContainer>
         )}
+      </div>
+
+      <div className="glass rounded-2xl p-4">
+        <h2 className="font-display font-bold mb-1">Picos de horário</h2>
+        <p className="text-xs text-muted-foreground mb-3">
+          Horário local, no período selecionado. As 3 melhores horas de cada um em destaque.
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <HourRanking title="Cadastros por hora" rows={signupHours} countLabel="Cadastros" />
+          <HourRanking title="Vendas por hora" rows={salesHours} countLabel="Vendas" />
+        </div>
       </div>
 
       {/* Melhores Dias Ranking */}
