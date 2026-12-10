@@ -1600,6 +1600,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "q38",
         category: "direcao-defensiva",
+        group: "ultrapassagem-locais-proibidos",
         statement: "Condutor pretende ultrapassar em rodovia e observa a sinalização e o traçado da via para saber se a manobra é permitida. A ultrapassagem é proibida em:",
         options: ["Reta com faixa tracejada e ampla visibilidade para ambos os sentidos da via.", "Ponte, viaduto, túnel, curva, aclive sem visibilidade e local com faixa contínua.", "Curva suave com faixa tracejada e visibilidade total para os dois sentidos da via.", "Aclive com faixa tracejada e visibilidade plena do sentido contrário."],
         correctIndex: 1,
@@ -2497,6 +2498,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qp53",
         category: "prioridade",
+        group: "veiculo-emergencia-direita",
         statement: "No semáforo vermelho, um condutor percebe uma ambulância em serviço de urgência aproximando-se por trás, com sirene e luz intermitente acionadas. Como deve agir?",
         options: ["Permanecer na faixa, pois o vermelho impede qualquer deslocamento para liberar a passagem.", "Deslocar-se à esquerda e cruzar o sinal, pois a ambulância tem prioridade no cruzamento.", "Se for seguro, deslocar-se à direita e parar se necessário, sem avançar o sinal vermelho.", "Avançar o sinal vermelho para abrir passagem, sem avaliar as condições do cruzamento."],
         correctIndex: 2,
@@ -2900,6 +2902,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "placa_a14_semaforo_frente_alta_01",
         category: "placas",
+        group: "placa-a14-semaforo",
         statement: "Em trecho periurbano rápido, o condutor vê a placa A-14. Qual a finalidade do aviso e a ação preventiva correta?",
         options: ["Adverte semáforo adiante; reduza a velocidade e prepare-se para uma eventual parada.", "Exige parada imediata no ponto onde a placa está instalada, sob pena de multa gravíssima com suspensão.", "Alerta para fiscalização eletrônica de velocidade por radar no trecho, com limite reduzido adiante.", "Informa cruzamento sem sinalização de preferência entre as vias, exigindo atenção redobrada do condutor."],
         correctIndex: 0,
@@ -2917,6 +2920,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_advertencia_escrito_alta_02",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "infracoes",
+        group: "advertencia-escrito",
         statement: "Em caso de infração leve ou média, sem outra infração nos últimos 12 meses, qual medida deve ser aplicada obrigatoriamente?",
         options: ["Advertência por escrito, de caráter educativo, aplicada a qualquer infração, inclusive grave e gravíssima.", "Conversão obrigatória em advertência por escrito, de caráter educativo.", "Conversão em advertência por escrito, facultativa, apenas para infrações leves e sem reincidência em 12 meses.", "Advertência por escrito, obrigatória, apenas para infrações médias com reincidência em 12 meses."],
         correctIndex: 1,
@@ -3168,6 +3172,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "nova_prioridade_passagem_emergencia_alta_17",
         category: "direcao-defensiva",
+        group: "veiculo-emergencia-direita",
         statement: "Condutor na faixa da esquerda vê ambulância atrás com sirene e luz vermelha ligadas. Qual procedimento adotar?",
         options: ["Quem está à esquerda vai para a direita e para se preciso; os demais liberam a faixa da esquerda.", "Todos devem acelerar de imediato para liberar o cruzamento mais próximo.", "Todos devem ir para o acostamento da esquerda e parar com pisca-alerta ligado.", "Sinalizar com a seta e manter a posição, pois a sinalização antecipada transfere a preferência ao veículo que a aciona primeiro."],
         correctIndex: 0,
@@ -3199,6 +3204,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "nova_primeiros_socorros_colar_cervical_alta_19",
         category: "primeiros-socorros",
+        group: "colar-cervical",
         statement: "Uma vítima de batida traseira tem suspeita de trauma na coluna cervical. Qual equipamento estabiliza essa região?",
         options: ["Órtese lombar com alças de tração, usada para imobilizar as costas sobre a maca.", "Colar cervical ortopédico para imobilizar o pescoço.", "Torniquete aplicado ao redor do pescoço para conter sangramento e estabilizar a região.", "Bandagem triangular ajustada sob o queixo e sobre a cabeça, sem conter a nuca."],
         correctIndex: 1,
@@ -3214,6 +3220,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "nova_deveres_condutor_passagem_ferrea_alta_24",
         category: "legislacao",
+        group: "parar-antes-linha-ferrea",
         statement: "Sobre os deveres do condutor ao cruzar uma linha férrea e ao usar o acostamento, qual alternativa está juridicamente correta?",
         options: ["Todo veículo pode retornar em qualquer ponto urbano, desde que não haja pedestre atravessando a via.", "Carro de passeio pode circular pelo acostamento sempre que houver congestionamento na pista principal.", "O condutor deve parar antes de cruzar linha férrea ou entrar em via preferencial onde houver sinalização.", "O condutor deve preferir pedestres apenas quando estiverem sobre a faixa de segurança."],
         correctIndex: 2,
@@ -3244,6 +3251,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "nova_primeiros_socorros_epistaxe_alta_26",
         category: "primeiros-socorros",
+        group: "sangramento-nariz-epistaxe",
         statement: "Uma vítima consciente apresenta sangramento nasal intenso, sem sinais de fratura craniana grave. Qual conduta inicial é adequada?",
         options: ["Manter a cabeça levemente elevada, comprimir as narinas por minutos e aplicar compressa fria no nariz.", "Inclinar a cabeça totalmente para trás para o sangue retornar à garganta e não sujar a roupa da vítima.", "Manter a vítima deitada com as pernas elevadas e agasalhar, como no estado de choque.", "Colocar a vítima em posição de segurança lateral, com a cabeça voltada para o lado."],
         correctIndex: 0,
@@ -3275,6 +3283,7 @@ const QUESTIONS_A: Question[] = [
         id: "nova_distancia_frenagem_conceito_alta_27",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "direcao-defensiva",
+        group: "distancia-frenagem-conceito",
         statement: "Na física da direção defensiva, como se chama a distância do acionamento do freio até a parada total do veículo?",
         options: ["Distância de reação.", "Distância de seguimento.", "Distância de frenagem.", "Distância de parada total."],
         correctIndex: 2,
@@ -3401,6 +3410,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_sangramento_nariz",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "primeiros-socorros",
+        group: "sangramento-nariz-epistaxe",
         statement: "Se há sangramento no nariz, deixe a cabeça da vítima mais alta que o nível do coração da vítima e:",
         options: ["Comprima as narinas e coloque compressas de gelo sobre o nariz, a nuca e a testa, com a cabeça elevada.", "Deixe o sangue sair à vontade e não interfira, apenas aguardando o sangramento cessar sozinho.", "Tampe as narinas com saco plástico e mantenha a vítima deitada de costas, com a cabeça baixa.", "Levante a vítima imediatamente e ofereça água para ajudar na circulação e na coagulação do sangue."],
         correctIndex: 0,
@@ -3443,6 +3453,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_mg_distancia_frenagem",
         category: "direcao-defensiva",
+        group: "distancia-frenagem-conceito",
         statement: "A distância e o tempo que o veículo percorre desde o momento em que o condutor pisa no freio até a parada chama-se distância e tempo de:",
         options: ["Seguimento.", "Parada.", "Frenagem.", "Reação."],
         correctIndex: 2,
@@ -3527,6 +3538,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_parar_linha_ferrea",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "legislacao",
+        group: "parar-antes-linha-ferrea",
         statement: "Sobre retorno, circulação pelo acostamento, preferência e transposição de linha férrea, assinale a conduta correta:",
         options: ["Todo veículo poderá retornar em qualquer local, nas vias urbanas, desde que facilite o trânsito para os outros veículos.", "A circulação pelo acostamento das rodovias é permitida em situações de congestionamento.", "Todo condutor deve dar preferência aos pedestres apenas quando estes se encontram sobre faixa de segurança.", "É dever do condutor parar o seu veículo antes de transpor linha férrea ou entrar em via com preferência de passagem."],
         correctIndex: 3,
@@ -3555,6 +3567,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_prioridade_direita",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "prioridade",
+        group: "veiculo-emergencia-direita",
         statement: "Ao se deparar com um veículo de emergência em serviço de urgência, com sirene e luzes ligadas, o condutor deve proceder da seguinte maneira:",
         options: ["Reduzir a velocidade e manter-se na faixa, aguardando o veículo prioritário ultrapassar pela esquerda.", "Dirigir-se para a direita, desobstruindo a via.", "Seguir o veículo que tem prioridade, mantendo-se atrás dele até o fim do trecho sinalizado.", "Deslocar-se para a esquerda, liberando a faixa da direita para o veículo prioritário."],
         correctIndex: 1,
@@ -3614,6 +3627,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_mg_advertencia_escrito",
         category: "infracoes",
+        group: "advertencia-escrito",
         statement: "Qual penalidade tem caráter educativo e é aplicada quando a infração é leve ou média e o condutor não cometeu outra infração nos últimos 12 meses?",
         options: ["Multa.", "Suspensão do direito de dirigir.", "Advertência por escrito.", "Cassação da CNH."],
         correctIndex: 2,
@@ -3659,6 +3673,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_validade_cnh",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "legislacao",
+        group: "validade-cnh",
         statement: "Na renovação da CNH, a cada quanto tempo o condutor deve se submeter ao exame de aptidão física e mental?",
         options: ["A cada 5 anos, com idade inferior a 50 anos, e a cada 3 anos a partir dos 70 anos de idade.", "A cada 3 anos a partir de 40 anos de idade, e a cada 5 anos para os condutores mais jovens.", "A cada 5 anos com idade igual ou superior a 50 anos e inferior a 70 anos.", "A cada 5 anos até completar 70 anos de idade, sem redução do prazo depois dessa idade."],
         correctIndex: 2,
@@ -4492,6 +4507,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "ma_n1_002",
         category: "meio-ambiente",
+        group: "art172-objeto-janela",
         statement: "Condutor arremessa resíduos pela janela com o veículo em movimento em via pública. Qual é a natureza dessa infração?",
         options: ["Infração leve, punida apenas com advertência escrita, sem pontos na CNH do condutor autuado.", "Infração gravíssima, com multa multiplicada e suspensão da CNH do condutor responsável pelo ato praticado.", "Infração grave, com multa e cassação da permissão para dirigir do condutor, além de recolhimento do veículo.", "Infração média, com multa e 4 pontos, de responsabilidade do condutor do veículo."],
         correctIndex: 3,
@@ -4573,6 +4589,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "ma_n2_002",
         category: "meio-ambiente",
+        group: "art172-objeto-janela",
         statement: "Passageiro arremessa lata pela janela com o veículo em movimento em rodovia. Como essa conduta é enquadrada e de quem é a responsabilidade?",
         options: ["Infração leve, de responsabilidade exclusiva do passageiro que lançou o objeto.","Infração gravíssima, com multa multiplicada e suspensão do direito de dirigir.","Infração grave, com 5 pontos e retenção do veículo até a regularização.","Infração média, com multa e 4 pontos, de responsabilidade do condutor do veículo."],
         correctIndex: 3,
@@ -4637,6 +4654,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "pr_n1_002",
         category: "prioridade",
+        group: "preferencia-ladeira-estreita",
         statement: "Em uma ladeira estreita, sem espaço para dois veículos cruzarem, um veículo sobe e outro desce. Qual deles tem preferência?",
         options: ["O veículo que desce, se houver local seguro para o outro recuar.", "O veículo de maior porte, independentemente do sentido em que trafega.", "O veículo que chegar primeiro ao trecho, após sinalizar a intenção.", "O veículo que sobe; o que desce deve recuar até um local seguro."],
         correctIndex: 3,
@@ -4687,6 +4705,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "pr_n2_002",
         category: "prioridade",
+        group: "preferencia-ladeira-estreita",
         statement: "Dois caminhões se encontram em um trecho estreito de ladeira, sem área de escape. Qual deles tem preferência de passagem?",
         options: ["O veículo que desce, se houver local seguro para o outro recuar.", "O veículo de maior porte, independentemente do sentido em que trafega.", "O veículo que chegar primeiro ao trecho, após sinalizar a intenção.", "O veículo que sobe; o que desce deve recuar até um local seguro."],
         correctIndex: 3,
@@ -5458,6 +5477,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_q29_n1",
         category: "direcao-defensiva",
+        group: "fumaca-visibilidade",
         statement: "Fumaça de queimadas às margens reduz muito a visibilidade na rodovia. Diante disso, qual a conduta defensiva correta do condutor?",
         options: ["Reduzir a velocidade e manter acesa a luz baixa do farol.","Manter a velocidade nominal e circular apenas com as lanternas acesas, aproveitando a luz difusa da fumaça.","Imobilizar o veículo no bordo da pista e acionar o pisca-alerta.","Manter a velocidade e utilizar a luz alta do farol no trecho."],
         correctIndex: 0,
@@ -5488,6 +5508,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_q29_n2",
         category: "direcao-defensiva",
+        group: "fumaca-visibilidade",
         statement: "Fumaça de queimada próximo à via reduz muito a visibilidade em rodovia de pista simples. Qual o procedimento correto do condutor?",
         options: ["Reduzir a velocidade e manter acesa a luz baixa do farol.","Manter a velocidade nominal e circular apenas com as lanternas acesas, aproveitando a luz difusa da fumaça.","Imobilizar o veículo no bordo da pista e acionar o pisca-alerta.","Manter a velocidade nominal e acionar a luz alta do farol."],
         correctIndex: 0,
@@ -6640,6 +6661,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "ext_colar_cervical_04",
         category: "primeiros-socorros",
+        group: "colar-cervical",
         statement: "Diante de motociclista com suspeita de lesão na coluna e dor intensa no pescoço, o dispositivo obrigatório para imobilizar a cervical é:",
         options: ["Garrote aplicado ao redor do pescoço para conter o sangramento e estabilizar a cervical.", "Colar cervical rígido ou semirrígido, mantendo o pescoço em posição neutra até a remoção especializada.", "Tala rígida de madeira fixada ao pescoço com esparadrapo, mantendo o pescoço em flexão anterior suave.", "Bandagem triangular bem ajustada ao redor do pescoço, permitindo movimentos laterais limitados."],
         correctIndex: 1,
@@ -7797,6 +7819,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "yt_legtransito_aula001_agente_ga05_01",
         category: "legislacao",
+        group: "gestos-agente",
         statement: "O agente de trânsito aponta a luz da lanterna para um veículo. O que essa ordem (código GA05) significa?",
         options: ["Ordem de atenção.", "Ordem de seguir para os veículos aos quais a luz é dirigida.", "Ordem de parada para os veículos aos quais a luz é dirigida.", "Ordem de diminuição de velocidade."],
         correctIndex: 2,
@@ -7955,6 +7978,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "yt_legtransito_aula134_ultrapassar_01",
         category: "legislacao",
+        group: "ultrapassagem-locais-proibidos",
         statement: "Em quais locais é proibido ultrapassar?",
         options: ["Sobre pontes, viadutos ou dentro de túneis, sem sinalização permitindo.", "Sobre a faixa de pedestres e em cruzamentos com linha férrea.", "Em curvas, aclives ou declives sem visibilidade, em vias de duplo sentido.", "Todas as alternativas estão corretas."],
         correctIndex: 3,
@@ -8034,6 +8058,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "yt_legtransito_aula108_ultrapassar_curva_01",
         category: "legislacao",
+        group: "ultrapassar-curva-visibilidade",
         statement: "Por que é proibido ultrapassar em curvas?",
         options: ["Porque a visibilidade é reduzida e não há campo de visão suficiente para a manobra.", "Porque o veículo perde aderência nas curvas.", "Porque há radar no local.", "Porque a pista fica mais estreita nas curvas."],
         correctIndex: 0,
@@ -8361,6 +8386,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "yt_legtransito_aula007_placa_r38_01",
         category: "placas",
+        group: "placa-r38-objetivo",
         statement: "Qual é o principal objetivo da restrição indicada pela placa R-38?",
         options: ["Proibir o trânsito de ônibus.", "Aumentar a segurança e preservar o fluxo adequado de veículos leves.", "Induzir o uso de veículos particulares.", "Reduzir o número de ônibus em circulação na cidade."],
         correctIndex: 1,
@@ -9521,6 +9547,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "yt_legtransito_aula020_placa_r7_curva_01",
         category: "placas",
+        group: "ultrapassar-curva-visibilidade",
         statement: "Carlos dirige à noite e vê a placa R-7 antes de uma curva acentuada. Por que essa proibição existe?",
         options: ["Porque a visibilidade é reduzida e não há campo de visão suficiente para a manobra.", "Porque a curva é mais fechada que as outras.", "Porque tem radar.", "Porque não há acostamento na curva."],
         correctIndex: 0,
@@ -10484,6 +10511,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_41",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "infracoes",
+        group: "advertencia-escrito",
         statement: "Qual penalidade possui caráter educativo e deve ser aplicada sempre que a infração for de natureza leve ou média, não tendo o condutor cometido nenhuma outra infração nos últimos 12 meses?",
         options: ["Multa.", "Suspensão do direito de dirigir.", "Advertência por escrito.", "Cassação da CNH."],
         correctIndex: 2,
@@ -10498,6 +10526,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_42",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "legislacao",
+        group: "validade-cnh",
         statement: "Na renovação da CNH, o condutor de veículo automotor deverá ser submetido ao exame de aptidão física e mental nos seguintes períodos:",
         options: ["A cada 5 anos, com idade inferior a 50 anos.", "A cada 3 anos a partir de 40 anos de idade.", "A cada 5 anos com idade igual ou superior a 50 anos e inferior a 70 anos.", "A cada 5 anos até completar 70 anos de idade."],
         correctIndex: 2,
@@ -10512,6 +10541,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_44",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "legislacao",
+        group: "via-local-30",
         statement: "Onde não houver sinalização regulamentadora, a velocidade máxima nas vias locais será de:",
         options: ["30 km/h.", "20 km/h.", "50 km/h.", "40 km/h."],
         correctIndex: 0,
@@ -10526,6 +10556,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_45",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "legislacao",
+        group: "parar-antes-linha-ferrea",
         statement: "Assinale a alternativa correta:",
         options: ["Todo veículo poderá retornar em qualquer local, nas vias urbanas, desde que facilite o trânsito para os outros veículos.", "A circulação pelo acostamento das rodovias é permitida em situações de congestionamento.", "todo condutor deve dar preferência aos pedestres apenas quando estes se encontram sobre faixa de segurança.", "É dever do condutor parar o seu veículo antes de transpor linha férrea ou entrar em via com preferência de passagem."],
         correctIndex: 3,
@@ -10540,6 +10571,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_50",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "placas",
+        group: "placa-a14-semaforo",
         statement: "A placa A-14 adverte que você vai encontrar:",
         options: ["Um estreitamento de pista.", "Um canteiro de obras à frente.", "Um cruzamento.", "Um semáforo à frente."],
         correctIndex: 3,
@@ -10555,6 +10587,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_55",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "placas",
+        group: "placa-r28",
         statement: "Diante da placa R-28 você entende que:",
         options: ["É proibido realizar a operação de ultrapassagem no trecho regulamentado.", "Os ônibus e caminhões devem usar, obrigatoriamente, a faixa da direita.", "É permitido o tráfego nos dois sentidos.", "É proibido mudar de faixa e rolamento."],
         correctIndex: 2,
@@ -10571,6 +10604,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_57",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "direcao-defensiva",
+        group: "distancia-frenagem-conceito",
         statement: "A distância e o tempo que o veículo percorre desde o momento em que o condutor pisa no freio até a parada, chama-se de distância e tempo de:",
         options: ["Seguimento", "Parada", "Frenagem", "Reação"],
         correctIndex: 2,
@@ -10585,6 +10619,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_58",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "direcao-defensiva",
+        group: "alcool-reflexos",
         statement: "O uso abusivo de álcool e drogas pelo condutor causa efeitos comprometendo a sua capacidade de auto-avaliação e:",
         options: ["O aumento da capacidade de concentração no trânsito.", "A melhora da visão periférica e da audição.", "O aumento da atenção aos detalhes da via.", "O retardamento dos reflexos"],
         correctIndex: 3,
@@ -10599,6 +10634,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_59",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "prioridade",
+        group: "veiculo-emergencia-direita",
         statement: "Existem veículos que tem prioridade de passagem. Ao se deparar com um deles o condutor deve proceder da seguinte maneira:",
         options: ["Aumentar a velocidade para sair da frente do veículo com prioridade.", "Dirigir-se para a direita, desobstruindo a via.", "Seguir o veículo que tem prioridade.", "Buzinar para avisar o veículo com prioridade que ele deve esperar."],
         correctIndex: 1,
@@ -10613,6 +10649,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_63",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "primeiros-socorros",
+        group: "sangramento-nariz-epistaxe",
         statement: "Se há sangramento no nariz, deixe a cabeça de vitima mais alta que o nível do coração e:",
         options: ["Comprima as narinas e coloque compressas de gelo sobre o nariz, nuca e testa.", "Deixe o sangue sair a vontade.", "Tampe as narinas com algodão, empurrando para dentro do nariz.", "Deite a vítima de costas, com a cabeça baixa, para o sangue escorrer."],
         correctIndex: 0,
@@ -10627,6 +10664,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_64",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "primeiros-socorros",
+        group: "colar-cervical",
         statement: "O aparelho usado para imobilizar o pescoço, quando há suspeita de fratura na coluna, é:",
         options: ["Garrote", "Colar cervical", "Torniquete", "Bandagem"],
         correctIndex: 1,
@@ -10641,6 +10679,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_estados_site_68",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "mecanica",
+        group: "painel-instrumentos",
         statement: "Assinale a alternativa correta:",
         options: ["Termômetro: indica a pressão do óleo do motor.", "Voltímetro: indica o número de voltas das rodas.", "Manômetro: indica o nível de água do radiador.", "Amperímetro: indica a carga de dínamo e a descarga de bateria."],
         correctIndex: 3,
@@ -12449,6 +12488,7 @@ const QUESTIONS_B: Question[] = [
         id: "placa_ind_a14",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "placas",
+        group: "placa-a14-semaforo",
         statement: "A placa A-14, em losango amarelo com símbolo preto, adverte sobre:",
         options: ["Um estreitamento de pista.", "Um canteiro de obras à frente.", "Um cruzamento.", "Um semáforo à frente."],
         correctIndex: 3,
@@ -14057,6 +14097,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "ultrapass_proibicao_continua_03",
         category: "direcao-defensiva",
+        group: "ultrapassagem-locais-proibidos",
         statement: "Entre as situações a seguir, a ultrapassagem é proibida:",
         options: ["O da frente está abaixo do limite de velocidade da via.", "O da frente sinaliza que vai reduzir para ceder passagem.", "Na mão dupla há linha amarela contínua separando os sentidos.", "O da frente é maior e vai devagar na faixa da direita."],
         correctIndex: 2,
@@ -14209,6 +14250,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "go_prova_01",
         category: "direcao-defensiva",
+        group: "sono-descanso",
         statement: "O condutor percebe sono e cansaço no volante. Qual é a medida segura?",
         options: ["Reduzir a velocidade e seguir, se faltar pouco para o destino.", "Abrir os vidros e aumentar o volume do rádio para se manter acordado.", "Parar em local seguro e descansar antes de continuar.", "Abrir o ar-condicionado no máximo e seguir em marcha reduzida."],
         correctIndex: 2,
@@ -15599,6 +15641,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "ia_normas_040",
         category: "prioridade",
+        group: "veiculo-emergencia-direita",
         statement: "Ao perceberem a proximidade de veículo de urgência com prioridade, os demais condutores deverão deslocar-se para:",
         options: ["A esquerda, deixando livre a passagem pela direita.", "A direita, deixando livre a passagem pela esquerda.", "O eixo da pista, com o pisca-alerta ligado.", "O acostamento, sem reduzir a velocidade."],
         correctIndex: 1,
@@ -16832,7 +16875,6 @@ const QUESTIONS_B: Question[] = [
         explanation: "Correta letra B: bora entender — 36 em via de 30 é exatos 20% de excesso, e a lei diz até 20%, que inclui o 20% cheio (art. 218, I do CTB). O erro é achar que no número exato já pula para a faixa de cima. O cálculo do excesso compara a velocidade com o limite da via, e o resultado em porcentagem define a infração.",
         commonMistake: "Achar que 20% exato já é grave — até 20% inclui o valor cheio.",
         tip: "Até 20% fecha na média — inclusive o 20% exato.",
-        group: "via-local-30",
         incidence: "altissima",
         trap: true,
         difficulty: 3,
@@ -17165,7 +17207,6 @@ const QUESTIONS_B: Question[] = [
         correctIndex: 1,
         explanation: "Correta letra B: bora entender — a mínima é metade da máxima: 30 ÷ 2 = 15 km/h (art. 60 do CTB). Não é chute nem número fixo — é a metade do limite daquela via. As vias locais urbanas têm velocidade máxima baixa para proteger moradores e pedestres, e a mínima garante fluidez.",
         commonMistake: "Confundir com a mínima da coletora, que é 20.",
-        group: "via-local-30",
         incidence: "altissima",
         trap: true,
         difficulty: 2
@@ -17394,6 +17435,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "q_new_52",
         category: "prioridade",
+        group: "veiculo-emergencia-direita",
         statement: "Ao perceber uma ambulância com sirene e luz vermelha intermitente aproximando-se por trás, o condutor deve:",
         options: ["Acelerar e manter a faixa para liberar a via mais rapidamente.", "Parar imediatamente na faixa em que estiver, sem se deslocar.", "Ultrapassar pela direita para abrir espaço à ambulância.", "Deslocar-se à direita para liberar a esquerda e parar se necessário."],
         correctIndex: 3,
@@ -17456,6 +17498,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "q_new_57",
         category: "direcao-defensiva",
+        group: "parar-antes-linha-ferrea",
         statement: "Ao aproximar-se de passagem de nível sem barreira, o condutor deve:",
         options: ["Reduzir a velocidade, olhar os dois lados e atravessar sem parar.", "Parar antes da linha férrea e cruzar somente quando houver segurança.", "Reduzir a velocidade e atravessar, parando apenas se houver trem à vista.", "Parar após a linha férrea, para verificar os dois lados antes de cruzar."],
         correctIndex: 1,
@@ -17916,6 +17959,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l06_02",
         category: "legislacao",
+        group: "validade-cnh",
         statement: "Na renovação da CNH, o condutor com idade igual ou superior a 50 anos e inferior a 70 anos será submetido ao exame de aptidão física e mental com periodicidade máxima de:",
         options: ["3 (três) anos.", "5 (cinco) anos.", "10 (dez) anos.", "2 (dois) anos."],
         correctIndex: 1,
@@ -19349,6 +19393,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "sh_placas_22",
         category: "placas",
+        group: "placa-r38-objetivo",
         statement: "A prefeitura colocou uma placa que proíbe o trânsito de ônibus em uma via residencial. Qual é o objetivo principal dessa restrição?",
         options: ["Restringir o trânsito de veículos em geral", "Aumentar a segurança e preservar o fluxo adequado de veículos leves", "Proibir todos os tipos de transporte público", "Impedir a circulação de caminhões de carga"],
         image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-onibus-R-38.png",
@@ -19537,6 +19582,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "sh_placas_35",
         category: "legislacao",
+        group: "termo-ciclofaixa",
         statement: "Qual é a diferença entre ciclovia e ciclofaixa?",
         options: ["Ciclovia é para pedestres e ciclofaixa é para veículos", "Não há diferença entre elas", "A ciclovia é separada fisicamente da via e a ciclofaixa é demarcada por pintura", "A ciclovia é apenas para veículos motorizados"],
         correctIndex: 2,
@@ -19922,6 +19968,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_03",
         category: "direcao-defensiva",
+        group: "distancia-seguranca",
         statement: "Qual é a distância de segurança correta no trânsito?",
         options: ["Lateral de 1 metro e frontal de 1 segundo.", "Lateral de 1,5 metro e frontal de 2 segundos.", "Lateral de 2 metros e frontal de 3 segundos.", "Lateral de 0,5 metro e frontal de 5 segundos."],
         correctIndex: 1,
@@ -20025,6 +20072,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_18",
         category: "legislacao",
+        group: "termo-bordo",
         statement: "O que é o bordo da pista?",
         options: ["O centro da pista, onde fica a linha divisória.", "A borda, a margem lateral da pista de rolamento.", "A faixa exclusiva para ônibus.", "O acostamento da rodovia."],
         correctIndex: 1,
@@ -20154,6 +20202,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_29",
         category: "legislacao",
+        group: "ultrapassagem-locais-proibidos",
         statement: "Em qual dos locais abaixo é proibido ultrapassar?",
         options: ["Em uma reta com visibilidade total e faixa tracejada.", "Em pontes, viadutos e nas travessias de pedestres.", "Em uma via de mão única com duas faixas no mesmo sentido.", "Em um trecho com faixa tracejada e sem veículos no sentido contrário."],
         correctIndex: 1,
@@ -20247,6 +20296,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_36",
         category: "legislacao",
+        group: "ultrapassagem-direita-excecao",
         statement: "Quando é permitido ultrapassar pela direita?",
         options: ["Sempre que a faixa da esquerda estiver livre.", "Nunca, ultrapassar pela direita é sempre proibido.", "Somente quando o veículo à frente sinalizar que vai virar à esquerda.", "Somente em rodovias de pista dupla."],
         correctIndex: 2,
@@ -20327,6 +20377,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_42",
         category: "legislacao",
+        group: "velocidade-sem-sinalizacao",
         statement: "Em uma rodovia de pista dupla, sem sinalização diferente, a velocidade máxima para automóveis é:",
         options: ["80 km/h.", "90 km/h.", "100 km/h.", "110 km/h."],
         correctIndex: 3,
@@ -20503,6 +20554,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_56",
         category: "direcao-defensiva",
+        group: "sono-descanso",
         statement: "O condutor está com muito sono dirigindo. O que ele deve fazer?",
         options: ["Continuar dirigindo e abrir a janela.", "Tomar café e continuar, sem parar.", "Parar em local seguro e descansar antes de continuar.", "Aumentar a velocidade para chegar logo."],
         correctIndex: 2,
@@ -21200,6 +21252,8 @@ export function getRandomizedQuestions(count: number, opts?: {
     questionsList?: Question[];
     /** Chaves de enunciado (chaveSorteio) já sorteadas noutra chamada — o fill não as repete. */
     excludeStatements?: string[];
+    /** Groups já usados noutra chamada — o fill não repete o mesmo fato (mesmo group, outro enunciado). */
+    excludeGroups?: string[];
 }): Question[] {
     let pool = opts?.questionsList || getQuestionBank();
     if (opts?.categories?.length) {
@@ -21211,6 +21265,10 @@ export function getRandomizedQuestions(count: number, opts?: {
         // NÃO adiciona perguntas já vistas de volta — evita repetição
         // Se o pool ficaria vazio, mantém o original mas marca que são todas vistas
     }
+    // Trava de fato repetido: duas perguntas do MESMO group (mesmo fato,
+    // outro enunciado) não caem juntas na prova. Vale nos dois caminhos
+    // abaixo e entre chamadas, via opts.excludeGroups.
+    const pickedGroups = new Set<string>(opts?.excludeGroups ?? []);
     // Modo simulado: 3 placas + (count-3) demais categorias
     if (opts?.placasCount && opts.placasCount > 0 && !opts.categories?.length) {
         const placasPool = pool.filter((q) => q.category === "placas");
@@ -21221,10 +21279,13 @@ export function getRandomizedQuestions(count: number, opts?: {
         // cada questão é escolhida (filtrar só no início não bastaria, pois
         // duas com o mesmo enunciado poderiam cair juntas no mesmo corte).
         // Chaves vindas de outro sorteio (fill): já começam bloqueadas.
+        // O mesmo vale para o group: o fato não se repete nem entre placas
+        // e demais categorias, nem entre chamadas (excludeGroups).
         const pickedKeys = new Set<string>(opts?.excludeStatements ?? []);
         const pickWeighted = (arr: Question[], n: number): Question[] => {
             const scored = arr
                 .filter((q) => !pickedKeys.has(chaveSorteio(q)))
+                .filter((q) => !q.group || !pickedGroups.has(q.group))
                 .map((q) => ({
                     q,
                     s: Math.random() *
@@ -21239,7 +21300,9 @@ export function getRandomizedQuestions(count: number, opts?: {
                 if (picked.length >= n) break;
                 const key = chaveSorteio(q);
                 if (pickedKeys.has(key)) continue;
+                if (q.group && pickedGroups.has(q.group)) continue;
                 pickedKeys.add(key);
+                if (q.group) pickedGroups.add(q.group);
                 picked.push(q);
             }
             return picked;
@@ -21267,13 +21330,17 @@ export function getRandomizedQuestions(count: number, opts?: {
         .map((x) => x.q);
     // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
     // Chaves vindas de outro sorteio (fill): já começam bloqueadas.
+    // O mesmo vale para o group: o fato não se repete na prova, nem entre
+    // chamadas (excludeGroups).
     const picked: Question[] = [];
     const pickedKeys = new Set<string>(opts?.excludeStatements ?? []);
     for (const q of weighted) {
         if (picked.length >= Math.min(count, weighted.length)) break;
         const key = chaveSorteio(q);
         if (pickedKeys.has(key)) continue;
+        if (q.group && pickedGroups.has(q.group)) continue;
         pickedKeys.add(key);
+        if (q.group) pickedGroups.add(q.group);
         picked.push(q);
     }
     return picked.map(shuffleOptions);
@@ -21586,6 +21653,8 @@ export interface OfficialSimuladoOptions {
     detranMax?: number;
     /** Chaves de enunciado (chaveSorteio) já sorteadas noutra chamada — não voltam. */
     excludeStatements?: string[];
+    /** Groups já usados noutra chamada — o fato não se repete. */
+    excludeGroups?: string[];
 }
 
 // Legado: sorteio com a distribuição aproximada ANTIGA por eixo
@@ -21776,7 +21845,7 @@ export function getEspelhoSimuladoQuestions(opts?: OfficialSimuladoOptions): Que
     };
 
     const used = new Set<string>();
-    const usedGroups = new Set<string>();
+    const usedGroups = new Set<string>(opts?.excludeGroups ?? []);
     // Trava de repetida: mesmo enunciado (outro id) não entra 2x na prova.
     const usedStatements = new Set<string>(opts?.excludeStatements ?? []);
     const perBand = new Map<number, number>();
@@ -21893,13 +21962,14 @@ export const ESTADO_NOME: Record<EstadoUF, string> = {
     RN: "Rio Grande do Norte", RS: "Rio Grande do Sul", RO: "Rondônia", RR: "Roraima",
     SC: "Santa Catarina", SP: "São Paulo", SE: "Sergipe", TO: "Tocantins",
 };
-export function getStateSimuladoQuestions(uf: string, opts?: { exclude?: string[]; excludeStatements?: string[] }): Question[] {
+export function getStateSimuladoQuestions(uf: string, opts?: { exclude?: string[]; excludeStatements?: string[]; excludeGroups?: string[] }): Question[] {
     const pool = getQuestionBank().filter((q) => q.states?.includes(uf));
     if (!pool.length) return [];
     return getRandomizedQuestions(OFFICIAL_EXAM_TOTAL, {
         questionsList: pool,
         exclude: opts?.exclude,
         excludeStatements: opts?.excludeStatements,
+        excludeGroups: opts?.excludeGroups,
     });
 }
 
