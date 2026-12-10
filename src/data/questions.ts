@@ -19108,7 +19108,7 @@ const QUESTIONS_B: Question[] = [
         category: "direcao-defensiva",
         statement: "Júlia conduz um ônibus e encontra a placa abaixo próxima a uma rotatória. Qual é o comportamento correto?",
         options: ["Fazer o retorno antes da rotatória", "Encostar o ônibus e aguardar liberação", "Parar o ônibus e aguardar liberação", "Seguir em frente e utilizar a rotatória"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-retornar-a-esquerda-R-5a.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-retornar-a-esquerda-R-5a.png",
         correctIndex: 3,
         explanation: "Correta letra D: a R-5a proíbe o retorno; o ônibus deve seguir em frente e utilizar a rotatória.",
         legalBase: "Anexo II do CTB — R-5a",
@@ -19123,7 +19123,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe o trânsito de caminhões?",
         options: ["R-9", "R-10", "R-38", "R-39"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-caminhoes-R-9.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-veiculos-automotores-R-10.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-onibus-R-38.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-circulacao-exclusiva-de-caminhao-R-39.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-caminhoes-R-9.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-veiculos-automotores-R-10.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-onibus-R-38.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-circulacao-exclusiva-de-caminhao-R-39.png"],
         correctIndex: 0,
         explanation: "Correta letra A: a R-9 proíbe o trânsito de caminhões. A R-39 é o oposto: circulação exclusiva de caminhão.",
         legalBase: "Anexo II do CTB — R-9",
@@ -19151,7 +19151,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Você está em uma rua residencial e percebe a placa abaixo. O que ela significa?",
         options: ["O trânsito está proibido", "Reduzir a velocidade e redobrar a atenção, pois há crianças por perto", "A via é de uso exclusivo de pedestres", "A velocidade máxima é de 40 km/h"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-area-escolar-A-33a.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-area-escolar-A-33a.png",
         correctIndex: 1,
         explanation: "Correta letra B: a A-33a indica área escolar — reduza a velocidade e redobre a atenção, pois há crianças por perto.",
         legalBase: "Anexo II do CTB — A-33a",
@@ -19166,7 +19166,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Um motociclista pode trafegar em uma via com essa placa?",
         options: ["Sim, a placa só vale para automóveis", "Não, mas é uma infração leve", "Não, pois as motocicletas também são veículos automotores", "Sim, desde que não ultrapasse os 40 km/h"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-veiculos-automotores-R-10.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-veiculos-automotores-R-10.png",
         correctIndex: 2,
         explanation: "Correta letra C: a R-10 proíbe o trânsito de veículos automotores — e a motocicleta é um veículo automotor.",
         legalBase: "Anexo II do CTB — R-10",
@@ -19181,7 +19181,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe o motorista de fazer conversão à direita?",
         options: ["R-4a", "R-4b", "R-5a", "R-25b"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-virar-a-esquerda-R-4a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-virar-a-direita-R-4b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-retornar-a-esquerda-R-5a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-vire-a-direita-R-25b.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-virar-a-esquerda-R-4a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-virar-a-direita-R-4b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-retornar-a-esquerda-R-5a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-vire-a-direita-R-25b.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-4b proíbe virar à direita. A R-4a proíbe virar à esquerda.",
         legalBase: "Anexo II do CTB — R-4b",
@@ -19196,7 +19196,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe a manobra de retorno à esquerda?",
         options: ["R-4a", "R-5a", "R-5b", "R-26"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-virar-a-esquerda-R-4a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-retornar-a-esquerda-R-5a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-retornar-a-direita-R-5b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-siga-em-frente-R-26.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-virar-a-esquerda-R-4a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-retornar-a-esquerda-R-5a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-retornar-a-direita-R-5b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-siga-em-frente-R-26.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-5a proíbe o retorno à esquerda.",
         legalBase: "Anexo II do CTB — R-5a",
@@ -19237,7 +19237,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe a entrada de veículos em determinado sentido de circulação?",
         options: ["R-1", "R-2", "R-3", "R-24a"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-parada-obrigatoria-R-1.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-de-a-preferencia-R-2.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-sentido-proibido-R-3.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-sentido-de-circulacao-da-via-R-24a.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-parada-obrigatoria-R-1.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-de-a-preferencia-R-2.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-sentido-proibido-R-3.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-sentido-de-circulacao-da-via-R-24a.png"],
         correctIndex: 2,
         explanation: "Correta letra C: a R-3 (sentido proibido) veda a entrada de veículos naquele sentido.",
         legalBase: "Anexo II do CTB — R-3",
@@ -19252,7 +19252,7 @@ const QUESTIONS_B: Question[] = [
         category: "direcao-defensiva",
         statement: "Qual é a atitude correta ao visualizar a placa abaixo?",
         options: ["Aumentar a velocidade para passar mais rápido", "Redobrar a atenção e reduzir a velocidade", "Parar imediatamente", "Ultrapassar outro veículo"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-juncoes-sucessivas-contrarias-primeira-a-direita-A-11a.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-juncoes-sucessivas-contrarias-primeira-a-direita-A-11a.png",
         correctIndex: 1,
         explanation: "Correta letra B: junções sucessivas contrárias à frente — redobre a atenção e reduza a velocidade.",
         legalBase: "Anexo II do CTB — A-11",
@@ -19308,7 +19308,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe o trânsito de bicicletas?",
         options: ["R-11", "R-12", "R-34", "R-37"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-veiculos-de-tracao-animal-R-11.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-bicicletas-R-12.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-circulacao-exclusiva-de-bicicletas-R-34.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-motocicletas-motonetas-e-ciclomotores-R-37.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-veiculos-de-tracao-animal-R-11.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-bicicletas-R-12.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-circulacao-exclusiva-de-bicicletas-R-34.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-motocicletas-motonetas-e-ciclomotores-R-37.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-12 proíbe o trânsito de bicicletas.",
         legalBase: "Anexo II do CTB — R-12",
@@ -19337,7 +19337,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe tanto parar quanto estacionar?",
         options: ["R-6a", "R-6b", "R-6c", "R-20"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-estacionar-R-6a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-estacionamento-regulamentado-R-6b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-parar-e-estacionar-R-6c.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-acionar-buzina-ou-sinal-sonoro-R-20.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-estacionar-R-6a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-estacionamento-regulamentado-R-6b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-parar-e-estacionar-R-6c.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-acionar-buzina-ou-sinal-sonoro-R-20.png"],
         correctIndex: 2,
         explanation: "Correta letra C: a R-6c proíbe parar e estacionar.",
         legalBase: "Anexo II do CTB — R-6c",
@@ -19352,7 +19352,7 @@ const QUESTIONS_B: Question[] = [
         category: "direcao-defensiva",
         statement: "Ao ver esta placa, qual deve ser a atitude do motorista?",
         options: ["Aumentar a velocidade para ganhar impulso", "Manter a velocidade atual", "Desligar o motor do veículo", "Reduzir a velocidade e usar o freio motor"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-depressao-A-19.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-depressao-A-19.png",
         correctIndex: 3,
         explanation: "Correta letra D: declive acentuado à frente — reduza a velocidade e use o freio motor.",
         legalBase: "Anexo II do CTB — A-19",
@@ -19380,7 +19380,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe a ultrapassagem de veículos?",
         options: ["R-6a", "R-7", "R-8a", "R-28"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-estacionar-R-6a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-ultrapassar-R-7.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-mudar-de-faixa-de-transito-da-esquerda-para-a-direita-R-8a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-duplo-sentido-de-circulacao-R-28.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-estacionar-R-6a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-ultrapassar-R-7.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-mudar-de-faixa-de-transito-da-esquerda-para-a-direita-R-8a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-duplo-sentido-de-circulacao-R-28.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-7 proíbe a ultrapassagem.",
         legalBase: "Anexo II do CTB — R-7",
@@ -19396,7 +19396,7 @@ const QUESTIONS_B: Question[] = [
         group: "placa-r38-objetivo",
         statement: "A prefeitura colocou uma placa que proíbe o trânsito de ônibus em uma via residencial. Qual é o objetivo principal dessa restrição?",
         options: ["Restringir o trânsito de veículos em geral", "Aumentar a segurança e preservar o fluxo adequado de veículos leves", "Proibir todos os tipos de transporte público", "Impedir a circulação de caminhões de carga"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-onibus-R-38.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-onibus-R-38.png",
         correctIndex: 1,
         explanation: "Correta letra B: a R-38 restringe o trânsito de ônibus para aumentar a segurança e preservar o fluxo de veículos leves.",
         legalBase: "Anexo II do CTB — R-38",
@@ -19425,7 +19425,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe o estacionamento?",
         options: ["R-6a", "R-6b", "R-6c", "R-10"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-estacionar-R-6a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-estacionamento-regulamentado-R-6b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-parar-e-estacionar-R-6c.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-veiculos-automotores-R-10.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-estacionar-R-6a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-estacionamento-regulamentado-R-6b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-parar-e-estacionar-R-6c.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-veiculos-automotores-R-10.png"],
         correctIndex: 0,
         explanation: "Correta letra A: a R-6a proíbe o estacionamento.",
         legalBase: "Anexo II do CTB — R-6a",
@@ -19440,7 +19440,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa indica o peso bruto total máximo permitido para veículos que trafegam em uma via?",
         options: ["R-14", "R-15", "R-16", "R-17"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-carga-maxima-permitida-R-14.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-altura-maxima-permitida-R-15.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-largura-maxima-permitida-R-16.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-peso-maximo-permitido-por-eixo-R-17.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-carga-maxima-permitida-R-14.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-altura-maxima-permitida-R-15.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-largura-maxima-permitida-R-16.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-peso-maximo-permitido-por-eixo-R-17.png"],
         correctIndex: 0,
         explanation: "Correta letra A: a R-14 indica a carga máxima permitida — no caso, 10t.",
         legalBase: "Anexo II do CTB — R-14",
@@ -19468,7 +19468,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "O que essa placa indica aos motoristas?",
         options: ["Um local para estacionamento de tratores", "A presença ou o cruzamento de máquinas agrícolas", "A proibição de tratores", "Um local de venda de máquinas agrícolas"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-transito-de-tratores-ou-maquinaria-agricola-A-31.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-transito-de-tratores-ou-maquinaria-agricola-A-31.png",
         correctIndex: 1,
         explanation: "Correta letra B: a A-31 adverte sobre a presença ou o cruzamento de tratores e máquinas agrícolas.",
         legalBase: "Anexo II do CTB — A-31",
@@ -19496,7 +19496,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "O que essa placa indica?",
         options: ["Início de passagem de nível sem barreira", "Início de uma ponte", "Fim de uma área escolar", "Cruzamento de vias"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-cruz-de-santo-andre-A-41.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-cruz-de-santo-andre-A-41.png",
         correctIndex: 0,
         explanation: "Correta letra A: a Cruz de Santo André (A-41) marca o início de passagem de nível sem barreira.",
         legalBase: "Anexo II do CTB — A-41",
@@ -19524,7 +19524,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe a mudança de faixa ou pista de trânsito da esquerda para a direita?",
         options: ["R-7", "R-8a", "R-8b", "R-24b"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-ultrapassar-R-7.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-mudar-de-faixa-de-transito-da-esquerda-para-a-direita-R-8a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-mudar-de-faixa-de-transito-da-direita-para-a-esquerda-R-8b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-passagem-obrigatoria-R-24b.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-ultrapassar-R-7.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-mudar-de-faixa-de-transito-da-esquerda-para-a-direita-R-8a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-mudar-de-faixa-de-transito-da-direita-para-a-esquerda-R-8b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-passagem-obrigatoria-R-24b.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-8a proíbe mudar de faixa da esquerda para a direita.",
         legalBase: "Anexo II do CTB — R-8a",
@@ -19539,7 +19539,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "A placa indica que:",
         options: ["Pedestres e ciclistas devem compartilhar o mesmo espaço com atenção e respeito mútuo", "Pedestres e ciclistas devem usar faixas separadas", "Pedestres devem andar pela esquerda e ciclistas pela direita", "A via é de uso exclusivo de ciclistas"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-circulacao-compartilhada-de-ciclistas-e-pedestres-R-44.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-circulacao-compartilhada-de-ciclistas-e-pedestres-R-44.png",
         correctIndex: 0,
         explanation: "Correta letra A: a R-36c indica circulação compartilhada — pedestres e ciclistas dividem o espaço com atenção e respeito mútuo.",
         legalBase: "Anexo II do CTB — R-36c",
@@ -19554,7 +19554,7 @@ const QUESTIONS_B: Question[] = [
         category: "infracoes",
         statement: "O que acontece com um motorista que ignora essa placa?",
         options: ["Infração gravíssima", "Infração leve", "Apenas uma advertência", "O motorista não comete infração"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-parada-obrigatoria-a-frente-A-15.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-parada-obrigatoria-a-frente-A-15.png",
         correctIndex: 0,
         explanation: "Correta letra A: a A-15 avisa que há parada obrigatória à frente — ignorar a parada é infração gravíssima (art. 208).",
         legalBase: "Art. 208 do CTB",
@@ -19569,7 +19569,7 @@ const QUESTIONS_B: Question[] = [
         category: "direcao-defensiva",
         statement: "Ao se deparar com esta placa, o motorista deve:",
         options: ["Fazer uma parada total e prosseguir apenas quando for seguro", "Reduzir a velocidade e passar", "Parar somente se houver outros veículos", "Ignorar a placa se estiver com pressa"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-parada-obrigatoria-R-1.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-parada-obrigatoria-R-1.png",
         correctIndex: 0,
         explanation: "Correta letra A: diante da R-1, faça parada total e só prossiga quando for seguro.",
         legalBase: "Anexo II do CTB — R-1",
@@ -19599,7 +19599,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa indica a altura máxima permitida para veículos em uma via?",
         options: ["R-14", "R-15", "R-18", "R-19"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-carga-maxima-permitida-R-14.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-altura-maxima-permitida-R-15.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-comprimento-maximo-permitido-R-18.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-velocidade-maxima-permitida-R-19.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-carga-maxima-permitida-R-14.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-altura-maxima-permitida-R-15.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-comprimento-maximo-permitido-R-18.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-velocidade-maxima-permitida-R-19.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-15 indica a altura máxima permitida — no caso, 4,0m.",
         legalBase: "Anexo II do CTB — R-15",
@@ -19640,7 +19640,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe a conversão à esquerda?",
         options: ["R-4a", "R-4b", "R-5a", "R-25a"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-virar-a-esquerda-R-4a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-virar-a-direita-R-4b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-retornar-a-esquerda-R-5a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-vire-a-esquerda-R-25a.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-virar-a-esquerda-R-4a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-virar-a-direita-R-4b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-retornar-a-esquerda-R-5a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-vire-a-esquerda-R-25a.png"],
         correctIndex: 0,
         explanation: "Correta letra A: a R-4a proíbe a conversão à esquerda.",
         legalBase: "Anexo II do CTB — R-4a",
@@ -19668,7 +19668,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe o uso da buzina?",
         options: ["R-19", "R-20", "R-3", "A-44"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-velocidade-maxima-permitida-R-19.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-acionar-buzina-ou-sinal-sonoro-R-20.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-sentido-proibido-R-3.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-vento-lateral-A-44.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-velocidade-maxima-permitida-R-19.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-acionar-buzina-ou-sinal-sonoro-R-20.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-sentido-proibido-R-3.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-vento-lateral-A-44.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-20 proíbe acionar a buzina ou sinal sonoro.",
         legalBase: "Anexo II do CTB — R-20",
@@ -19709,7 +19709,7 @@ const QUESTIONS_B: Question[] = [
         category: "direcao-defensiva",
         statement: "Qual é o principal erro dos motoristas ao se depararem com essa placa?",
         options: ["Falta de atenção e avanço sem observar o tráfego da via transversal", "Excesso de velocidade", "Uso inadequado da buzina", "Estacionamento irregular"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-bifurcacao-em-quot-t-quot-A-8.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-bifurcacao-em-quot-t-quot-A-8.png",
         correctIndex: 0,
         explanation: "Correta letra A: na interseção em T, o erro mais comum é a falta de atenção e avançar sem observar o tráfego da via transversal.",
         legalBase: "Anexo II do CTB — A-8",
@@ -19724,7 +19724,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "O que a placa indica?",
         options: ["Que o tráfego nos dois sentidos é permitido no mesmo pavimento", "Que a via é de mão única", "Que a ultrapassagem é proibida", "Que a via é de uso exclusivo de pedestres"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-duplo-sentido-de-circulacao-R-28.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-duplo-sentido-de-circulacao-R-28.png",
         correctIndex: 0,
         explanation: "Correta letra A: a R-28 indica duplo sentido de circulação — o tráfego nos dois sentidos é permitido no mesmo pavimento.",
         legalBase: "Anexo II do CTB — R-28",
@@ -19739,7 +19739,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa indica a largura máxima permitida para veículos em uma via?",
         options: ["R-15", "R-16", "R-17", "R-18"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-altura-maxima-permitida-R-15.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-largura-maxima-permitida-R-16.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-peso-maximo-permitido-por-eixo-R-17.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-comprimento-maximo-permitido-R-18.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-altura-maxima-permitida-R-15.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-largura-maxima-permitida-R-16.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-peso-maximo-permitido-por-eixo-R-17.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-comprimento-maximo-permitido-R-18.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-16 indica a largura máxima permitida — no caso, 3,0m.",
         legalBase: "Anexo II do CTB — R-16",
@@ -19754,7 +19754,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "A placa abaixo (R-14, carga máxima 10t) vem com a placa adicional “Exceto veículos de emergência”. Em uma situação de emergência, um veículo de resgate pode passar por essa via?",
         options: ["Não, a restrição se aplica a todos os veículos", "Sim, mas apenas se não houver outros veículos na via", "Sim, a restrição não se aplica a veículos de emergência", "Não, a placa adicional é apenas informativa"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-carga-maxima-permitida-R-14.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-carga-maxima-permitida-R-14.png",
         correctIndex: 2,
         explanation: "Correta letra C: a placa adicional “Exceto veículos de emergência” tira os veículos de resgate da restrição de carga da R-14.",
         legalBase: "Anexo II do CTB — R-14",
@@ -19769,7 +19769,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa indica que o motorista deve manter-se à direita?",
         options: ["R-22", "R-23", "R-25b", "R-27"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-uso-obrigatorio-de-corrente-R-22.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-conserve-se-a-direita-R-23.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-vire-a-direita-R-25b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-onibus-caminhoes-e-veiculos-de-grande-porte-mantenham-se-a-direita-R-27.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-uso-obrigatorio-de-corrente-R-22.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-conserve-se-a-direita-R-23.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-vire-a-direita-R-25b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-onibus-caminhoes-e-veiculos-de-grande-porte-mantenham-se-a-direita-R-27.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-23 manda conservar-se à direita. A R-25b manda virar à direita — não é a mesma coisa.",
         legalBase: "Anexo II do CTB — R-23",
@@ -19797,7 +19797,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "A placa abaixo proíbe o motorista de:",
         options: ["Entrar em uma via preferencial", "Fazer conversão à esquerda", "Parar o veículo", "Fazer conversão à direita"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-virar-a-esquerda-R-4a.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-virar-a-esquerda-R-4a.png",
         correctIndex: 1,
         explanation: "Correta letra B: a R-4a proíbe só a conversão à esquerda — o retorno é proibido pela R-5a.",
         legalBase: "Anexo II do CTB — R-4a",
@@ -19812,7 +19812,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa exige que o motorista pare completamente o veículo antes de prosseguir?",
         options: ["R-1", "R-2", "R-6a", "R-15"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-parada-obrigatoria-R-1.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-de-a-preferencia-R-2.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-estacionar-R-6a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-altura-maxima-permitida-R-15.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-parada-obrigatoria-R-1.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-de-a-preferencia-R-2.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-estacionar-R-6a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-altura-maxima-permitida-R-15.png"],
         correctIndex: 0,
         explanation: "Correta letra A: a R-1 (parada obrigatória) exige parar completamente o veículo antes de prosseguir.",
         legalBase: "Anexo II do CTB — R-1",
@@ -19853,7 +19853,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Por quanto tempo a proibição indicada pela placa é válida?",
         options: ["Apenas durante o dia", "Apenas à noite", "Enquanto houver essa sinalização", "Apenas em feriados"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-ultrapassar-R-7.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-ultrapassar-R-7.png",
         correctIndex: 2,
         explanation: "Correta letra C: a proibição da R-7 vale enquanto houver a sinalização — não depende de dia, noite ou feriado.",
         legalBase: "Anexo II do CTB — R-7",
@@ -19868,7 +19868,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "A placa abaixo indica:",
         options: ["Borracharia", "Posto de gasolina", "Oficina mecânica", "Área de descanso"],
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-borracharia-SAU-08.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-borracharia-SAU-08.png",
         correctIndex: 0,
         explanation: "Correta letra A: a SAU-08 (placa azul com pneu) indica borracharia.",
         legalBase: "Anexo II do CTB — SAU-08",
@@ -19897,7 +19897,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa indica passagem obrigatória?",
         options: ["R-25b", "R-24b", "R-25a", "R-24a"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-vire-a-direita-R-25b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-passagem-obrigatoria-R-24b.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-vire-a-esquerda-R-25a.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-sentido-de-circulacao-da-via-R-24a.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-vire-a-direita-R-25b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-passagem-obrigatoria-R-24b.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-vire-a-esquerda-R-25a.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-sentido-de-circulacao-da-via-R-24a.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-24b indica passagem obrigatória (seta diagonal para baixo-direita).",
         legalBase: "Anexo II do CTB — R-24b",
@@ -19912,7 +19912,7 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Qual placa proíbe o trânsito de veículos de tração animal?",
         options: ["R-10", "R-11", "R-12", "R-13"],
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-veiculos-automotores-R-10.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-veiculos-de-tracao-animal-R-11.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-bicicletas-R-12.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-maquinas-agricolas-R-13.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-veiculos-automotores-R-10.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-veiculos-de-tracao-animal-R-11.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-bicicletas-R-12.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-maquinas-agricolas-R-13.png"],
         correctIndex: 1,
         explanation: "Correta letra B: a R-11 proíbe o trânsito de veículos de tração animal.",
         legalBase: "Anexo II do CTB — R-11",
@@ -25610,7 +25610,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-4b",
         placa: "A-4b",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-curva-acentuada-em-quot-s-quot-a-direita-A-4b.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-curva-acentuada-em-quot-s-quot-a-direita-A-4b.png",
         origin: "detranmg"
     },
     {
@@ -25648,7 +25648,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r6c",
         placa: "R-6c",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-parar-e-estacionar-R-6c.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-parar-e-estacionar-R-6c.png",
         origin: "detranmg"
     },
     {
@@ -25668,7 +25668,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r31",
         placa: "R-31",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-pedestre-ande-pela-direita-R-31.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-pedestre-ande-pela-direita-R-31.png",
         origin: "detranmg"
     },
     {
@@ -25688,7 +25688,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r24b",
         placa: "R-24b",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-passagem-obrigatoria-R-24b.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-passagem-obrigatoria-R-24b.png",
         origin: "detranmg"
     },
     {
@@ -25743,7 +25743,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r8a",
         placa: "R-8a",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-mudar-de-faixa-de-transito-da-esquerda-para-a-direita-R-8a.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-mudar-de-faixa-de-transito-da-esquerda-para-a-direita-R-8a.png",
         origin: "detranmg"
     },
     {
@@ -26440,7 +26440,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r7",
         placa: "R-7",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-ultrapassar-R-7.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-ultrapassar-R-7.png",
         origin: "detranmg"
     },
     {
@@ -26460,7 +26460,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-1b",
         placa: "A-1b",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-curva-acentuada-a-direita-A-1b.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-curva-acentuada-a-direita-A-1b.png",
         origin: "detranmg"
     },
     {
@@ -26480,7 +26480,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r10",
         placa: "R-10",
-        option_images: ["https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-ultrapassar-R-7.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-caminhoes-R-9.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-transito-de-veiculos-automotores-R-10.png", "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-conserve-se-a-direita-R-23.png"],
+        option_images: ["https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-ultrapassar-R-7.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-caminhoes-R-9.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-transito-de-veiculos-automotores-R-10.png", "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-conserve-se-a-direita-R-23.png"],
         origin: "detranmg"
     },
     {
@@ -26500,7 +26500,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 3,
         group: "placa-a-11a",
         placa: "A-11a",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-juncoes-sucessivas-contrarias-primeira-a-direita-A-11a.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-juncoes-sucessivas-contrarias-primeira-a-direita-A-11a.png",
         origin: "detranmg"
     },
     {
@@ -26520,7 +26520,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r6c",
         placa: "R-6c",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-proibido-parar-e-estacionar-R-6c.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-proibido-parar-e-estacionar-R-6c.png",
         origin: "detranmg"
     },
     {
@@ -26559,7 +26559,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 3,
         group: "placa-a-13b",
         placa: "A-13b",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-confluencia-a-esquerda-A-13b.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-confluencia-a-esquerda-A-13b.png",
         origin: "detranmg"
     },
     {
@@ -26579,7 +26579,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r17",
         placa: "R-17",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-peso-maximo-permitido-por-eixo-R-17.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-peso-maximo-permitido-por-eixo-R-17.png",
         origin: "detranmg"
     },
     {
@@ -26599,7 +26599,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-19",
         placa: "A-19",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-depressao-A-19.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-depressao-A-19.png",
         origin: "detranmg"
     },
     {
@@ -26619,7 +26619,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r31",
         placa: "R-31",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-pedestre-ande-pela-direita-R-31.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-pedestre-ande-pela-direita-R-31.png",
         origin: "detranmg"
     },
     {
@@ -26639,7 +26639,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-2a",
         placa: "A-2a",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-curva-a-esquerda-A-2a.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-curva-a-esquerda-A-2a.png",
         origin: "detranmg"
     },
     {
@@ -26659,7 +26659,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r25b",
         placa: "R-25b",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-vire-a-direita-R-25b.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-vire-a-direita-R-25b.png",
         origin: "detranmg"
     },
     {
@@ -26679,7 +26679,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-21b",
         placa: "A-21b",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-estreitamento-de-pista-a-esquerda-A-21b.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-estreitamento-de-pista-a-esquerda-A-21b.png",
         origin: "detranmg"
     },
     {
@@ -26699,7 +26699,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r25c",
         placa: "R-25c",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-siga-em-frente-ou-a-esquerda-R-25c.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-siga-em-frente-ou-a-esquerda-R-25c.png",
         origin: "detranmg"
     },
     {
@@ -26719,7 +26719,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-26b",
         placa: "A-26b",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-sentido-duplo-A-26b.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-sentido-duplo-A-26b.png",
         origin: "detranmg"
     },
     {
@@ -26739,7 +26739,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r19",
         placa: "R-19",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-velocidade-maxima-permitida-R-19.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-velocidade-maxima-permitida-R-19.png",
         origin: "detranmg"
     },
     {
@@ -26777,7 +26777,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-r1",
         placa: "R-1",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-parada-obrigatoria-R-1.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-parada-obrigatoria-R-1.png",
         origin: "detranmg"
     },
     {
@@ -26797,7 +26797,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-27",
         placa: "A-27",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-area-com-desmoronamento-A-27.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-area-com-desmoronamento-A-27.png",
         origin: "detranmg"
     },
     {
@@ -27252,7 +27252,7 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         group: "placa-a-12",
         placa: "A-12",
-        image_url: "https://cdn.jsdelivr.net/gh/gleicyleneteixeira/nexia-drive-smart@feature/questoes-pegadinha-adaptativo/public/placas/placa-intersecao-em-circulo-A-12.png",
+        image_url: "https://sb.bigcreditos.com.br/storage/v1/object/public/library/images/placa-intersecao-em-circulo-A-12.png",
         origin: "detranmg"
     },
     {
