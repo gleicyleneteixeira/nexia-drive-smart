@@ -708,7 +708,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qe55",
         category: "prioridade",
-        statement: "Ambulância desloca-se para atender emergência com sirene e luzes ligadas. Para usar livre circulação e prioridade, esses veículos deverão estar em:",
+        statement: "Uma ambulância desloca-se para atender uma ocorrência. Para usar livre circulação e prioridade, esses veículos deverão estar em:",
         options: ["Efetiva prestação de urgência, identificados com luzes vermelhas e sirene ligadas.","Em serviço de utilidade pública em atendimento na via, com os dispositivos de alarme desligados.","Efetiva prestação de urgência, identificados apenas pela luz vermelha intermitente.","Efetiva prestação de urgência, com os dispositivos acionados, mantendo a velocidade máxima da via."],
         correctIndex: 0,
         explanation: "Correta letra A: prioridade exige urgência real com sinais luminosos e sonoros, conforme art. 29, inciso VII do CTB. Os veículos de emergência gozam de prerrogativas apenas quando identificados e em efetiva prestação de urgência.",
@@ -1139,7 +1139,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "q9",
         category: "mecanica",
-        statement: "Na revisão do freio hidráulico, o mecânico mostra pedal, hidrovácuo, discos e tambores. Qual afirmação sobre o sistema está correta?",
+        statement: "Na revisão do freio hidráulico, o mecânico examina o sistema de freio do veículo. Qual afirmação sobre o sistema está correta?",
         options: ["O freio de estacionamento usa fluido nas quatro rodas ao mesmo tempo, com igual pressão em cada circuito.", "A frenagem nasce do atrito das pastilhas nos discos ou sapatas nos tambores, pela pressão do fluido.", "O hidrovácuo endurece o pedal para exigir mais força do condutor na frenagem de emergência.", "O fluido de freio só exige troca se houver vazamento grave no cilindro mestre ou na pinça."],
         correctIndex: 1,
         explanation: "Correta letra B: o fluido empurra pastilhas e sapatas contra discos e tambores, gerando atrito e frenagem.",
@@ -2012,7 +2012,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "qp19",
         category: "mecanica",
-        statement: "Na revisão, o mecânico mostra os ressaltos no fundo dos sulcos do pneu (TWI) e pergunta o limite legal para rodar. Sobre a profundidade mínima da banda de rodagem, é correto afirmar:",
+        statement: "Na revisão, o mecânico examina os pneus e pergunta sobre o limite legal para rodar. Sobre a banda de rodagem, é correto afirmar:",
         options: ["O TWI serve para medir a pressão interna do pneu calibrado.","A calibragem correta dispensa a troca, mesmo com sulcos abaixo do limite.","A profundidade mínima é 1,6 mm, indicada pelos ressaltos do TWI.","O limite de 1,6 mm é uma média considerando os quatro pneus do veículo."],
         correctIndex: 2,
         explanation: "Correta letra C: Correta a alternativa C, pois o limite legal é 1,6 mm, marcado pelo TWI, abaixo disso é gravíssima. A banda de rodagem tem limite legal de desgaste, indicado por ressaltos embutidos nos sulcos.",
@@ -2742,7 +2742,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "placa_regulamentacao_advertencia_alta",
         category: "placas",
-        statement: "O motorista vê placa que proíbe buzina e outra que alerta para área escolar. Como classificar essas duas placas?",
+        statement: "O motorista vê uma placa circular vermelha com uma buzina riscada e outra placa amarela em losango com um adulto e uma criança. Como classificar essas duas placas?",
         options: ["A primeira é de regulamentação, imperativa e punitiva; a segunda é de advertência, que alerta para área escolar.", "A primeira é de advertência que sugere evitar buzina; a segunda é de regulamentação que impõe parada obrigatória.", "Ambas são de regulamentação, pois uma proíbe buzina e a outra obriga reduzir a 30 km/h sob apreensão do veículo.", "A primeira é de indicação de área hospitalar; a segunda é de advertência que obriga preferência na faixa de pedestres."],
         correctIndex: 0,
         explanation: "Correta letra A: R-20 é regulamentação com penalidade; A-33a é advertência de alerta, sem multa direta. Cada grupo da sinalização vertical tem forma e cores próprias, com finalidade distinta de proibir, advertir ou orientar.",
@@ -3395,7 +3395,7 @@ const QUESTIONS_A: Question[] = [
         id: "detran_mg_colar_cervical",
         states: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
         category: "primeiros-socorros",
-        statement: "Qual equipamento é usado para imobilizar o pescoço quando há suspeita de lesão na coluna cervical?",
+        statement: "Após um acidente, uma vítima com suspeita de lesão na coluna precisa ter o pescoço imobilizado. Qual equipamento deve ser usado?",
         options: ["Garrote.", "Colar cervical.", "Torniquete.", "Bandagem."],
         correctIndex: 1,
         explanation: "Correta letra B: colar cervical imobiliza o pescoço. Garrote e torniquete servem a sangramento; bandagem, a ferimentos.",
@@ -5447,7 +5447,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "detran_q27_n2",
         category: "direcao-defensiva",
-        statement: "O condutor e os ocupantes devem agir para não criar perigo nem obstruir a circulação dos demais usuários. Qual é a regra correta de conduta sobre a abertura de portas do veículo?",
+        statement: "Qual é a regra correta de conduta sobre a abertura de portas do veículo?",
         options: ["Os animais isolados ou em grupos não poderão circular nas vias urbanas ou rurais, salvo quando conduzidos por seus proprietários.", "A parada para embarque de passageiros não poderá ser efetuada onde o estacionamento é proibido na via, sob pena de multa.", "Não se deve abrir a porta do veículo sem antes certificar-se de que não há perigo para os ocupantes e demais usuários.", "Em nenhuma hipótese será permitida a circulação de bicicletas nos passeios, ainda que sinalizados pelo órgão competente."],
         correctIndex: 2,
         explanation: "Correta letra C: Verifique os retrovisores antes de abrir as portas para não atingir ninguém na via.",
@@ -6160,7 +6160,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "rst_04",
         category: "prioridade",
-        statement: "Dois carros chegam a cruzamento com rotatória e acesso de rodovia próxima. Quando a regra da preferência pela direita não se aplica?",
+        statement: "Dois carros chegam ao mesmo tempo a um cruzamento sem sinalização. Quando a regra da preferência pela direita não se aplica?",
         options: ["Quando um veículo está na rotatória ou ingressa vindo de rodovia.", "Quando ambos circulam por vias coletoras perpendiculares urbanas.", "Em interseção de vias paralelas de fluxo único no bairro.", "Em cruzamento urbano plano sem sinalização de preferência."],
         correctIndex: 0,
         explanation: "Correta letra A: rotatória e rodovia têm preferência própria. Base: Art. 29 do CTB. A preferência pela direita não se aplica quando há rotatória em operação ou ingresso de via com prioridade.",
@@ -6260,7 +6260,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "rst_13",
         category: "primeiros-socorros",
-        statement: "Após uma colisão, um motociclista está caído e usando capacete. Qual conduta deve ser evitada no primeiro atendimento?",
+        statement: "Após uma colisão, um motociclista está caído no chão. Qual conduta deve ser evitada no primeiro atendimento?",
         options: ["Sinalizar o local do sinistro antes de atender a vítima.", "Movimentar a vítima ou retirar o capacete do motociclista.", "Chamar emergência especializada pelo 192 ou 193.", "Desligar a ignição do veículo para evitar incêndio."],
         correctIndex: 1,
         explanation: "Correta letra B: nunca mova nem tire o capacete. Base: manual de primeiros socorros do CTB.",
@@ -9782,7 +9782,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "yt_legtransito_aula005_rotatoria_placa_prevalece_01",
         category: "prioridade",
-        statement: "Em certa rotatória, há placas dando preferência a quem se aproxima. Qual é a regra que vale na rotatória?",
+        statement: "Em certa rotatória, há placas instaladas no local. Qual é a regra que vale na rotatória?",
         options: ["A regra do Código: quem está dentro da rotatória tem preferência.", "A regra da placa: quem se aproxima tem preferência.", "A regra de quem vem pela direita.", "A regra da placa, mas só quando houver semáforo na rotatória."],
         correctIndex: 1,
         explanation: "Correta letra B: a regra geral (as três regrinhas sagradas de preferência) diz que quem está na rotatória tem preferência sobre quem vai entrar (regra 2). Mas aqui o órgão de trânsito inverteu a regra com placas dando preferência a quem se aproxima. Quando placa e norma entram em conflito, a placa prevalece sobre a norma (hierarquia do art. 89: as indicações dos sinais prevalecem sobre as demais normas de trânsito).",
@@ -10237,7 +10237,7 @@ const QUESTIONS_A: Question[] = [
     {
         id: "yt_legtransito_aula110_ciclomotor_faixa_onibus_adjacente_01",
         category: "legislacao",
-        statement: "Quando existe uma faixa à direita exclusiva para ônibus, o ciclomotor deve circular aonde?",
+        statement: "Em uma via com duas ou mais faixas, a faixa da direita é de uso exclusivo de outro tipo de veículo. Por qual faixa o ciclomotor deve circular?",
         options: ["Na faixa exclusiva para ônibus.", "Na faixa ao lado, adjacente àquela que é exclusiva para ônibus.", "No acostamento.", "Na faixa da esquerda."],
         correctIndex: 1,
         explanation: "Correta letra B: o ciclomotor (a 'cinquentinha') tem que circular no meio da faixa mais à direita. Mas se a faixa da direita é exclusiva para ônibus, onde ele vai andar? Na faixa adjacente — a faixa que está coladinha nela. 'Adjacente' é a faixa que está ao lado.",
@@ -10865,7 +10865,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "cid_boa_62",
         category: "direcao-defensiva",
-        statement: "Na descida íngreme de serra, o motorista desce em ponto morto e queima os freios por não usar o freio-motor. Isso caracteriza:",
+        statement: "Na descida íngreme de serra, o motorista desce em ponto morto e queima os freios. Isso caracteriza:",
         options: ["Imprudência, pois o motorista agiu com pressa e desrespeitou deliberadamente as normas de circulação.", "Imperícia, pois revela falta de conhecimento técnico para usar a marcha reduzida e o freio-motor.", "Negligência, pois indica descuido por não lavar o veículo e não portar os documentos obrigatórios.", "Prudência, pois descer em ponto morto economiza combustível e reduz o desgaste do motor."],
         correctIndex: 1,
         explanation: "Correta letra B: É imperícia por falta de técnica e conhecimento no uso do freio-motor. A pegadinha é confundir inabilidade com pressa intencional ou economia de combustível. A imperícia caracteriza falta de habilidade técnica para conduzir o veículo nas condições da via.",
@@ -13028,7 +13028,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "l03_146",
         category: "legislacao",
-        statement: "Relacione as vias: 1) trânsito rápido; 2) arterial; 3) coletora; 4) local. (I) acessos especiais, sem interseções em nível; (II) interseções com semáforo e acesso aos lotes; (III) coleta e distribui o trânsito das demais; (IV) interseções não semaforizadas, de acesso local. A relação respectiva é:",
+        statement: "Relacione as vias: 1) trânsito rápido; 2) arterial; 3) coletora; 4) local. (I) acessos especiais, sem interseções em nível; (II) interseções com semáforo e acesso aos lotes; (III) recebe o trânsito das vias vizinhas e o distribui para as vias de maior hierarquia; (IV) interseções não semaforizadas, de acesso às propriedades vizinhas. A relação respectiva é:",
         options: ["1-I, 2-II, 3-III, 4-IV.", "1-II, 2-I, 3-III, 4-IV.", "1-I, 2-III, 3-II, 4-IV.", "1-I, 2-II, 3-IV, 4-III."],
         correctIndex: 0,
         explanation: "Correta letra A: trânsito rápido é a via de acessos especiais, sem interseções em nível (I); arterial é a de interseções em nível controladas por semáforo (II); coletora coleta e distribui o trânsito das demais (III); e local é a de acesso restrito, com interseções não semaforizadas (IV). A B troca as duas primeiras, que são as mais parecidas, a C inverte arterial e coletora e a D troca coletora com local. A pegadinha clássica é associar trânsito rápido à ideia de semáforo, quando justamente o que a distingue é não tê-los em nível.",
@@ -14222,7 +14222,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "pedestre_fora_faixa_ceder",
         category: "prioridade",
-        statement: "O pedestre tem preferência onde existe infraestrutura própria, mas fora dela vale a regra geral de circulação do trânsito. O pedestre atravessa fora da faixa, em local sem sinalização. O que ele deve fazer?",
+        statement: "O pedestre atravessa fora da faixa, em local sem sinalização. O que ele deve fazer?",
         options: ["Tem preferência, se já começou a atravessar a via, mesmo fora da faixa de pedestres.", "Ceder aos veículos: a preferência do pedestre é na faixa ou no semáforo.", "Atravessar com preferência, pois o pedestre sempre tem prioridade sobre os veículos.", "Ceder aos veículos apenas se houver semáforo no local."],
         correctIndex: 1,
         explanation: "Correta letra B: a preferência do pedestre está na faixa apropriada e nos locais sinalizados (arts. 69 e 70). Fora da faixa, o pedestre não tem prioridade regulamentar — o condutor ainda deve dirigir com cuidado (art. 29, § 2º).",
@@ -14803,7 +14803,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "detran_acostamento_via_01",
         category: "primeiros-socorros",
-        statement: "Em caso de emergência, o condutor pode precisar de parar o veículo na pista de uma via sem acostamento. Essa ausência de acostamento é uma condição adversa relacionada a qual fator?",
+        statement: "Em caso de emergência, o condutor pode precisar parar o veículo na pista porque não há acostamento. Essa ausência de acostamento é uma condição adversa relacionada a qual fator?",
         options: ["Clima e/ou ambiente.", "Veículo.", "Via.", "Condutor."],
         correctIndex: 2,
         explanation: "Correta letra C: acostamento é elemento da via. Sem ele, a condição adversa é da via, não do clima, do veículo ou do condutor. As condições adversas classificam-se em fatores de clima, veículo, via e condutor.",
@@ -15306,7 +15306,7 @@ const QUESTIONS_B: Question[] = [
         id: "ia_normas_014",
         category: "legislacao",
         group: "responsabilidade-no-transito",
-        statement: "Os veículos motorizados são responsáveis pela segurança dos:",
+        statement: "Na escala de responsabilidade do trânsito, os veículos com motor respondem pela segurança de quem?",
         options: ["Pedestres, somente.", "Não motorizados.", "De grande porte.", "Coletivos, somente."],
         correctIndex: 1,
         explanation: "Correta letra B: motorizados respondem pelos não motorizados (e, em conjunto com todos, pelos pedestres).",
@@ -17858,7 +17858,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "q_new_86",
         category: "meio-ambiente",
-        statement: "A retirada do silencioso do veículo provoca poluição sonora:",
+        statement: "A retirada do silencioso do veículo provoca que tipo de poluição?",
         options: ["Do ar", "Visual", "Hídrica", "Sonora."],
         correctIndex: 3,
         explanation: "Correta letra D: silencioso reduz ruído. O silencioso é componente do sistema de escapamento que reduz o ruído gerado pelo motor durante a combustão, e sua retirada altera o conjunto.",
@@ -19279,7 +19279,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "sh_placas_14",
         category: "sinalizacao",
-        statement: "A primeira placa proíbe a mudança de faixa e a segunda, em cinza, indica o fim dessa proibição. O que isso significa?",
+        statement: "Um motorista vê uma placa que proíbe a mudança de faixa, seguida de uma segunda placa em cinza. O que isso significa?",
         options: ["A mudança de faixa é proibida durante todo o trecho", "A mudança é proibida apenas na primeira placa", "A primeira placa permite e a segunda proíbe", "O condutor pode mudar de faixa a partir da segunda placa"],
         correctIndex: 3,
         explanation: "Correta letra D: a segunda placa (em cinza) encerra a proibição — a partir dela o condutor pode mudar de faixa.",
@@ -19925,7 +19925,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "sh_placas_60",
         category: "legislacao",
-        statement: "Durante uma obra, uma placa laranja indica um desvio, enquanto uma placa permanente indica que você deve seguir em frente. O que você deve fazer?",
+        statement: "Durante uma obra na via, há uma placa laranja no trecho e outra placa permanente no local. O que você deve fazer?",
         options: ["Ignorar a placa laranja e seguir em frente", "Parar e aguardar a obra terminar", "Seguir o desvio indicado pela placa laranja", "Ignorar ambas e escolher outro caminho"],
         correctIndex: 2,
         explanation: "Correta letra C: a sinalização temporária (placa laranja) tem prioridade sobre a permanente — siga o desvio.",
@@ -20008,7 +20008,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_11",
         category: "legislacao",
-        statement: "A sinalização que utiliza sons, como a buzina e a sirene, é a sinalização:",
+        statement: "A buzina e a sirene são meios de sinalização:",
         options: ["Visual.", "Sonora.", "Luminosa.", "Por gestos."],
         correctIndex: 1,
         explanation: "Correta letra B: buzina e sirene são sinalização sonora.",
@@ -20021,7 +20021,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "preteste_12",
         category: "meio-ambiente",
-        statement: "Os gases poluentes lançados na atmosfera aumentam o efeito estufa. Uma consequência desse aumento, muito cobrada na prova, é o aumento de casos de:",
+        statement: "Os gases poluentes lançados na atmosfera aumentam o efeito estufa. Qual das alternativas abaixo é uma consequência desse fenômeno?",
         options: ["Aumento da temperatura média do planeta.", "Câncer de pulmão.", "Doenças respiratórias por poeira.", "Intoxicação alimentar."],
         correctIndex: 0,
         explanation: "Correta letra A: o aumento do efeito estufa eleva a temperatura média do planeta. Câncer de pele está ligado à camada de ozônio, não ao efeito estufa.",
@@ -20693,7 +20693,7 @@ const QUESTIONS_B: Question[] = [
     {
         id: "mec_eletrico_sistema_01",
         category: "mecanica",
-        statement: "Qual sistema é responsável por gerar, armazenar e distribuir a energia elétrica do veículo, da partida à iluminação?",
+        statement: "Qual sistema é responsável por gerar, armazenar e distribuir energia no veículo, da partida à iluminação?",
         options: ["Sistema elétrico.", "Sistema de ignição.", "Sistema de arrefecimento.", "Sistema de alimentação."],
         correctIndex: 0,
         explanation: "Correta letra A: o sistema elétrico gera energia no alternador, armazena na bateria e distribui para a partida, as luzes e os demais componentes. A ignição é só uma parte dele — a que provoca a faísca; arrefecimento controla a temperatura e alimentação leva o combustível.",
