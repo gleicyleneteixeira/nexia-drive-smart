@@ -2080,6 +2080,16 @@ export const triggerWaNotification = createServerFn({ method: "POST" })
       if (!(ageH >= abandoned_hours && ageH <= abandoned_hours + 48)) {
         return { sent: false, reason: "out-of-window" };
       }
+      // O follow-up novo (job) é dono da régua de pendente — não duplica a
+      // mensagem. Se o job ainda não rodou (tabela ausente), segue o fluxo antigo.
+      try {
+        const { hasPixFollowupForUser } = await import("@/lib/pix-followup.server");
+        if (await hasPixFollowupForUser(context.userId)) {
+          return { sent: false, reason: "owned-by-followup" };
+        }
+      } catch {
+        /* sem follow-up — segue o fluxo antigo */
+      }
     }
     if (key === "billing") {
       const expired = profile.expires_at ? new Date(profile.expires_at).getTime() < Date.now() : false;
