@@ -1251,6 +1251,7 @@ function originLabel(q: Question): string {
   if (q.origin === "ia") return "Gerada por IA";
   if (q.origin === "souhabilitado") return "Sou Habilitado";
   if (q.origin === "saladetransito") return "Sala de Trânsito";
+  if (q.origin === "detranmg") return "Detran MG";
   return originOf(q) === "oficial" ? "Prova real" : originOf(q) === "custom" ? "Personalizada" : "Gerada por IA";
 }
 
@@ -1838,7 +1839,7 @@ function QuestionForm({ initial, onCancel, onSaved }: { initial: Question | null
   const [placa, setPlaca] = useState<string>(initial?.placa ?? "");
   const [incidence, setIncidence] = useState<string>(initial?.incidence ?? "media");
   const [difficulty, setDifficulty] = useState<number>(initial?.difficulty ?? 2);
-  const [origin, setOrigin] = useState<"ia" | "real" | "souhabilitado" | "saladetransito">(initial?.origin ?? (initial?.id.startsWith("detran_") ? "real" : "ia"));
+  const [origin, setOrigin] = useState<"ia" | "real" | "souhabilitado" | "saladetransito" | "detranmg">(initial?.origin ?? (initial?.id.startsWith("detran_") ? "real" : "ia"));
   const [trap, setTrap] = useState<boolean>(!!initial?.trap);
   const [saving, setSaving] = useState(false);
 
@@ -2254,13 +2255,14 @@ function QuestionForm({ initial, onCancel, onSaved }: { initial: Question | null
       <div className="grid sm:grid-cols-2 gap-2">
         <div className="space-y-1">
           <Label className="text-xs">Origem do conteúdo</Label>
-          <Select value={origin} onValueChange={(v) => setOrigin(v as "ia" | "real" | "souhabilitado" | "saladetransito")}>
+          <Select value={origin} onValueChange={(v) => setOrigin(v as "ia" | "real" | "souhabilitado" | "saladetransito" | "detranmg")}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="ia">Gerada por IA</SelectItem>
               <SelectItem value="real">Prova real (DETRAN)</SelectItem>
               <SelectItem value="souhabilitado">Sou Habilitado</SelectItem>
               <SelectItem value="saladetransito">Sala de Trânsito</SelectItem>
+              <SelectItem value="detranmg">Detran MG</SelectItem>
             </SelectContent>
           </Select>
         </div>
