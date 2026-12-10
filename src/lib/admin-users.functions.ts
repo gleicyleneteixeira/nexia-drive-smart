@@ -53,6 +53,11 @@ export type SalesReportRow = {
   created_at: string;
 };
 
+export type SalesReportRegistration = {
+  id: string;
+  created_at: string;
+};
+
 export const getSalesReport = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -72,8 +77,20 @@ export const getSalesReport = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
 
     const sales = (tx ?? []) as SalesReportRow[];
+
+    // Cadastros: só id + created_at de TODOS os profiles (payload leve, sem
+    // nome/e-mail/telefone de quem não comprou). Serve aos picos de horário
+    // de cadastro e à taxa de conversão por coorte. Busca sempre, mesmo sem
+    // vendas no período.
+    const { data: regs, error: regErr } = await supabaseAdmin
+      .from("profiles")
+      .select("id, created_at")
+      .order("created_at", { ascending: false });
+    if (regErr) throw new Error(regErr.message);
+    const registrations = (regs ?? []) as SalesReportRegistration[];
+
     if (sales.length === 0) {
-      return { sales: [], profiles: [] as SalesReportProfile[] };
+      return { sales: [], profiles: [] as SalesReportProfile[], registrations };
     }
 
     const ids = Array.from(new Set(sales.map((s) => s.user_id)));
@@ -85,5 +102,6 @@ export const getSalesReport = createServerFn({ method: "POST" })
     return {
       sales,
       profiles: (profs ?? []) as SalesReportProfile[],
+      registrations,
     };
   });
