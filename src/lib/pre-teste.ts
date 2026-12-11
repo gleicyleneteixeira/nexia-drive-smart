@@ -4,7 +4,7 @@
 // página em lugar nenhum. Para trocar o link, troque este código.
 export const PRE_TESTE_TOKEN = "pt-mmUEuUz9F1gb";
 
-/** Quantas questões cada tentativa sorteia do banco de 90 do pré-teste. */
+/** Quantas questões cada tentativa sorteia do banco de 91 do pré-teste. */
 export const PRE_TESTE_TOTAL = 30;
 /** Mínimo de acertos para passar, como na prova oficial. */
 export const PRE_TESTE_PASS_SCORE = 20;
