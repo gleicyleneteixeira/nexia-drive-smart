@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
+import { formatCpf } from "@/lib/cpf";
 
 function getAdminAuthHeader(): string | null {
   try {
@@ -25,6 +26,16 @@ function cleanEmail(raw: string | null | undefined): string {
     .replace(/^\/+|\/+$/g, "")
     .trim()
     .toLowerCase();
+}
+
+/**
+ * CPF pode estar salvo só com dígitos (cadastro novo, que limpa na hora de
+ * salvar) ou formatado 000.000.000-00 (conta antiga/migrada). O filtro casa
+ * os dois formatos para o login e a recuperação por CPF acharem a conta de
+ * qualquer jeito, com ou sem pontos e traço no que a pessoa digitou.
+ */
+function cpfLookupFilter(inputClean: string, cpfDigits: string): string {
+  return `email.eq.${inputClean},cpf.eq.${cpfDigits},cpf.eq.${formatCpf(cpfDigits)}`;
 }
 
 /**
@@ -176,7 +187,7 @@ export const checkLegacyAccessSecure = createServerFn({ method: "POST" })
     let query = supabaseAdmin.from("profiles").select("*");
 
     if (cpfDigits && cpfDigits.length >= 11) {
-      query = query.or(`email.eq.${inputClean},cpf.eq.${cpfDigits}`);
+      query = query.or(cpfLookupFilter(inputClean, cpfDigits));
     } else {
       query = query.eq("email", inputClean);
     }
@@ -304,7 +315,7 @@ export const checkCpfExists = createServerFn({ method: "POST" })
     const { data: row, error } = await supabaseAdmin
       .from("profiles")
       .select("id")
-      .eq("cpf", cpfDigits)
+      .or(`cpf.eq.${cpfDigits},cpf.eq.${formatCpf(cpfDigits)}`)
       .maybeSingle();
     if (error) {
       console.error("Error in checkCpfExists:", error);
@@ -400,7 +411,7 @@ export const lookupCpfForReset = createServerFn({ method: "POST" })
     const { data: profile, error } = await supabaseAdmin
       .from("profiles")
       .select("id, email, phone")
-      .eq("cpf", cpfDigits)
+      .or(`cpf.eq.${cpfDigits},cpf.eq.${formatCpf(cpfDigits)}`)
       .maybeSingle();
 
     if (error || !profile) {
@@ -796,7 +807,7 @@ export const checkLoginBlockSecure = createServerFn({ method: "POST" })
     let query = supabaseAdmin.from("profiles").select("id, access_status");
 
     if (cpfDigits && cpfDigits.length >= 11) {
-      query = query.or(`email.eq.${inputClean},cpf.eq.${cpfDigits}`);
+      query = query.or(cpfLookupFilter(inputClean, cpfDigits));
     } else {
       query = query.eq("email", inputClean);
     }
@@ -818,7 +829,7 @@ export const recordFailedLoginAttempt = createServerFn({ method: "POST" })
     let query = supabaseAdmin.from("profiles").select("id");
 
     if (cpfDigits && cpfDigits.length >= 11) {
-      query = query.or(`email.eq.${inputClean},cpf.eq.${cpfDigits}`);
+      query = query.or(cpfLookupFilter(inputClean, cpfDigits));
     } else {
       query = query.eq("email", inputClean);
     }
@@ -1044,7 +1055,7 @@ export const requestPasswordResetSecure = createServerFn({ method: "POST" })
     let query = supabaseAdmin.from("profiles").select("id, email, display_name");
 
     if (cpfDigits && cpfDigits.length >= 11) {
-      query = query.or(`email.eq.${inputClean},cpf.eq.${cpfDigits}`);
+      query = query.or(cpfLookupFilter(inputClean, cpfDigits));
     } else {
       query = query.eq("email", inputClean);
     }

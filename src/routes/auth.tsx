@@ -148,13 +148,26 @@ function AuthPage() {
         toast.success("Conta criada! Bem-vinda(o).");
         navigate({ to: "/" });
       } else {
+        // Resolve email dynamically from CPF if login input matches CPF
+        // (sem isso o Supabase só aceita e-mail e o login por CPF nunca funciona)
+        let loginEmail = email;
+        try {
+          const { checkLegacyAccessSecure } = await import("@/lib/admin-operations.server");
+          const status = await checkLegacyAccessSecure({ data: { input: email } });
+          if (status.found && status.userEmail) {
+            loginEmail = status.userEmail;
+          }
+        } catch (err) {
+          console.error("Erro ao resolver e-mail do CPF:", err);
+        }
+
         const { checkLoginBlockSecure } = await import("@/lib/admin-operations.server");
-        const blockCheck = await checkLoginBlockSecure({ data: { input: email } });
+        const blockCheck = await checkLoginBlockSecure({ data: { input: loginEmail } });
         if (blockCheck.blocked) {
           throw new Error("Usuário bloqueado por excesso de tentativas de login incorretas. Redefina sua senha ou entre em contato com o suporte.");
         }
 
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword({ email: loginEmail, password });
         if (error) {
           const isInvalidCredentials =
             error.status === 400 ||
@@ -166,7 +179,7 @@ function AuthPage() {
           if (isInvalidCredentials) {
             try {
               const { recordFailedLoginAttempt } = await import("@/lib/admin-operations.server");
-              const res = await recordFailedLoginAttempt({ data: { input: email } });
+              const res = await recordFailedLoginAttempt({ data: { input: loginEmail } });
               if (res.blocked) {
                 throw new Error("Usuário bloqueado por excesso de tentativas de login incorretas. Redefina sua senha ou entre em contato com o suporte.");
               } else {
@@ -368,8 +381,9 @@ function AuthPage() {
             </>
           )}
           <div>
-            <Label htmlFor="email">E-mail *</Label>
-            <Input id="email" type="email" required autoComplete="email"
+            <Label htmlFor="email">{mode === "signup" ? "E-mail *" : "CPF ou E-mail *"}</Label>
+            <Input id="email" type={mode === "signup" ? "email" : "text"} required autoComplete="email"
+              placeholder={mode === "signup" ? "seuemail@exemplo.com" : "000.000.000-00 ou seuemail@exemplo.com"}
               value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div>
