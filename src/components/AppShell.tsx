@@ -859,9 +859,12 @@ export function AppShell() {
 
         {/* Carrinho de Dicas — mascote flutuante no canto inferior
             esquerdo (lado oposto ao WhatsApp, que fica à direita).
-            Aparece SÓ no módulo teórico: escondido no hub, no
-            psicotécnico, na direção e nas demais seções. */}
-        {activeModule === "teorico" && <CarrinhoDicas />}
+            Aparece SÓ dentro da plataforma, no módulo teórico: nunca em
+            página pública (landing, login, cadastro, checkout, pré-teste,
+            demo), mesmo que o módulo teórico esteja salvo no navegador. */}
+        {activeModule === "teorico" && !isPublicPage && pathname !== "/checkout" && (
+          <CarrinhoDicas />
+        )}
 
         {/* Main Content — o simulado gerencia o próprio espaço (altura fixa). */}
         <main
