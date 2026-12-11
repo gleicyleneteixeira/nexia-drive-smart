@@ -325,7 +325,6 @@ function SimuladoPage() {
   const [showResult, setShowResult] = useState(false);
   const [resumed, setResumed] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
-  const [showQuestionNav, setShowQuestionNav] = useState(false);
   const [mode, setMode] = useState<SimMode | null>(null);
   const [pendingMode, setPendingMode] = useState<SimMode | null>(null);
   const [switchOpen, setSwitchOpen] = useState(false);
@@ -705,14 +704,6 @@ function SimuladoPage() {
     (acc, a, i) => acc + (a !== null && a !== undefined && a === questions[i]?.correctIndex ? 1 : 0),
     0,
   );
-  const answered = answers.reduce<number>(
-    (acc, a) => acc + (a !== null && a !== undefined ? 1 : 0),
-    0,
-  );
-  const wrongCount = answered - score;
-  const accPct = answered > 0 ? Math.round((score / answered) * 100) : 0;
-  const errPct = answered > 0 ? 100 - accPct : 0;
-  const modeLabel = !mode || mode === "completo" ? "Geral" : mode === "prova-real" ? "Prova Real" : mode === "adaptativo" ? "Inteligente" : CATEGORY_LABELS[mode];
 
   const handleFinishEarly = () => {
     const confirmExit = window.confirm("Deseja realmente finalizar este simulado?");
@@ -735,10 +726,10 @@ function SimuladoPage() {
       className={`mx-auto w-full max-w-[1440px] px-3 md:px-4 pt-2 pb-4 md:pt-6 md:pb-10 lg:pb-10 flex flex-col ${
         showResult
           ? "min-h-[calc(100dvh-8.5rem)] overflow-y-auto lg:min-h-[calc(100dvh-3.5rem)]"
-          : "min-h-[calc(100dvh-8.5rem)] lg:min-h-[calc(100dvh-3.5rem)]"
+          : "h-[calc(100dvh-8.5rem)] overflow-hidden lg:h-[calc(100dvh-3.5rem)]"
       }`}
     >
-      {/* Header compacto em uma linha: voltar, título/contador, timer, placar, encerrar */}
+      {/* Header: só voltar — o progresso fica no topo do cartão */}
       <div className="flex items-center gap-2 py-1.5 shrink-0">
         <button
           onClick={() => navigate({ to: "/app" })}
@@ -747,41 +738,6 @@ function SimuladoPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-[10px] uppercase tracking-widest text-primary-glow font-semibold truncate">
-            Simulado{modeLabel ? ` — ${modeLabel}` : ""}
-          </p>
-          <h1 className="text-sm font-display font-bold truncate lg:hidden">
-            Questão {Math.min(index + 1, questions.length)}{" "}
-            <span className="text-muted-foreground font-normal">/ {questions.length}</span>
-          </h1>
-        </div>
-        <div className="px-2 py-1 rounded-lg border border-border bg-secondary/50 text-xs font-semibold tabular-nums shrink-0 lg:hidden">
-          ⏱ {fmtTime(elapsed)}
-        </div>
-        <div className="px-2 py-1 rounded-lg border border-success/30 bg-success/10 text-xs font-bold text-success shrink-0">
-          ✅ {score} · ❌ {wrongCount}
-        </div>
-        {!showResult && (
-          <button
-            type="button"
-            onClick={() => setShowQuestionNav(true)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-secondary/50 text-muted-foreground hover:text-foreground lg:hidden"
-            aria-label="Abrir navegação das questões"
-            title="Navegar pelas questões"
-          >
-            <ListChecks className="h-4 w-4" />
-          </button>
-        )}
-        {!showResult && (
-          <button
-            type="button"
-            onClick={() => setShowPicker(true)}
-            className="hidden sm:inline-flex h-8 items-center rounded-lg border border-border bg-secondary/50 px-2 text-[11px] font-semibold text-muted-foreground hover:text-foreground shrink-0"
-          >
-            Trocar
-          </button>
-        )}
       </div>
 
       {/* Banner de retomada */}
@@ -808,17 +764,8 @@ function SimuladoPage() {
       </AnimatePresence>
 
       {!showResult ? (
-        <div className="grid flex-1 min-h-0 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)] lg:items-start">
+        <div className="grid flex-1 min-h-0 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)] lg:items-stretch">
           <main className="flex min-w-0 min-h-0 flex-col">
-            {/* Progress slim */}
-            <div className="h-1 md:h-2 rounded-full bg-secondary overflow-hidden mb-2 md:mb-6 shrink-0">
-              <motion.div
-                className="h-full gradient-primary"
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.4 }}
-              />
-            </div>
-
             <AnimatePresence mode="wait">
               <motion.div
                 key={index}
@@ -826,17 +773,30 @@ function SimuladoPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -30 }}
                 transition={{ duration: 0.25 }}
-                className="glass rounded-2xl md:rounded-3xl p-3 md:p-8 mt-2 flex-1 min-h-0 flex flex-col"
+                className="glass rounded-2xl md:rounded-3xl p-3 md:p-8 mt-2 flex-1 min-h-0 flex flex-col overflow-hidden"
               >
-                {/* ÁREA DE CONTEÚDO (enunciado + imagem + alternativas): rola só se exceder */}
-                <div className="flex-1 min-h-0 pr-0.5 pb-3 md:pb-4">
-                  <div className="mb-3 flex shrink-0 flex-wrap gap-2 md:mb-4">
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                {/* Barra fina de progresso no topo do cartão */}
+                <div className="h-1.5 -mx-3 md:-mx-8 -mt-3 md:-mt-8 mb-3 md:mb-4 bg-secondary/60 shrink-0">
+                  <motion.div
+                    className="h-full gradient-primary"
+                    animate={{ width: `${progress}%` }}
+                    transition={{ duration: 0.4 }}
+                  />
+                </div>
+
+                {/* ÁREA DE CONTEÚDO (enunciado + imagem + alternativas): tamanho fixo, rola por dentro se exceder */}
+                <div className="flex-1 min-h-0 overflow-y-auto pr-0.5 pb-3 md:pb-4">
+                  {/* Topo do cartão: selo da categoria à esquerda, contador à direita */}
+                  <div className="mb-3 flex shrink-0 items-center justify-between gap-2 md:mb-4">
+                    <span className="rounded-full bg-primary px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">
                       {CATEGORY_LABELS[q.category]}
+                    </span>
+                    <span className="text-xs font-semibold text-muted-foreground tabular-nums shrink-0">
+                      Questão {Math.min(index + 1, questions.length)} de {questions.length}
                     </span>
                   </div>
 
-                  <h2 className="shrink-0 break-words text-[15px] font-semibold leading-relaxed text-foreground md:text-xl">
+                  <h2 className="shrink-0 break-words text-lg font-semibold leading-relaxed text-foreground md:text-2xl">
                     {q.statement}
                   </h2>
 
@@ -882,7 +842,7 @@ function SimuladoPage() {
                           } ${selected === null ? "cursor-pointer" : "cursor-default"}`}
                         >
                           <div
-                            className={`shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-lg flex items-center justify-center font-semibold text-sm border ${
+                            className={`shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center font-semibold text-sm border ${
                               state === "correct"
                                 ? "bg-success/15 text-success border-success/50"
                                 : state === "wrong"
@@ -903,11 +863,16 @@ function SimuladoPage() {
                     })}
                   </div>
 
-                  {/* Feedback detalhado */}
-                  <AnimatePresence>
-                    {selected !== null && <DetailedFeedback q={q} selected={selected} />}
-                  </AnimatePresence>
                 </div>
+
+                {/* DICA / FEEDBACK — só no mobile; no desktop o gabarito vive na lateral */}
+                <AnimatePresence>
+                  {selected !== null && (
+                    <div className="mt-3 h-44 md:h-52 shrink-0 overflow-y-auto rounded-2xl lg:hidden">
+                      <DetailedFeedback q={q} selected={selected} />
+                    </div>
+                  )}
+                </AnimatePresence>
 
                 {/* Ações da questão — logo abaixo da opção D */}
                 <div className="flex flex-col gap-2 mt-3 pt-2 border-t border-border shrink-0">
@@ -919,37 +884,49 @@ function SimuladoPage() {
                   >
                     {index + 1 >= questions.length ? "Ver resultado" : "Próxima ➔"}
                   </button>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-center gap-6 pt-1">
                     <button
                       type="button"
                       onClick={goPrev}
                       disabled={index <= 0}
-                      className="px-3 py-2 bg-secondary/50 hover:bg-accent/30 text-muted-foreground hover:text-foreground rounded-lg text-xs font-medium border border-border disabled:opacity-40 transition"
+                      className="text-xs font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground disabled:opacity-40 transition"
                     >
                       ⬅️ Questão Anterior
                     </button>
                     <button
                       type="button"
                       onClick={handleFinishEarly}
-                      className="px-3 py-2 bg-destructive/10 hover:bg-destructive/20 text-destructive border border-destructive/30 rounded-lg text-xs font-medium transition"
+                      className="text-xs font-medium text-muted-foreground underline underline-offset-2 hover:text-destructive transition"
                     >
-                      ⏹️ Finalizar
+                      Finalizar
                     </button>
                   </div>
-                  <p className="text-center text-[10px] text-muted-foreground/60">cód. <span className="select-all font-mono">{q.id}</span></p>
                 </div>
               </motion.div>
             </AnimatePresence>
           </main>
 
-          <aside className="hidden min-w-0 lg:sticky lg:top-20 lg:block">
+          {/* Coluna lateral (só desktop): mapa das questões + gabarito depois de responder */}
+          <aside className="hidden min-w-0 lg:flex lg:min-h-0 lg:flex-col gap-3">
             <QuestionNavigation
               questions={questions}
               answers={answers}
               currentIndex={index}
-              elapsed={elapsed}
               onNavigate={goToQuestion}
             />
+            <AnimatePresence>
+              {selected !== null && (
+                <motion.div
+                  key="feedback-lateral"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="min-h-0 flex-1 overflow-y-auto rounded-2xl"
+                >
+                  <DetailedFeedback q={q} selected={selected} />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </aside>
         </div>
       ) : (
@@ -958,29 +935,12 @@ function SimuladoPage() {
             questions={questions}
             answers={answers}
             score={score}
+            elapsed={elapsed}
             concluidos={concluidos}
             onRestart={restart}
           />
         </AnimatePresence>
       )}
-      <Dialog open={showQuestionNav} onOpenChange={setShowQuestionNav}>
-        <DialogContent className="glass-strong w-[calc(100vw-2rem)] max-h-[85dvh] overflow-y-auto sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Navegação das questões</DialogTitle>
-            <DialogDescription>Escolha uma questão para ir diretamente a ela.</DialogDescription>
-          </DialogHeader>
-          <QuestionNavigation
-            questions={questions}
-            answers={answers}
-            currentIndex={index}
-            elapsed={elapsed}
-            onNavigate={(target) => {
-              goToQuestion(target);
-              setShowQuestionNav(false);
-            }}
-          />
-        </DialogContent>
-      </Dialog>
       <SwitchSimuladoDialog
         open={switchOpen}
         pendingLabel={simModeLabel(pendingMode)}
@@ -1039,31 +999,16 @@ function QuestionNavigation({
   questions,
   answers,
   currentIndex,
-  elapsed,
   onNavigate,
 }: {
   questions: Question[];
   answers: (number | null)[];
   currentIndex: number;
-  elapsed: number;
   onNavigate: (target: number) => void;
 }) {
   return (
-    <section className="glass rounded-2xl p-4">
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-xl border border-border bg-secondary/40 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Tempo</p>
-          <p className="mt-1 text-lg font-bold tabular-nums">{fmtTime(elapsed)}</p>
-        </div>
-        <div className="rounded-xl border border-border bg-secondary/40 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Questão</p>
-          <p className="mt-1 text-lg font-bold tabular-nums">
-            {currentIndex + 1} <span className="text-sm font-medium text-muted-foreground">/ {questions.length}</span>
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4">
+    <section className="glass rounded-2xl p-4 shrink-0">
+      <div>
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Navegação</p>
         <div className="grid grid-cols-6 gap-2">
           {questions.map((question, questionIndex) => {
@@ -1175,8 +1120,8 @@ function DetailedFeedback({
         </p>
       )}
 
-      <div className="mt-3 rounded-xl border border-primary/30 bg-primary/10 p-3">
-        <p className="text-[11px] uppercase tracking-widest text-primary-glow font-bold flex items-center gap-1.5 mb-1">
+      <div className="mt-3 rounded-xl border border-pink-accent/30 bg-pink-accent/10 p-3">
+        <p className="text-[11px] uppercase tracking-widest text-pink-accent font-bold flex items-center gap-1.5 mb-1">
           <Brain className="h-3.5 w-3.5" /> Gancho de memória
         </p>
         <p className="text-sm text-foreground/90 leading-relaxed">
@@ -1229,8 +1174,7 @@ function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?:
         Escolha o tipo de simulado
       </h1>
       <p className="text-sm text-muted-foreground text-center mt-1 mb-6">
-        Treine no formato oficial, no modo inteligente que persegue seus pontos fracos, ou foque em
-        uma matéria específica.
+        Formato oficial, treino inteligente ou por matéria.
       </p>
 
       <button
@@ -1247,8 +1191,7 @@ function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?:
             </p>
             <p className="font-display font-bold text-lg">Iniciar Simulado</p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              30 questões sorteadas do banco, como no DETRAN: a distribuição varia a cada sorteio —
-              cerca de 15 fáceis, 11 médias e 4 difíceis. 20 acertos para passar.
+              30 questões como no DETRAN. 20 acertos para passar.
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-primary-glow mt-2 shrink-0" />
@@ -1269,8 +1212,7 @@ function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?:
             </p>
             <p className="font-display font-bold text-lg">Simulado Inteligente (Adaptativo)</p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Também 30 questões, mas ao errar um tema caem mais questões dele — o treino persegue
-              seu ponto fraco até você dominar. Não é o formato da prova oficial.
+              30 questões que perseguem seu ponto fraco até você dominar.
             </p>
           </div>
           <ArrowRight className="h-5 w-5 text-primary-glow mt-2 shrink-0" />
@@ -1282,8 +1224,7 @@ function ModePicker({ onPick, onBack }: { onPick: (m: SimMode) => void; onBack?:
           🌎 Ou treine por estado
         </p>
         <p className="text-xs text-muted-foreground mb-3">
-          As 30 questões do simulado estadual, com 20 acertos para passar — iguais para todos os
-          estados, com o selo do estado escolhido.
+          As 30 questões do simulado estadual. 20 acertos para passar.
         </p>
         <div className="flex flex-col sm:flex-row gap-2">
           <select
@@ -1333,12 +1274,14 @@ function ResultScreen({
   questions,
   answers,
   score,
+  elapsed,
   concluidos,
   onRestart,
 }: {
   questions: Question[];
   answers: (number | null)[];
   score: number;
+  elapsed: number;
   concluidos: number;
   onRestart: () => void;
 }) {
@@ -1433,9 +1376,10 @@ function ResultScreen({
       </div>
 
       {/* Métricas */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-6">
         <MetricCard label="Acertos" value={`${score} (${accuracy}%)`} accent="success" />
         <MetricCard label="Erros" value={`${errors.length} (${errorPct}%)`} accent="destructive" />
+        <MetricCard label="Tempo" value={fmtTime(elapsed)} accent="primary" />
         <MetricCard label="Aproveitamento" value={`${accuracy}%`} accent="primary" />
         <MetricCard label="Status" value={approved ? "Aprovado" : "Reprovado"} accent={approved ? "success" : "destructive"} />
       </div>
@@ -1744,8 +1688,8 @@ function ReviewCard({
                 </p>
               )}
 
-              <div className="rounded-xl border border-primary/30 bg-primary/10 p-3">
-                <p className="text-[11px] uppercase tracking-widest text-primary-glow font-bold flex items-center gap-1.5 mb-1">
+              <div className="rounded-xl border border-pink-accent/30 bg-pink-accent/10 p-3">
+                <p className="text-[11px] uppercase tracking-widest text-pink-accent font-bold flex items-center gap-1.5 mb-1">
                   <Brain className="h-3.5 w-3.5" /> Gancho de memória
                 </p>
                 <p className="text-sm text-foreground/90 leading-relaxed">

@@ -222,6 +222,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-glow: var(--primary-glow);
+  --color-pink-accent: var(--pink-accent);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -289,8 +290,8 @@
   --glass-dur: 220ms;
 
   /* Manchas de cor do fundo (o que o vidro refrata).
-     --blob-1 segue o primário do tema (rosa/azul) automaticamente. */
-  --blob-1: color-mix(in oklab, var(--primary, oklch(0.65 0.22 15)) 34%, transparent);
+     --blob-1 segue o primário do tema (amarelo no escuro) automaticamente. */
+  --blob-1: color-mix(in oklab, var(--primary, oklch(0.83 0.17 92)) 34%, transparent);
   --blob-2: oklch(0.62 0.15 305 / 0.2); /* frio: violeta */
   --blob-3: oklch(0.66 0.11 220 / 0.16); /* frio: azul-ciano */
 
@@ -303,10 +304,13 @@
   --popover: oklch(0.20 0.02 260);
   --popover-foreground: oklch(0.98 0.005 250);
 
-  /* Primary — rose/pink gradient accent */
-  --primary: oklch(0.65 0.22 15);
-  --primary-foreground: oklch(0.98 0.005 250);
-  --primary-glow: oklch(0.75 0.20 350);
+  /* Primary — amarelo/dourado (cor de advertência no trânsito).
+     No claro continua azul Detran (amarelo não contrasta em fundo claro).
+     O rosa vive como acento secundário em toques pequenos (gancho de memória). */
+  --primary: oklch(0.83 0.17 92);
+  --primary-foreground: oklch(0.22 0.03 90);
+  --primary-glow: oklch(0.88 0.15 95);
+  --pink-accent: oklch(0.70 0.20 350);
 
   --secondary: oklch(0.25 0.02 260);
   --secondary-foreground: oklch(0.98 0.005 250);
@@ -328,9 +332,9 @@
 
   --border: oklch(0.28 0.02 260 / 0.6);
   --input: oklch(0.25 0.02 260 / 0.8);
-  --ring: oklch(0.65 0.22 15);
+  --ring: oklch(0.83 0.17 92);
 
-  --chart-1: oklch(0.65 0.22 15);
+  --chart-1: oklch(0.83 0.17 92);
   --chart-2: oklch(0.72 0.18 150);
   --chart-3: oklch(0.82 0.16 85);
   --chart-4: oklch(0.65 0.22 25);
