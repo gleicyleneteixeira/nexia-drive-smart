@@ -33,7 +33,7 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 
-// Pré-teste por link: banco fixo de 90 questões (PRE_TESTE_IDS), cada tentativa
+// Pré-teste por link: banco fixo de 91 questões (PRE_TESTE_IDS), cada tentativa
 // sorteia 30 delas, sem repetir. NÃO aparece em nenhum menu, aba ou tela do
 // app — só abre quem tem o link com o código certo.
 // Regra de resultado: quem abre pelo link NÃO vê o resultado na tela — a tela
@@ -62,7 +62,7 @@ function getMemoryHook(q: Question): string {
   return CATEGORY_HOOKS[q.category];
 }
 
-/** Sorteia 30 questões do banco de 90 do pré-teste, sem repetir. */
+/** Sorteia 30 questões do banco de 91 do pré-teste, sem repetir. */
 function drawPreTeste(): Question[] {
   const byId = new Map(getQuestionBank().map((q) => [q.id, q]));
   const ids = [...PRE_TESTE_IDS];

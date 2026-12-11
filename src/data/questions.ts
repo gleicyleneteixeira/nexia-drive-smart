@@ -27761,6 +27761,81 @@ const QUESTIONS_B: Question[] = [
         difficulty: 2,
         origin: "detranmg"
     },
+    {
+        id: "estac_angulo_01",
+        category: "infracoes",
+        statement: "Em uma rua sem placa nem pintura indicando vagas em ângulo, o condutor estaciona o carro inclinado em relação ao meio-fio. O que diz o CTB sobre essa situação?",
+        options: ["É permitido, pois o estacionamento em ângulo vale em qualquer via.", "É permitido, desde que o carro não atrapalhe o fluxo de veículos.", "É infração média, pois sem placa o carro fica paralelo ao meio-fio.", "É permitido somente em vias de mão dupla com estacionamento liberado."],
+        correctIndex: 2,
+        explanation: "Correta letra C: o art. 48 exige o veículo no sentido do fluxo, paralelo ao bordo da pista e junto à guia, admitidas só as exceções devidamente sinalizadas; estacionar em ângulo sem sinalização é estacionar em desacordo com as posições do CTB, infração média (art. 181, IV), com multa e remoção.",
+        legalBase: "Art. 48 e art. 181, IV do CTB",
+        commonMistake: "Muita gente acha que basta não atrapalhar o fluxo, mas o ângulo só vale onde a sinalização permite.",
+        tip: "Sem placa de ângulo, o carro fica paralelo ao meio-fio.",
+        memoryHook: "Ângulo sem placa = infração média.",
+        incidence: "media",
+        trap: true,
+        difficulty: 2
+    },
+    {
+        id: "sinistro_colisao_misteriosa_01",
+        category: "direcao-defensiva",
+        statement: "Um carro sai da pista sozinho, sem outro veículo envolvido, e bate forte numa árvore. Ninguém sabe ao certo o que provocou a saída de pista. Pelo Manual de Formação de Condutores, esse sinistro é a:",
+        options: ["colisão em cruzamento, pois a perda de controle aconteceu dentro da via.", "colisão misteriosa, pois só há um veículo e a causa é difícil de entender.", "colisão com o veículo da frente, pois o carro seguia outro veículo na pista.", "colisão em ultrapassagem, pois o condutor tentava passar outro carro."],
+        correctIndex: 1,
+        explanation: "Correta letra B: a colisão misteriosa envolve apenas um veículo e seu nome vem do fato de que dificilmente se entende a sua razão; no geral é um sinistro violento. Para evitar: manter o veículo em boas condições e prestar atenção na via.",
+        legalBase: "Manual de Formação de Condutores",
+        commonMistake: "Muita gente confunde com colisão em ultrapassagem, mas a misteriosa não envolve outro veículo.",
+        tip: "Um veículo só e causa difícil de entender: colisão misteriosa.",
+        memoryHook: "Misteriosa = um carro só, sem explicação clara.",
+        incidence: "media",
+        trap: true,
+        difficulty: 2
+    },
+    {
+        id: "sinistro_frente_frente_01",
+        category: "direcao-defensiva",
+        statement: "Em uma reta, um condutor tenta ultrapassar sem visibilidade suficiente e se choca com o carro que vinha no sentido contrário. Pelo Manual de Formação de Condutores, esse sinistro, o de maior índice de mortalidade, é a:",
+        options: ["colisão em cruzamento, pois os dois veículos se encontraram na via.", "colisão com o veículo de trás, pois o carro vinha atrás na ultrapassagem.", "colisão frente com frente, pois os dois veículos se chocaram de frente.", "colisão misteriosa, pois ninguém sabe ao certo o que provocou a batida."],
+        correctIndex: 2,
+        explanation: "Correta letra C: a colisão frente com frente tem o maior índice de mortalidade; em retas, costuma vir de ultrapassagem sem visibilidade suficiente; em curvas, de velocidade incompatível, pneus ruins ou ultrapassagem irregular.",
+        legalBase: "Manual de Formação de Condutores",
+        commonMistake: "Muita gente marca cruzamento, mas o choque foi na reta, de frente, por ultrapassagem sem visibilidade.",
+        tip: "Frente com frente = maior mortalidade; em reta, ultrapassagem sem ver.",
+        memoryHook: "De frente, na reta, sem ver: frente com frente mata mais.",
+        incidence: "alta",
+        trap: true,
+        difficulty: 2
+    },
+    {
+        id: "sinistro_cruzamento_01",
+        category: "direcao-defensiva",
+        statement: "Em um cruzamento, um condutor com pressa vira à esquerda sem olhar e bate no carro que vinha no sentido contrário. Esse sinistro é um exemplo de:",
+        options: ["colisão em cruzamento, causada pela pressa na conversão à esquerda.", "colisão com o veículo da frente, causada pela falta de distância de segurança.", "colisão misteriosa, causada por motivo difícil de entender.", "colisão em ultrapassagem, causada pela falta de avaliação do espaço."],
+        correctIndex: 0,
+        explanation: "Correta letra A: um terço dos sinistros acontece em cruzamentos; as principais causas são a pressa na conversão à esquerda, o desconhecimento das regras, a falta de visibilidade e as manobras inesperadas.",
+        legalBase: "Manual de Formação de Condutores",
+        commonMistake: "Muita gente marca ultrapassagem, mas não houve ultrapassagem: foi uma conversão à esquerda no cruzamento.",
+        tip: "Pressa para virar à esquerda no cruzamento: colisão em cruzamento.",
+        memoryHook: "Esquerda com pressa no cruzamento: bateu.",
+        incidence: "media",
+        trap: true,
+        difficulty: 2
+    },
+    {
+        id: "sinistro_oque_e_01",
+        category: "legislacao",
+        statement: "Um carro fura o pneu, para no acostamento e ninguém se machuca, nem há dano a nada. Isso é um sinistro de trânsito?",
+        options: ["Sim, porque todo evento com veículo em via pública é sinistro.", "Sim, porque o pneu furado é falha mecânica e falha mecânica é sinistro.", "Não, pois sinistro exige dano ao veículo ou lesão a alguém.", "Não, porque sinistro só existe quando há colisão entre dois veículos."],
+        correctIndex: 2,
+        explanation: "Correta letra C: pela NBR 10697, sinistro de trânsito é todo evento que resulte em dano ao veículo ou à sua carga, ou em lesões a pessoas ou animais, com ao menos uma das partes em movimento; sem dano e sem lesão, não é sinistro — é só uma pane.",
+        legalBase: "ABNT NBR 10697",
+        commonMistake: "Muita gente acha que qualquer problema na via é sinistro, mas sem dano e sem lesão não é.",
+        tip: "Sem dano e sem lesão, não é sinistro.",
+        memoryHook: "Sinistro precisa de dano ou lesão.",
+        incidence: "media",
+        trap: true,
+        difficulty: 2
+    },
 ];
 
 export const QUESTIONS: Question[] = [...QUESTIONS_A, ...QUESTIONS_B];
@@ -27909,8 +27984,8 @@ export const REAL_EXAM_IDS = [
     "detran_fadiga_parar_01",
 ];
 
-// Pré-teste por link (90 questões fixas: 61 da lista da usuária + vias
-// terrestres + 28 extras no mesmo nível). Cada tentativa sorteia 30 delas.
+// Pré-teste por link (91 questões fixas: 61 da lista da usuária + vias
+// terrestres + 28 extras no mesmo nível + 1 vaga de idoso sem credencial). Cada tentativa sorteia 30 delas.
 export const PRE_TESTE_IDS = [
     "preteste_01",
     "preteste_02",
@@ -28002,6 +28077,7 @@ export const PRE_TESTE_IDS = [
     "qp26",
     "q49",
     "prova_geral_06",
+    "go_prova_09",
 ];
 
 export function shuffleQuestionList(list: Question[]): Question[] {
