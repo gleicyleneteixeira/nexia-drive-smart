@@ -321,6 +321,8 @@ function SimuladoPage() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
+  // Explicação recolhida por padrão (um toque expande) — economiza espaço na tela
+  const [showExplanation, setShowExplanation] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [resumed, setResumed] = useState(false);
@@ -439,6 +441,11 @@ function SimuladoPage() {
       mode: mode ?? undefined,
     });
   }, [hydrated, questions, index, selected, answers, mode]);
+
+  // Explicação recolhida por padrão: ao trocar de questão, começa fechada
+  useEffect(() => {
+    setShowExplanation(false);
+  }, [index]);
 
   // Auto-início via query param (usado pelo banner "Ir p/ Simulado"):
   // modo=completo -> Simulado Geral (30 questões); categoria=X -> Simulado por categoria.
@@ -865,11 +872,30 @@ function SimuladoPage() {
 
                 </div>
 
-                {/* DICA / FEEDBACK — só no mobile; no desktop o gabarito vive na lateral */}
+                {/* DICA / FEEDBACK — só no mobile; no desktop o gabarito vive na lateral.
+                    Recolhido por padrão para economizar espaço: um toque expande no lugar. */}
                 <AnimatePresence>
                   {selected !== null && (
-                    <div className="mt-3 h-44 md:h-52 shrink-0 overflow-y-auto rounded-2xl lg:hidden">
-                      <DetailedFeedback q={q} selected={selected} />
+                    <div className="mt-3 shrink-0 lg:hidden">
+                      <button
+                        type="button"
+                        onClick={() => setShowExplanation((v) => !v)}
+                        aria-expanded={showExplanation}
+                        className="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary-glow hover:bg-primary/10 transition"
+                      >
+                        <Lightbulb className="h-4 w-4 shrink-0" />
+                        {showExplanation ? "Ocultar explicação" : "Ver explicação"}
+                        {showExplanation ? (
+                          <ChevronUp className="h-4 w-4 shrink-0" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 shrink-0" />
+                        )}
+                      </button>
+                      {showExplanation && (
+                        <div className="mt-2 h-44 md:h-52 overflow-y-auto rounded-2xl">
+                          <DetailedFeedback q={q} selected={selected} />
+                        </div>
+                      )}
                     </div>
                   )}
                 </AnimatePresence>
@@ -921,9 +947,31 @@ function SimuladoPage() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="min-h-0 flex-1 overflow-y-auto rounded-2xl"
+                  className={
+                    showExplanation
+                      ? "min-h-0 flex-1 flex flex-col gap-2"
+                      : "shrink-0 flex flex-col gap-2"
+                  }
                 >
-                  <DetailedFeedback q={q} selected={selected} />
+                  <button
+                    type="button"
+                    onClick={() => setShowExplanation((v) => !v)}
+                    aria-expanded={showExplanation}
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary-glow hover:bg-primary/10 transition"
+                  >
+                    <Lightbulb className="h-4 w-4 shrink-0" />
+                    {showExplanation ? "Ocultar explicação" : "Ver explicação"}
+                    {showExplanation ? (
+                      <ChevronUp className="h-4 w-4 shrink-0" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 shrink-0" />
+                    )}
+                  </button>
+                  {showExplanation && (
+                    <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl">
+                      <DetailedFeedback q={q} selected={selected} />
+                    </div>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
