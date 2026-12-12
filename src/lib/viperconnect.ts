@@ -418,6 +418,27 @@ export async function dispatchViperConnectWelcome(
   if (s.access_enabled === "true" && email) {
     parts.push(...parseStoredMessage(s.access_message || WELCOME_ACCESS_DEFAULT));
   }
+  // Convite do grupo (Mão na Roda) junto da boas-vindas de quem pagou —
+  // a adição automática nem sempre funciona, então o convite vai na
+  // mensagem e a pessoa entra clicando. O link é o mesmo do popup da
+  // plataforma (app_settings.whatsapp_group_link, editável no admin).
+  // Quem é "liberado" não recebe boas-vindas, logo não recebe o convite.
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: row } = await supabaseAdmin
+      .from("app_settings")
+      .select("value")
+      .eq("key", "whatsapp_group_link")
+      .maybeSingle();
+    const groupLink = (row?.value ?? "").trim();
+    if (groupLink) {
+      parts.push(
+        `🎉 E tem mais, {nome}: quem compra entra no nosso grupo exclusivo de alunos no WhatsApp, o *Mão na Roda*! Se você ainda não entrou, é só clicar aqui: ${groupLink}`,
+      );
+    }
+  } catch {
+    /* sem link configurado — a boas-vindas segue sem o convite */
+  }
   const res = await sendWhatsAppSequence({
     to: phone,
     body: s.welcome_message || "Olá {nome}!",
