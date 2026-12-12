@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { fetchLibraryItem, type LibraryItem } from "@/lib/library";
 import { ArrowLeft, ExternalLink, Loader2, Lock, Volume2, VolumeX, ArrowRight, BookOpen, Download } from "lucide-react";
-import { PdfFlipbook } from "@/components/PdfFlipbook";
+import { PdfReader } from "@/components/PdfReader";
 import { Button } from "@/components/ui/button";
 import { baixarArquivo, nomeArquivoPdf } from "@/lib/download";
 import { useState, useEffect, useRef } from "react";
@@ -135,7 +135,11 @@ function ItemViewer() {
         <LibraryCarouselViewer item={item} slides={slides} />
       ) : (
         <>
-          {item.item_type === "pdf" && <PdfFlipbook url={item.url} />}
+          {item.item_type === "pdf" && (
+            <div className="h-[calc(100dvh-11rem)] min-h-[520px]">
+              <PdfReader url={item.url} title={item.title} className="h-full" />
+            </div>
+          )}
 
           {item.item_type === "heyzine" && (
             <div className="w-full aspect-[4/3] md:aspect-video glass rounded-2xl overflow-hidden">

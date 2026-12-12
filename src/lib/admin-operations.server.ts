@@ -2058,10 +2058,24 @@ export const sendViperConnectWelcome = createServerFn({ method: "POST" })
     return { success: true };
   });
 
+/** Gera um link do pré-teste válido por 24h (aba Pré-teste do admin). */
+export const mintPreTesteLink = createServerFn({ method: "POST" }).handler(async () => {
+  const { mintPreTesteCodigo } = await import("@/lib/pre-teste.server");
+  return mintPreTesteCodigo();
+});
+
+/** Confere se o código do link do pré-teste ainda vale (abertura da página). */
+export const validatePreTesteCodigo = createServerFn({ method: "POST" })
+  .inputValidator((d: { codigo: string }) => d)
+  .handler(async ({ data }) => {
+    const { checkPreTesteCodigo } = await import("@/lib/pre-teste.server");
+    return { status: checkPreTesteCodigo(data.codigo) };
+  });
+
 /**
  * Pré-teste por link: envia o resultado (acertos de 30, se passou, e as
  * questões que errou com as respostas certas) no WhatsApp de quem fez o
- * pré-teste. Só aceita com o código do link — sem ele, nada é enviado.
+ * pré-teste. Só aceita com um link válido (24h) — sem ele, nada é enviado.
  * O número é só o de quem fez; nunca envia para outro número.
  */
 export const sendPreTesteResult = createServerFn({ method: "POST" })
@@ -2076,8 +2090,9 @@ export const sendPreTesteResult = createServerFn({ method: "POST" })
     }) => d,
   )
   .handler(async ({ data }) => {
-    const { PRE_TESTE_TOKEN, PRE_TESTE_TOTAL, buildPreTesteResultParts } = await import("@/lib/pre-teste");
-    if (data.token !== PRE_TESTE_TOKEN) throw new Error("Link inválido.");
+    const { PRE_TESTE_TOTAL, buildPreTesteResultParts } = await import("@/lib/pre-teste");
+    const { preTesteCodigoAceito } = await import("@/lib/pre-teste.server");
+    if (!preTesteCodigoAceito(data.token)) throw new Error("Link inválido ou expirado.");
     if (data.total !== PRE_TESTE_TOTAL) throw new Error("Resultado inválido.");
     if (!Number.isInteger(data.score) || data.score < 0 || data.score > data.total) {
       throw new Error("Resultado inválido.");

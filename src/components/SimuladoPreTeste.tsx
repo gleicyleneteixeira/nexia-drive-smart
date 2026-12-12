@@ -9,7 +9,7 @@ import {
   type Question,
   type Category,
 } from "@/data/questions";
-import { PRE_TESTE_TOKEN, PRE_TESTE_TOTAL, PRE_TESTE_PASS_SCORE } from "@/lib/pre-teste";
+import { PRE_TESTE_TOTAL, PRE_TESTE_PASS_SCORE } from "@/lib/pre-teste";
 import { SUPER_ADMIN_EMAIL } from "@/lib/library";
 import { normalizePhone } from "@/lib/viperconnect";
 import { Placa } from "@/components/Placa";
@@ -88,7 +88,24 @@ type SendStatus = "idle" | "sending" | "sent" | "error";
 export function SimuladoPreTeste({ codigo }: { codigo: string }) {
   const { user, profile } = useAuth();
   const isSuper = user?.email === SUPER_ADMIN_EMAIL;
-  const valid = codigo === PRE_TESTE_TOKEN;
+
+  // Link válido por 24h: a conferência é no servidor (assinatura + prazo).
+  const [linkStatus, setLinkStatus] = useState<"checking" | "valid" | "expired" | "invalid">("checking");
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { validatePreTesteCodigo } = await import("@/lib/admin-operations.server");
+        const res = await validatePreTesteCodigo({ data: { codigo } });
+        if (!cancelled) setLinkStatus(res.status);
+      } catch {
+        if (!cancelled) setLinkStatus("invalid");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [codigo]);
 
   const [phase, setPhase] = useState<Phase>("intro");
   const [name, setName] = useState("");
@@ -211,20 +228,29 @@ export function SimuladoPreTeste({ codigo }: { codigo: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, isSuper]);
 
-  if (!valid) {
+  if (linkStatus !== "valid") {
+    const expired = linkStatus === "expired";
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <div className="glass rounded-3xl p-8 shadow-card">
-          <h1 className="text-xl font-display font-bold mb-2">Link inválido</h1>
+          <h1 className="text-xl font-display font-bold mb-2">
+            {linkStatus === "checking" ? "Verificando o link…" : expired ? "Este link expirou" : "Link inválido"}
+          </h1>
           <p className="text-sm text-muted-foreground mb-6">
-            Este link do pré-teste não existe ou foi alterado. Peça o link atualizado para quem te enviou.
+            {linkStatus === "checking"
+              ? "Um instante."
+              : expired
+                ? "Este link do pré-teste valia por 24 horas e já venceu. Peça um link novo para quem te enviou."
+                : "Este link do pré-teste não existe ou foi alterado. Peça o link atualizado para quem te enviou."}
           </p>
-          <Link
-            to="/"
-            className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow"
-          >
-            Voltar ao início
-          </Link>
+          {linkStatus !== "checking" && (
+            <Link
+              to="/"
+              className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow"
+            >
+              Voltar ao início
+            </Link>
+          )}
         </div>
       </div>
     );

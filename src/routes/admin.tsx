@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchLibraryItems, checkIsAdmin, SUPER_ADMIN_EMAIL, CRONOGRAMA_BOOK_KEY, fetchCronogramaBookId, type LibraryItem, type LibraryItemType } from "@/lib/library";
 import { QUESTIONS, CATEGORY_LABELS, INCIDENCE_META, getQuestionBank, getDisabledQuestionIds, setQuestionOverrides, shuffleOptions, PRE_TESTE_IDS, type Question, type Category } from "@/data/questions";
-import { PRE_TESTE_TOKEN, PRE_TESTE_TOTAL, PRE_TESTE_PASS_SCORE } from "@/lib/pre-teste";
+import { PRE_TESTE_TOTAL, PRE_TESTE_PASS_SCORE } from "@/lib/pre-teste";
 import { useQuestionBank } from "@/hooks/use-question-bank";
 import { Placa, PLACA_SVG_IDS, type PlacaId } from "@/components/Placa";
 import { cn } from "@/lib/utils";
@@ -52,7 +52,7 @@ import * as XLSX from "xlsx";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { useServerFn } from "@tanstack/react-start";
 import { adminResetUserPassword, getSalesReport, type SalesReportProfile } from "@/lib/admin-users.functions";
-import { sendPasswordReset, deleteUser, deactivateUser, sendViperConnectWelcome, sendWaTest, listViperSessions, listPaidNotInGroup, addUsersToGroup } from "@/lib/admin-operations.server";
+import { sendPasswordReset, deleteUser, deactivateUser, sendViperConnectWelcome, sendWaTest, listViperSessions, listPaidNotInGroup, addUsersToGroup, mintPreTesteLink } from "@/lib/admin-operations.server";
 import {
   WA_TEMPLATE_META,
   WA_DEFAULT_MESSAGES,
@@ -242,7 +242,7 @@ function AdminDashboard({ email, onSignOut }: { email: string | null; onSignOut:
   const menuItems = [
     { id: "sales", label: "Vendas", icon: ShoppingBag },
     { id: "users", label: "Usuários", icon: Users },
-    { id: "library", label: "Biblioteca", icon: Upload },
+    { id: "library", label: "Postar", icon: Upload },
     { id: "videos", label: "Vídeos", icon: Video },
     { id: "questoes", label: "Questões", icon: ListChecks },
     { id: "ratings", label: "Avaliações", icon: Star },
@@ -438,23 +438,36 @@ function dayKey(iso: string): string {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
-// Pré-teste por link — aba só da super admin. O link é montado com o token
-// de src/lib/pre-teste.ts; trocar o token lá troca o link aqui sozinho.
-// Nada aqui muda o sorteio, a rota ou o envio do resultado no WhatsApp.
+// Pré-teste por link — aba só da super admin. Cada link é gerado aqui e vale
+// 24 horas; depois do prazo, quem abrir vê "link expirou" (cópias repassadas
+// morrem junto). Gerar outro link não cancela os anteriores.
 export function PreTestePanel() {
   const [copied, setCopied] = useState(false);
-  const link =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/pre-teste/${PRE_TESTE_TOKEN}`
-      : `/pre-teste/${PRE_TESTE_TOKEN}`;
+  const [generating, setGenerating] = useState(false);
+  const [generated, setGenerated] = useState<{ link: string; expiresAt: string } | null>(null);
+  const mintLinkFn = useServerFn(mintPreTesteLink);
+
+  async function generateLink() {
+    setGenerating(true);
+    try {
+      const res = await mintLinkFn();
+      setGenerated({ link: `${window.location.origin}/pre-teste/${res.codigo}`, expiresAt: res.expiresAt });
+      setCopied(false);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Não foi possível gerar o link.");
+    } finally {
+      setGenerating(false);
+    }
+  }
 
   async function copyLink() {
+    if (!generated) return;
     try {
-      await navigator.clipboard.writeText(link);
+      await navigator.clipboard.writeText(generated.link);
     } catch {
       // Fallback para navegadores sem acesso à área de transferência.
       const ta = document.createElement("textarea");
-      ta.value = link;
+      ta.value = generated.link;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
@@ -464,6 +477,15 @@ export function PreTestePanel() {
     toast.success("Link copiado");
     setTimeout(() => setCopied(false), 2000);
   }
+
+  const expiresLabel = generated
+    ? new Date(generated.expiresAt).toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : null;
 
   return (
     <div className="space-y-6">
@@ -475,25 +497,44 @@ export function PreTestePanel() {
           resultado na tela — recebe no WhatsApp com a nota e as questões que errou.
           Você, como super admin, faz o teste pelo link e vê o resultado na tela.
         </p>
-        <div className="flex flex-col sm:flex-row gap-2">
-          <Input
-            value={link}
-            readOnly
-            onFocus={(e) => e.target.select()}
-            aria-label="Link do pré-teste"
-            className="flex-1"
-          />
-          <div className="flex gap-2">
-            <Button onClick={copyLink}>
-              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {copied ? "Copiado!" : "Copiar link"}
-            </Button>
-            <Button variant="outline" onClick={() => window.open(link, "_blank")}>
-              <ExternalLink className="h-4 w-4" />
-              Abrir pré-teste
-            </Button>
-          </div>
-        </div>
+        <p className="text-sm text-muted-foreground">
+          Gere um link válido por <strong>24 horas</strong> e envie para a pessoa. Depois
+          do prazo o link expira — inclusive cópias que ela repassar. Gerar outro link
+          não cancela os anteriores.
+        </p>
+        {generated ? (
+          <>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <Input
+                value={generated.link}
+                readOnly
+                onFocus={(e) => e.target.select()}
+                aria-label="Link do pré-teste"
+                className="flex-1"
+              />
+              <div className="flex gap-2">
+                <Button onClick={copyLink}>
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  {copied ? "Copiado!" : "Copiar link"}
+                </Button>
+                <Button variant="outline" onClick={() => window.open(generated.link, "_blank")}>
+                  <ExternalLink className="h-4 w-4" />
+                  Abrir pré-teste
+                </Button>
+                <Button variant="outline" onClick={generateLink} disabled={generating}>
+                  {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  Gerar outro
+                </Button>
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">Válido até {expiresLabel}.</p>
+          </>
+        ) : (
+          <Button onClick={generateLink} disabled={generating}>
+            {generating ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+            Gerar link de 24h
+          </Button>
+        )}
       </div>
     </div>
   );
@@ -3733,6 +3774,30 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
   const qc = useQueryClient();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [topic, setTopic] = useState("");
+  const [topicSuggestions, setTopicSuggestions] = useState<string[]>([
+    "Direção defensiva",
+    "Legislação",
+    "Mecânica básica",
+    "Resumão",
+    "Placas",
+    "Infrações",
+    "Primeiros socorros",
+  ]);
+
+  // Sugestões de tópico: os que já existem nos posts + os exemplos.
+  useEffect(() => {
+    supabase
+      .from("library_items")
+      .select("topic")
+      .not("topic", "is", null)
+      .then(({ data }) => {
+        const existentes = [...new Set((data ?? []).map((r) => r.topic).filter(Boolean))] as string[];
+        if (existentes.length) {
+          setTopicSuggestions((prev) => [...new Set([...existentes, ...prev])]);
+        }
+      });
+  }, []);
   const [itemType, setItemType] = useState<LibraryItemType>("pdf");
   const [url, setUrl] = useState("");
   const [coverUrl, setCoverUrl] = useState("");
@@ -3795,7 +3860,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
     setPdfFile(f);
     setBanner({
       kind: "busy",
-      msg: `Arquivo selecionado: ${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB) — clique em "Adicionar à biblioteca".${avisoTamanho(f)}`,
+      msg: `Arquivo selecionado: ${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB) — clique em "Postar".${avisoTamanho(f)}`,
     });
   }
 
@@ -3819,7 +3884,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
             vaiParaPdf ? "é um PDF" : "não é uma imagem"
           } e não serve de capa — MOVI para o campo "${
             vaiParaPdf ? "Arquivo PDF" : "Arquivo de Áudio"
-          }" lá em cima. Confira o chip verde e clique em "Adicionar à biblioteca".`,
+          }" lá em cima. Confira o chip verde e clique em "Postar".`,
         });
         return;
       }
@@ -3887,6 +3952,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
           const draft = JSON.parse(raw);
           if (draft.title) setTitle(draft.title);
           if (draft.description) setDescription(draft.description);
+          if (draft.topic) setTopic(draft.topic);
           if (draft.itemType) setItemType(draft.itemType);
           if (draft.url) setUrl(draft.url);
           if (draft.coverUrl) setCoverUrl(draft.coverUrl);
@@ -3911,6 +3977,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
       const draft = {
         title,
         description,
+        topic,
         itemType,
         url,
         coverUrl,
@@ -3923,12 +3990,13 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
       };
       localStorage.setItem("nexia:admin:draft_library_item", JSON.stringify(draft));
     }
-  }, [editing, title, description, itemType, url, coverUrl, isPaid, priceCents, published, moduleType, narrated, slides]);
+  }, [editing, title, description, topic, itemType, url, coverUrl, isPaid, priceCents, published, moduleType, narrated, slides]);
 
   useEffect(() => {
     if (editing) {
       setTitle(editing.title);
       setDescription(editing.description ?? "");
+      setTopic(editing.topic ?? "");
       setItemType(editing.item_type);
       setUrl(editing.url);
       setCoverUrl(editing.cover_url ?? "");
@@ -3967,7 +4035,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
   }, [editing]);
 
   function reset() {
-    setTitle(""); setDescription(""); setItemType("pdf"); setUrl("");
+    setTitle(""); setDescription(""); setTopic(""); setItemType("pdf"); setUrl("");
     setCoverUrl(""); setIsPaid(false); setPriceCents(""); setPublished(true);
     setCapaAutoAtiva(true);
     setPdfFile(null); setCoverFile(null); setModuleType("teorico");
@@ -4082,6 +4150,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
       const payload = {
         title,
         description: description || null,
+        topic: topic.trim() || null,
         item_type: itemType,
         url: finalUrl,
         cover_url: finalCover || null,
@@ -4094,22 +4163,33 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
       };
 
       let savedId: string | null = editing ? editing.id : null;
-      setBanner({ kind: "busy", msg: "Salvando o item na biblioteca…" });
-      if (editing) {
-        const { error } = await supabase.from("library_items").update(payload).eq("id", editing.id);
-        if (error) throw error;
-        toast.success("Atualizado");
-      } else {
+      setBanner({ kind: "busy", msg: "Postando…" });
+      const tentarSalvar = async (p: Record<string, unknown>) => {
+        if (editing) {
+          const { error } = await supabase.from("library_items").update(p).eq("id", editing.id);
+          return { error, id: editing.id as string | null };
+        }
         const { data: { user } } = await supabase.auth.getUser();
         const { data: ins, error } = await supabase
           .from("library_items")
-          .insert({ ...payload, created_by: user?.id })
+          .insert({ ...p, created_by: user?.id })
           .select("id")
           .single();
-        if (error) throw error;
-        savedId = ins.id;
-        toast.success("Item adicionado");
+        return { error, id: (ins?.id as string | undefined) ?? null };
+      };
+      let salvo = await tentarSalvar(payload);
+      // Antes da atualização do banco, a coluna topic não existe: salva sem
+      // o tópico em vez de perder o post.
+      if (salvo.error && /topic/i.test(salvo.error.message)) {
+        const { topic: _ignorado, ...semTopico } = payload;
+        salvo = await tentarSalvar(semTopico);
+        if (!salvo.error) {
+          toast.warning("Post salvo — o tópico só grava depois da atualização do banco.");
+        }
       }
+      if (salvo.error) throw salvo.error;
+      savedId = salvo.id;
+      toast.success(editing ? "Atualizado" : "Postado");
       // VÍNCULO ÚNICO do livrinho do cronograma (só vale p/ PDF): upsert por
       // chave sobrescreve o anterior — sempre há no máximo um vinculado.
       if (itemType === "pdf" && savedId) {
@@ -4137,7 +4217,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
         ` — ${published ? "PUBLICADO" : "RASCUNHO (não publicado)"}` +
         (finalUrl ? ` — ${finalUrl}` : "");
       setBanner({ kind: "ok", msg: resumo });
-      toast.success(editing ? "Item atualizado" : "Item adicionado à biblioteca");
+      toast.success(editing ? "Item atualizado" : "Postado no feed");
 
       reset();
       onDone();
@@ -4227,6 +4307,27 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
       <div>
         <Label>Descrição</Label>
         <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} />
+        <p className="text-xs text-muted-foreground mt-1">
+          É a legenda do post. Use #hashtags (ex.: #cadeirinha) — a busca do feed acha por elas.
+        </p>
+      </div>
+
+      <div>
+        <Label>Tópico</Label>
+        <Input
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+          placeholder="Ex.: Direção defensiva, Legislação, Mecânica básica, Resumão…"
+          list="library-topics"
+        />
+        <datalist id="library-topics">
+          {topicSuggestions.map((t) => (
+            <option key={t} value={t} />
+          ))}
+        </datalist>
+        <p className="text-xs text-muted-foreground mt-1">
+          Vira filtro no feed: quem quiser estudar só mecânica básica filtra por esse tópico.
+        </p>
       </div>
 
       {itemType === "pdf" && (
@@ -4688,8 +4789,8 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
           : editing
             ? "Salvar alterações"
             : banner?.kind === "ok"
-              ? "Adicionar outro item"
-              : "Adicionar à biblioteca"}
+              ? "Postar outro"
+              : "Postar"}
       </Button>
     </form>
   );

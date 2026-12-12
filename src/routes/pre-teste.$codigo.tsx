@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SimuladoPreTeste } from "@/components/SimuladoPreTeste";
 
 // Pré-teste por link: rota própria, não listada em nenhum menu, aba ou tela.
-// Só abre com o código certo na URL (ex.: /pre-teste/pt-mmUEuUz9F1gb).
+// Só abre com um link válido gerado na aba Pré-teste do admin (vale 24h).
 export const Route = createFileRoute("/pre-teste/$codigo")({
   component: PreTestePage,
 });
