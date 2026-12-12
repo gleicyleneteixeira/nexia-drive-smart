@@ -642,6 +642,18 @@ export const activateUser = createServerFn({ method: "POST" })
       .eq("id", data.userId);
 
     if (error) throw new Error(error.message);
+
+    // Pago manual (ex.: Pix por fora): mesma regra do pagamento pelo site —
+    // boas-vindas e grupo. "Liberado" (sorteio/trial) fica só com o simulado.
+    if (data.reason === "pago") {
+      try {
+        const { sendPixWelcomeForUser, addBuyerToGroup } = await import("@/lib/viperconnect");
+        await sendPixWelcomeForUser(data.userId);
+        await addBuyerToGroup(data.userId);
+      } catch (err) {
+        console.error("Ativação manual pago: falha em boas-vindas/grupo (acesso segue):", err);
+      }
+    }
     return { ok: true, expiresAt };
   });
 
@@ -746,11 +758,111 @@ export const receivePixConfirmation = createServerFn({ method: "POST" })
       await sendPixWelcomeForUser(data.userId);
     }
 
+    // Adição automática ao grupo "Mão na Roda": o checkout confirma o
+    // pagamento por aqui (polling na Efí) e o webhook nem sempre chega —
+    // sem esta chamada, quem paga por este caminho nunca entra no grupo.
+    // Idempotente (checa se já é participante) e nunca quebra a ativação.
+    try {
+      const { addBuyerToGroup } = await import("@/lib/viperconnect");
+      await addBuyerToGroup(data.userId);
+    } catch (err) {
+      console.error("Grupo: falha na adição após pagamento (ativação segue):", err);
+    }
+
     return { ok: true, activated: true, expiresAt: activatesAt };
   });
 
-export const registerPixPayment = createServerFn({ method: "POST" })
-  .inputValidator((d: { userId: string; amount?: number; planType?: string; expiresAt?: string | null }) => d)
+export type GroupMissingUser = { userId: string; name: string; phone: string; paidAt: string };
+
+/**
+ * Grupo "Mão na Roda": lista quem pagou nos últimos N dias (padrão 3) e
+ * ainda não está no grupo. Só conta quem está com acesso ativo. Serve para
+ * recuperar quem pagou antes da correção do polling — o webhook nem sempre
+ * chega, e esse caminho não adicionava ninguém.
+ */
+export const listPaidNotInGroup = createServerFn({ method: "POST" })
+  .inputValidator((d: { days?: number }) => d)
+  .handler(async ({ data }) => {
+    const days = Math.min(30, Math.max(1, Math.floor(data.days ?? 3)));
+    const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: txs, error } = await supabaseAdmin
+      .from("pix_transactions")
+      .select("user_id, created_at")
+      .eq("status", "CONCLUIDA")
+      .gte("created_at", cutoff)
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    // 1 cobrança por aluno (a mais recente).
+    const latest = new Map<string, string>();
+    for (const tx of txs ?? []) {
+      if (tx.user_id && !latest.has(tx.user_id)) latest.set(tx.user_id, tx.created_at);
+    }
+    // Quem pagou é access_reason="pago": cobre o pagamento pelo site E o
+    // "pago" manual (Pix por fora, sem cobrança no sistema). "Liberado"
+    // (sorteio/trial) NÃO entra — fica só com o simulado.
+    const { data: manualPaid } = await supabaseAdmin
+      .from("profiles")
+      .select("id")
+      .eq("access_reason", "pago")
+      .eq("status", "ativo")
+      .gte("updated_at", cutoff);
+    const ids = new Set<string>([...latest.keys(), ...(manualPaid ?? []).map((p) => p.id)]);
+    if (ids.size === 0) return { totalPaid: 0, inGroup: 0, missing: [] as GroupMissingUser[] };
+    const { data: profiles } = await supabaseAdmin
+      .from("profiles")
+      .select("id, display_name, phone, status, expires_at, updated_at")
+      .in("id", [...ids]);
+    const now = Date.now();
+    const paid = (profiles ?? []).filter((p) => {
+      if (!p.phone?.trim()) return false;
+      if (p.status !== "ativo") return false;
+      if (p.expires_at && new Date(p.expires_at).getTime() <= now) return false;
+      return true;
+    });
+    const { resolveGroupJid, listGroupParticipantPhones, normalizePhone } = await import("@/lib/viperconnect");
+    const groupJid = await resolveGroupJid();
+    if (!groupJid) {
+      throw new Error("Grupo \"Mão na Roda\" não encontrado no WhatsApp — confira o nome do grupo ou configure o JID em system_settings (viperconnect_group_jid).");
+    }
+    const members = await listGroupParticipantPhones(groupJid);
+    if (!members) {
+      throw new Error("Não foi possível listar os participantes do grupo — as rotas de grupo exigem UNOAPI_META_GROUPS_ENABLED=true na instância.");
+    }
+    const isMember = (phone: string) => {
+      if (members.has(phone)) return true;
+      for (const m of members) {
+        if (m.endsWith(phone) || phone.endsWith(m)) return true;
+      }
+      return false;
+    };
+    const missing: GroupMissingUser[] = [];
+    let inGroup = 0;
+    for (const p of paid) {
+      const phone = normalizePhone(p.phone);
+      if (isMember(phone)) {
+        inGroup++;
+        continue;
+      }
+      missing.push({ userId: p.id, name: p.display_name ?? p.id, phone, paidAt: latest.get(p.id) ?? p.updated_at ?? "" });
+    }
+    return { totalPaid: paid.length, inGroup, missing };
+  });
+
+/** Adiciona uma lista de alunos ao grupo "Mão na Roda" (mesma função do pagamento). */
+export const addUsersToGroup = createServerFn({ method: "POST" })
+  .inputValidator((d: { userIds: string[] }) => d)
+  .handler(async ({ data }) => {
+    const { addBuyerToGroup } = await import("@/lib/viperconnect");
+    const results: { userId: string; result: string }[] = [];
+    for (const userId of data.userIds ?? []) {
+      const result = await addBuyerToGroup(userId);
+      results.push({ userId, result });
+    }
+    return { results };
+  });
+
+export const registerPixPayment = createServerFn({ method: "POST" })  .inputValidator((d: { userId: string; amount?: number; planType?: string; expiresAt?: string | null }) => d)
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { getExpiryDate } = await import("@/lib/subscription");
@@ -791,8 +903,15 @@ export const registerPixPayment = createServerFn({ method: "POST" })
     if (profErr) throw new Error("Erro ao ativar usuário: " + profErr.message);
 
     // Boas-vindas: baixa manual também é confirmação de pagamento.
-    const { sendPixWelcomeForUser } = await import("@/lib/viperconnect");
+    const { sendPixWelcomeForUser, addBuyerToGroup } = await import("@/lib/viperconnect");
     await sendPixWelcomeForUser(data.userId);
+
+    // Grupo: baixa manual é pagamento — entra no grupo como qualquer pagante.
+    try {
+      await addBuyerToGroup(data.userId);
+    } catch (err) {
+      console.error("Baixa manual: falha ao adicionar ao grupo (acesso segue):", err);
+    }
 
     return { ok: true, txid, expiresAt };
   });

@@ -18823,10 +18823,10 @@ const QUESTIONS_B: Question[] = [
         category: "placas",
         statement: "Durante uma campanha de conscientização viária em trecho urbano, o condutor observa uma placa educativa com a mensagem \"Use sempre o cinto de segurança\". Qual é o padrão de cores característico das placas educativas na sinalização vertical?",
         options: [
-            "Fundo branco, com tarjas ou bordas e inscrições em preto.",
-            "Fundo azul, com tarjas e símbolos em branco.",
-            "Fundo marrom, com orla e legendas em branco.",
-            "Fundo verde, com borda e setas em branco."
+            "Fundo branco, com tarjas, bordas e inscrições em preto.",
+            "Fundo azul, com tarjas, símbolos e legendas em branco.",
+            "Fundo marrom, com orla externa e legendas em branco.",
+            "Fundo verde, com borda, setas, legendas e orla em branco."
         ],
         correctIndex: 0,
         explanation: "Correta letra A: placas educativas têm fundo branco, com tarjas ou bordas e inscrições em preto, para transmitir mensagens de orientação e conscientização.",
@@ -27833,6 +27833,25 @@ const QUESTIONS_B: Question[] = [
         tip: "Sem dano e sem lesão, não é sinistro.",
         memoryHook: "Sinistro precisa de dano ou lesão.",
         incidence: "media",
+        trap: true,
+        difficulty: 2
+    },
+    {
+        id: "placas_educativas_capacete_01",
+        category: "placas",
+        statement: "Durante uma campanha de conscientização viária em trecho urbano, o condutor observa uma placa educativa com a mensagem \"Não esqueça de usar o capacete\". Qual é o padrão de cores característico das placas educativas na sinalização vertical?",
+        options: [
+            "Fundo branco, com tarjas, bordas e inscrições em preto.",
+            "Fundo azul, com tarjas, símbolos e legendas em branco.",
+            "Fundo marrom, com orla externa e legendas em branco.",
+            "Fundo verde, com borda, setas, legendas e orla em branco."
+        ],
+        correctIndex: 0,
+        explanation: "Correta letra A: placas educativas têm fundo branco, com tarjas ou bordas e inscrições em preto, para transmitir mensagens de orientação e conscientização — como \"Não esqueça de usar o capacete\".",
+        detailedExplanation: "O fundo branco com elementos pretos caracteriza as mensagens educativas. Azul identifica serviços auxiliares, marrom indica atrativos turísticos e verde orienta destinos.",
+        legalBase: "Manual Brasileiro de Sinalização de Trânsito — sinalização educativa",
+        group: "classificacao-sinalizacao-vertical",
+        incidence: "alta",
         trap: true,
         difficulty: 2
     },
