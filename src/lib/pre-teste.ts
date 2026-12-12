@@ -1,8 +1,6 @@
 // Pré-teste por link: rota não listada em nenhum menu, aba ou tela do app.
-// Só abre quem recebe o link com este código. O código NÃO é um segredo de
-// segurança — é apenas o endereço do link; quem não tem o link não acha a
-// página em lugar nenhum. Para trocar o link, troque este código.
-export const PRE_TESTE_TOKEN = "pt-mmUEuUz9F1gb";
+// O link é gerado na aba Pré-teste do admin e vale 24 horas
+// (src/lib/pre-teste.server.ts). O link fixo antigo não funciona mais.
 
 /** Quantas questões cada tentativa sorteia do banco de 91 do pré-teste. */
 export const PRE_TESTE_TOTAL = 30;

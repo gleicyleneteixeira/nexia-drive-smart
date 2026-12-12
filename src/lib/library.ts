@@ -14,6 +14,8 @@ export interface LibraryItem {
   sort_order: number;
   published: boolean;
   module_type: string; // 'teorico' | 'psicotecnico'
+  /** Assunto do post (direção defensiva, legislação, mecânica básica…) p/ filtro no feed. */
+  topic?: string | null;
   created_at: string;
   slides?: any[] | null;
   narrated?: boolean;
