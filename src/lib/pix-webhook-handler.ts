@@ -117,12 +117,11 @@ export async function handlePixWebhook(request: Request): Promise<Response> {
             await sendPixWelcomeForUser(tx.user_id);
           }
 
-          // Adição automática ao grupo "Mão na Roda" (só quem pagou: este
-          // handler é o ÚNICO caminho que adiciona — acesso manual por fora
-          // nunca passa por aqui). NÃO depende de alreadyPaid: se o polling
-          // já tinha confirmado, a boas-vindas foi por lá, mas o grupo só
-          // entra aqui. Idempotente (checa se já é participante) e nunca
-          // quebra o webhook: falha vira log.
+          // Adição automática ao grupo "Mão na Roda" (só quem pagou). Também
+          // acontece na confirmação do checkout (polling) e na ativação
+          // manual "pago" (Pix por fora). "Liberado" (sorteio) não entra.
+          // NÃO depende de alreadyPaid. Idempotente (checa se já é
+          // participante) e nunca quebra o webhook: falha vira log.
           try {
             const { addBuyerToGroup } = await import("@/lib/viperconnect");
             await addBuyerToGroup(tx.user_id);

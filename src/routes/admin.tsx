@@ -52,7 +52,7 @@ import * as XLSX from "xlsx";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { useServerFn } from "@tanstack/react-start";
 import { adminResetUserPassword, getSalesReport, type SalesReportProfile } from "@/lib/admin-users.functions";
-import { sendPasswordReset, deleteUser, deactivateUser, sendViperConnectWelcome, sendWaTest, listViperSessions } from "@/lib/admin-operations.server";
+import { sendPasswordReset, deleteUser, deactivateUser, sendViperConnectWelcome, sendWaTest, listViperSessions, listPaidNotInGroup, addUsersToGroup } from "@/lib/admin-operations.server";
 import {
   WA_TEMPLATE_META,
   WA_DEFAULT_MESSAGES,
@@ -5874,6 +5874,51 @@ export function SettingsPanel() {
 
   const sendViperWelcomeFn = useServerFn(sendViperConnectWelcome);
   const sendWaTestFn = useServerFn(sendWaTest);
+  const listGroupMissingFn = useServerFn(listPaidNotInGroup);
+  const addUsersToGroupFn = useServerFn(addUsersToGroup);
+
+  // Grupo "Mão na Roda": quem pagou nos últimos dias e ainda não entrou.
+  type GroupMissing = { userId: string; name: string; phone: string; paidAt: string };
+  const [groupDays, setGroupDays] = useState("3");
+  const [groupMissing, setGroupMissing] = useState<{ totalPaid: number; inGroup: number; missing: GroupMissing[] } | null>(null);
+
+  async function handleListGroupMissing() {
+    const days = Math.min(30, Math.max(1, parseInt(groupDays || "3", 10) || 3));
+    setTestingKey("group-list");
+    try {
+      const res = await listGroupMissingFn({ data: { days } });
+      setGroupMissing(res);
+      if (res.missing.length === 0) {
+        toast.success(`Ninguém faltando: ${res.inGroup} de ${res.totalPaid} já estão no grupo.`);
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Não foi possível listar o grupo.");
+    } finally {
+      setTestingKey(null);
+    }
+  }
+
+  async function handleAddGroupMissing() {
+    if (!groupMissing || groupMissing.missing.length === 0) return;
+    setTestingKey("group-add");
+    try {
+      const res = await addUsersToGroupFn({ data: { userIds: groupMissing.missing.map((m) => m.userId) } });
+      const byId = new Map(groupMissing.missing.map((m) => [m.userId, m]));
+      const added = res.results.filter((r) => r.result === "added").length;
+      const already = res.results.filter((r) => r.result === "already").length;
+      const invited = res.results.filter((r) => r.result === "invite_sent").length;
+      const failed = res.results.filter((r) => !["added", "already", "invite_sent"].includes(r.result));
+      toast.success(`${added} adicionado(s)${already ? `, ${already} já estava(m)` : ""}${invited ? `, ${invited} receberam o link de convite` : ""}.`);
+      if (failed.length > 0) {
+        toast.error(`Não deu para ${failed.length}: ${failed.map((f) => byId.get(f.userId)?.name ?? f.userId).join(", ")}.`);
+      }
+      setGroupMissing({ ...groupMissing, missing: groupMissing.missing.filter((m) => failed.some((f) => f.userId === m.userId)), inGroup: groupMissing.inGroup + added + already + invited });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Falha ao adicionar ao grupo.");
+    } finally {
+      setTestingKey(null);
+    }
+  }
 
   // Busca de cliente com debounce (e-mail, CPF, telefone ou nome)
   useEffect(() => {
@@ -6412,6 +6457,42 @@ export function SettingsPanel() {
               Enviar teste
             </Button>
           </div>
+        </div>
+        <div className="rounded-lg bg-secondary/30 border border-border/40 p-3 space-y-2">
+          <p className="text-xs font-semibold">Grupo "Mão na Roda" — quem pagou e não entrou</p>
+          <p className="text-xs text-muted-foreground">
+            Lista os alunos que pagaram nos últimos dias e ainda não estão no grupo, e adiciona quem faltar. Só conta quem está com o acesso ativo.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Input value={groupDays} onChange={(e) => setGroupDays(e.target.value.replace(/[^\d]/g, "").slice(0, 2))} placeholder="Dias (ex.: 3)" className="flex-1" />
+            <Button variant="outline" onClick={handleListGroupMissing} disabled={testingKey !== null} className="shrink-0">
+              {testingKey === "group-list" ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+              Ver quem falta
+            </Button>
+            {groupMissing && groupMissing.missing.length > 0 && (
+              <Button onClick={handleAddGroupMissing} disabled={testingKey !== null} className="shrink-0">
+                {testingKey === "group-add" ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                Adicionar {groupMissing.missing.length} ao grupo
+              </Button>
+            )}
+          </div>
+          {groupMissing && (
+            <div className="text-xs text-muted-foreground space-y-1">
+              <p>
+                {groupMissing.totalPaid} pagaram no período · {groupMissing.inGroup} já no grupo · {groupMissing.missing.length} faltando.
+              </p>
+              {groupMissing.missing.length > 0 && (
+                <ul className="space-y-1">
+                  {groupMissing.missing.map((m) => (
+                    <li key={m.userId}>
+                      {m.name} — {m.phone}
+                      {m.paidAt ? ` — pagou em ${new Date(m.paidAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : ""}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

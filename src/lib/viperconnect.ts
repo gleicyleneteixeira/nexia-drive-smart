@@ -474,8 +474,10 @@ export async function sendPixWelcomeForUser(userId: string): Promise<void> {
 // ─────────────────────────────────────────────────────────────────────────────
 // GRUPO DE WHATSAPP — adição automática após pagamento aprovado
 // Grupo: "Mão na Roda". A conta conectada é admin do grupo.
-// SÓ o webhook de pagamento chama isto (addBuyerToGroup): quem ganha acesso
-// manual por fora nunca passa por aqui e NÃO entra no grupo.
+// Chamado sempre que alguém PAGA: webhook, confirmação do checkout
+// (receivePixConfirmation, por polling) e ativação manual "pago"
+// (Pix por fora). Quem ganha acesso "liberado" (sorteio/trial) NÃO
+// passa por aqui: fica só com o simulado, sem grupo.
 // Endpoints ViperConnect (formato WhatsApp Cloud API, Bearer token):
 //   GET  /v15.0/{sessao}/groups                          → lista grupos
 //   GET  /v15.0/{sessao}/groups/{groupJid}/participants  → participantes
@@ -608,6 +610,31 @@ export async function isGroupParticipant(groupJid: string, phone: string): Promi
     }
     return false;
   });
+}
+
+/** Lista os telefones dos participantes do grupo (só dígitos, sem normalizar). */
+export async function listGroupParticipantPhones(groupJid: string): Promise<Set<string> | null> {
+  let res: ViperFetchResult;
+  try {
+    res = await viperFetch(`/groups/${encodeURIComponent(groupJid)}/participants`);
+  } catch (err) {
+    console.error("ViperConnect: listar participantes falhou:", err);
+    return null;
+  }
+  if (!res.ok) {
+    console.error(`ViperConnect: listar participantes falhou (${res.status}):`, res.text.slice(0, 200));
+    return null;
+  }
+  const list: ViperGroupParticipant[] = Array.isArray(res.json?.participants) ? res.json.participants : [];
+  const phones = new Set<string>();
+  for (const p of list) {
+    for (const raw of [p.wa_id, p.jid, p.id]) {
+      if (!raw) continue;
+      const digits = raw.replace(/\D/g, "");
+      if (digits) phones.add(digits);
+    }
+  }
+  return phones;
 }
 
 export interface AddGroupParticipantResult {
