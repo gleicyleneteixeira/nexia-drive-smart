@@ -103,6 +103,7 @@ function DashboardGate() {
             laterAt={profile.whatsapp_invite_later_at}
             declines={profile.whatsapp_invite_declines}
             groupStatus={profile.group_status}
+            canInviteWhatsappGroup={profile.access_reason === "pago"}
           />
         </>
       )}

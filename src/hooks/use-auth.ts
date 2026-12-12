@@ -13,6 +13,8 @@ export interface Profile {
   employment_other: string | null;
   created_at: string;
   status: string; // 'pendente_pagamento' | 'ativo'
+  /** 'pago' | 'liberado' | … — grupo de WhatsApp é só para 'pago'. */
+  access_reason: string | null;
   expires_at: string | null;
   is_migrated: boolean | null;
   is_first_access: boolean | null;

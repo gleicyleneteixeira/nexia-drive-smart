@@ -110,6 +110,7 @@ export function GroupPopups({
   laterAt,
   declines,
   groupStatus,
+  canInviteWhatsappGroup = false,
   onDone,
   onVisibleChange,
 }: {
@@ -118,6 +119,8 @@ export function GroupPopups({
   laterAt: string | null;
   declines: number | null;
   groupStatus: string | null;
+  /** Convite do grupo de WhatsApp é só para quem pagou (access_reason = "pago"). */
+  canInviteWhatsappGroup?: boolean;
   onDone?: () => void;
   onVisibleChange?: (visible: boolean) => void;
 }) {
@@ -150,6 +153,9 @@ export function GroupPopups({
     if (settings[cfg.showKey] === "false" || settings[cfg.showKey] === undefined) return false;
     if (!settings[cfg.linkKey]) return false;
     if (key === "whatsapp") {
+      // Grupo de WhatsApp é benefício de quem pagou: "liberado" e qualquer
+      // outro status não recebe o convite.
+      if (!canInviteWhatsappGroup) return false;
       // No máximo 1 exibição por sessão: no próximo acesso (nova sessão) pode aparecer de novo
       if (shownThisSession()) return false;
       return getWhatsappShouldShow(whatsappInviteStatus, laterAt, declines, groupStatus);

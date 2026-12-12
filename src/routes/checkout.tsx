@@ -712,6 +712,7 @@ function CheckoutPage() {
           laterAt={profile?.whatsapp_invite_later_at ?? null}
           declines={(profile as any)?.whatsapp_invite_declines ?? null}
           groupStatus={profile?.group_status ?? null}
+          canInviteWhatsappGroup
           onVisibleChange={(v) => { groupVisibleRef.current = v; }}
           onDone={() => navigate({ to: "/app", replace: true })}
         />
