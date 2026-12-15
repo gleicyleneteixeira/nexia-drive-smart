@@ -724,6 +724,28 @@ function SimuladoPage() {
     setShowResult(true);
   };
 
+  // Fonte que se ajusta ao tamanho da pergunta: pergunta curta = fonte
+  // grande (live); pergunta longa = fonte menor, para caber sem rolar.
+  const totalChars = q
+    ? q.statement.length + q.options.reduce((acc, o) => acc + o.length, 0)
+    : 0;
+  const stmtClass =
+    totalChars < 260
+      ? "text-2xl md:text-3xl"
+      : totalChars < 420
+        ? "text-xl md:text-2xl"
+        : totalChars < 620
+          ? "text-lg md:text-xl"
+          : "text-base md:text-lg";
+  const optClass =
+    totalChars < 260
+      ? "text-lg md:text-xl"
+      : totalChars < 420
+        ? "text-base md:text-lg"
+        : totalChars < 620
+          ? "text-[15px] md:text-base"
+          : "text-sm md:text-[15px]";
+
   const progress =
     ((Math.min(index, questions.length) + (selected !== null ? 1 : 0)) /
       questions.length) *
@@ -804,7 +826,7 @@ function SimuladoPage() {
                     </span>
                   </div>
 
-                  <h2 className="shrink-0 break-words text-2xl font-bold leading-snug text-foreground md:text-3xl">
+                  <h2 className={`shrink-0 break-words font-bold leading-snug text-foreground ${stmtClass}`}>
                     {q.statement}
                   </h2>
 
@@ -860,7 +882,7 @@ function SimuladoPage() {
                           >
                             {LETTERS[i]}
                           </div>
-                          <span className="min-w-0 flex-1 break-words text-lg font-medium leading-snug md:text-xl">
+                          <span className={`min-w-0 flex-1 break-words font-medium leading-snug ${optClass}`}>
                             {q.option_images?.[i] && <OptionImage src={q.option_images[i]!} />}
                             {opt}
                           </span>
