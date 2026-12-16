@@ -53,10 +53,14 @@ function BibliotecaPage() {
   const { user, profile } = useAuth();
   const isSuper = user?.email === SUPER_ADMIN_EMAIL;
   const acesso = useAcessoOferta(user?.id, profile?.access_reason, isSuper);
+  // Admin busca tudo (inclusive só-divulgação, que é published=false);
+  // aluna só recebe published — e a RLS também barra o resto no banco.
   const { data, isLoading, error } = useQuery({
-    queryKey: ["library", "published"],
-    queryFn: () => fetchLibraryItems(false),
+    queryKey: ["library", isSuper ? "all" : "published"],
+    queryFn: () => fetchLibraryItems(isSuper),
   });
+  // Aba Privados (só admin): mostra só os marcados material de divulgação.
+  const [privados, setPrivados] = useState(false);
 
   const [moduleTab, setModuleTab] = useState<"all" | "teorico" | "psicotecnico" | "direcao">("all");
   const [typeTab, setTypeTab] = useState<"all" | "images" | "videos" | "carousel" | "links" | "pdfs">("all");
@@ -155,8 +159,11 @@ function BibliotecaPage() {
   }
 
   // Tópicos que existem nos posts (direção defensiva, mecânica básica…).
-  const topics = [...new Set((data ?? []).map((i) => i.topic?.trim()).filter(Boolean))] as string[];
-  const hashtags = [...new Set((data ?? []).flatMap((i) => hashtagsDe(i)))].sort();
+  // Escopo da aba: Privados = só divulgação; feed normal = só para todos
+  // (published). Post marcado nos dois aparece nos dois lugares.
+  const escopoAba = (data ?? []).filter((i) => (privados && isSuper ? !!i.divulgacao : i.published));
+  const topics = [...new Set(escopoAba.map((i) => i.topic?.trim()).filter(Boolean))] as string[];
+  const hashtags = [...new Set(escopoAba.flatMap((i) => hashtagsDe(i)))].sort();
   const filtroAtivo = moduleTab !== "all" || typeTab !== "all" || topicTab !== "all" || !!query.trim();
   function limparFiltros() {
     setModuleTab("all"); setTypeTab("all"); setTopicTab("all"); setQuery("");
@@ -164,7 +171,7 @@ function BibliotecaPage() {
 
   // Feed: mais novo primeiro (created_at desc). O fetch já ordena por
   // sort_order + created_at, mas o feed manda a data: reordena aqui.
-  const items = (data ?? [])
+  const items = escopoAba
     .filter((i) => {
       if (moduleTab !== "all" && i.module_type !== moduleTab) return false;
       if (topicTab !== "all" && (i.topic?.trim() ?? "") !== topicTab) return false;
@@ -214,7 +221,17 @@ function BibliotecaPage() {
           className={`h-11 px-4 rounded-full font-bold text-sm flex items-center gap-2 shrink-0 cursor-pointer border transition-colors ${filtrosAbertos || filtroAtivo ? "bg-primary text-primary-foreground border-primary" : "bg-background/60 border-border/40 hover:border-primary/60"}`}>
           <SlidersHorizontal className="h-4 w-4" /> Filtro{filtroAtivo ? " •" : ""}
         </button>
+        {isSuper && (
+          <button type="button" onClick={() => setPrivados((v) => !v)} aria-pressed={privados}
+            title="Material de divulgação: só você vê, para mostrar na live"
+            className={`h-11 px-4 rounded-full font-bold text-sm flex items-center gap-2 shrink-0 cursor-pointer border transition-colors ${privados ? "bg-primary text-primary-foreground border-primary" : "bg-background/60 border-border/40 hover:border-primary/60"}`}>
+            <Lock className="h-4 w-4" /> Privados
+          </button>
+        )}
         </div>
+        {privados && isSuper && (
+          <p className="text-xs text-muted-foreground mt-2">🔒 <b>Material de divulgação</b> — só você vê esta aba. Ideal para mostrar na live.</p>
+        )}
         {filtroAtivo && !isLoading && (
           <p className="text-xs text-muted-foreground mt-2 flex items-center gap-2">
             <span>{items.length} {items.length === 1 ? "resultado" : "resultados"}{query.trim() ? ` para “${query.trim()}”` : ""}</span>
@@ -398,7 +415,9 @@ function BibliotecaPage() {
           <p className="text-muted-foreground">
             {query.trim()
               ? `Nada encontrado para “${query.trim()}”. Tente outra palavra ou hashtag.`
-              : "Nenhum item disponível ainda."}
+              : privados && isSuper
+                ? "Nenhum material de divulgação ainda. Ao postar, marque “Material de divulgação”."
+                : "Nenhum item disponível ainda."}
           </p>
         </div>
       )}
@@ -827,6 +846,11 @@ function FeedPost({
             >
               {item.topic.trim()}
             </button>
+          )}
+          {item.divulgacao && isSuper && (
+            <span className="px-2.5 py-1 rounded-full bg-primary/85 text-primary-foreground text-xs font-semibold shrink-0 flex items-center gap-1">
+              <Lock className="h-3 w-3" /> Divulgação
+            </span>
           )}
           {formatData(item.created_at) && (
             <span className="text-xs text-white/85 drop-shadow shrink-0">{formatData(item.created_at)}</span>

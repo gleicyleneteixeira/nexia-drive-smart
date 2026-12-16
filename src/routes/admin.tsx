@@ -389,7 +389,7 @@ function AdminDashboard({ email, onSignOut }: { email: string | null; onSignOut:
                               </Badge>
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">
-                              {item.item_type.toUpperCase()} · {item.published ? "Publicado" : "Rascunho"}
+                              {item.item_type.toUpperCase()} · {item.published && item.divulgacao ? "🌐 Para todos + 🔒 Divulgação" : item.divulgacao ? "🔒 Só divulgação (privado)" : item.published ? "🌐 Para todos" : "Rascunho"}
                               {item.is_paid && ` · R$ ${((item.price_cents ?? 0) / 100).toFixed(2)}`}
                             </p>
                             <div className="flex items-center gap-1">
@@ -3886,6 +3886,9 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
   const [isPaid, setIsPaid] = useState(false);
   const [priceCents, setPriceCents] = useState("");
   const [published, setPublished] = useState(true);
+  // Material de divulgação (aba Privados, só admin p/ live). Combina com
+  // "para todos" (published): os dois marcados = um post só, nos dois lugares.
+  const [divulgacao, setDivulgacao] = useState(false);
   const [moduleType, setModuleType] = useState<"teorico" | "psicotecnico" | "direcao" | "tutorial">("teorico");
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [coverFile, setCoverFile] = useState<File | null>(null);
@@ -4043,6 +4046,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
           if (draft.isPaid !== undefined) setIsPaid(draft.isPaid);
           if (draft.priceCents) setPriceCents(draft.priceCents);
           if (draft.published !== undefined) setPublished(draft.published);
+          if (draft.divulgacao !== undefined) setDivulgacao(draft.divulgacao);
           if (draft.moduleType) setModuleType(draft.moduleType);
           if (draft.narrated !== undefined) setNarrated(draft.narrated);
           if (draft.slides) {
@@ -4069,13 +4073,14 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
         isPaid,
         priceCents,
         published,
+        divulgacao,
         moduleType,
         narrated,
         slides: slides.map((s) => ({ id: s.id, image_url: s.image_url, text: s.text, audio_url: s.audio_url })),
       };
       localStorage.setItem("nexia:admin:draft_library_item", JSON.stringify(draft));
     }
-  }, [editing, title, description, topic, hashtags, itemType, url, coverUrl, isPaid, priceCents, published, moduleType, narrated, slides]);
+  }, [editing, title, description, topic, hashtags, itemType, url, coverUrl, isPaid, priceCents, published, divulgacao, moduleType, narrated, slides]);
 
   useEffect(() => {
     if (editing) {
@@ -4089,6 +4094,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
       setIsPaid(editing.is_paid);
       setPriceCents(editing.price_cents ? String(editing.price_cents) : "");
       setPublished(editing.published);
+      setDivulgacao(!!editing.divulgacao);
       setModuleType((editing.module_type as "teorico" | "psicotecnico" | "direcao") || "teorico");
       setNarrated(editing.narrated ?? false);
       // Marca o checkbox se este item é o vinculado atualmente
@@ -4123,7 +4129,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
 
   function reset() {
     setTitle(""); setDescription(""); setTopic(""); setHashtags(""); setItemType("pdf"); setUrl("");
-    setCoverUrl(""); setIsPaid(false); setPriceCents(""); setPublished(true);
+    setCoverUrl(""); setIsPaid(false); setPriceCents(""); setPublished(true); setDivulgacao(false);
     setCapaAutoAtiva(true);
     setPdfFile(null); setCoverFile(null); setModuleType("teorico");
     setSlides([{ id: Math.random().toString(), file: null, image_url: "", text: "", audioFile: null, audio_url: "" }]);
@@ -4244,6 +4250,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
         is_paid: isPaid,
         price_cents: isPaid && priceCents ? parseInt(priceCents, 10) : null,
         published,
+        divulgacao,
         module_type: moduleType,
         slides: finalSlides,
         narrated,
@@ -4265,13 +4272,24 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
         return { error, id: (ins?.id as string | undefined) ?? null };
       };
       let salvo = await tentarSalvar(payload);
-      // Antes da atualização do banco, a coluna topic não existe: salva sem
-      // o tópico em vez de perder o post.
-      if (salvo.error && /topic/i.test(salvo.error.message)) {
-        const { topic: _ignorado, ...semTopico } = payload;
-        salvo = await tentarSalvar(semTopico);
+      // Antes da atualização do banco, topic/divulgacao podem não existir:
+      // salva sem a coluna que falta em vez de perder o post. Sem divulgacao
+      // o post NÃO vaza: só-divulgação continua published=false (privado);
+      // só falta entrar na aba Privados até colar o SQL.
+      if (salvo.error && /topic|divulgacao/i.test(salvo.error.message)) {
+        const semColunas: Record<string, unknown> = { ...payload };
+        if (/topic/i.test(salvo.error.message)) delete semColunas.topic;
+        if (/divulgacao/i.test(salvo.error.message)) delete semColunas.divulgacao;
+        salvo = await tentarSalvar(semColunas);
+        if (salvo.error && /topic|divulgacao/i.test(salvo.error.message)) {
+          const resto: Record<string, unknown> = { ...semColunas };
+          delete resto.topic; delete resto.divulgacao;
+          salvo = await tentarSalvar(resto);
+        }
         if (!salvo.error) {
-          toast.warning("Post salvo — o tópico só grava depois da atualização do banco.");
+          toast.warning(divulgacao
+            ? "Post salvo sem vazar — cole o SQL do Feed privado para ele entrar na aba Privados."
+            : "Post salvo — o tópico só grava depois da atualização do banco.");
         }
       }
       if (salvo.error) throw salvo.error;
@@ -4303,7 +4321,7 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
 
       const resumo =
         `${editing ? "✅ Item atualizado" : "✅ Item salvo"}: "${title}"` +
-        ` — ${published ? "PUBLICADO" : "RASCUNHO (não publicado)"}` +
+        ` — ${published && divulgacao ? "PARA TODOS + 🔒 DIVULGAÇÃO" : divulgacao ? "🔒 SÓ DIVULGAÇÃO (privado)" : published ? "PARA TODOS" : "RASCUNHO"}` +
         (finalUrl ? ` — ${finalUrl}` : "");
       setBanner({ kind: "ok", msg: resumo });
       toast.success(editing ? "Item atualizado" : "Postado no feed");
@@ -4903,9 +4921,18 @@ function ItemForm({ editing, onDone }: { editing: LibraryItem | null; onDone: ()
             <Input type="number" value={priceCents} onChange={(e) => setPriceCents(e.target.value)} placeholder="ex: 1990 = R$ 19,90" />
           </div>
         )}
-        <div className="flex items-center gap-2">
-          <Switch checked={published} onCheckedChange={setPublished} id="pub" />
-          <Label htmlFor="pub">Publicado</Label>
+        <div className="col-span-2 md:col-span-4 grid sm:grid-cols-2 gap-2">
+          <label htmlFor="pub" className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 cursor-pointer ${published ? "border-primary/60 bg-primary/5" : "border-border/40"}`}>
+            <Switch checked={published} onCheckedChange={setPublished} id="pub" />
+            <span className="text-sm leading-snug"><b>🌐 Para todos</b><span className="block text-xs text-muted-foreground">As alunas veem no Feed.</span></span>
+          </label>
+          <label htmlFor="divulgacao" className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 cursor-pointer ${divulgacao ? "border-primary/60 bg-primary/5" : "border-border/40"}`}>
+            <Switch checked={divulgacao} onCheckedChange={setDivulgacao} id="divulgacao" />
+            <span className="text-sm leading-snug"><b>🔒 Material de divulgação</b><span className="block text-xs text-muted-foreground">Só você vê, na aba Privados — para mostrar na live. Pode marcar os dois: um post só, nos dois lugares.</span></span>
+          </label>
+          {!published && !divulgacao && (
+            <p className="sm:col-span-2 text-xs text-muted-foreground">Nenhum marcado = rascunho, ninguém vê.</p>
+          )}
         </div>
         <div className="flex items-center gap-2">
           <Switch checked={narrated} onCheckedChange={setNarrated} id="narrated" />

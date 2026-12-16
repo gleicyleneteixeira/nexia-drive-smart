@@ -14,6 +14,11 @@ export interface LibraryItem {
   price_cents: number | null;
   sort_order: number;
   published: boolean;
+  /** Material de divulgação: aparece na aba Privados (só admin, p/ mostrar na live).
+   *  Pode combinar com published: marcado nos dois = alunas veem no feed E
+   *  entra na aba Privados, sem postar duas vezes. Só divulgação = published
+   *  false, então nenhuma aluna vê (RLS: leitura pública só de published). */
+  divulgacao?: boolean;
   module_type: string; // 'teorico' | 'psicotecnico'
   /** Assunto do post (direção defensiva, legislação, mecânica básica…) p/ filtro no feed. */
   topic?: string | null;
