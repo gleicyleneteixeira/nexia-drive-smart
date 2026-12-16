@@ -91,6 +91,7 @@ export type Database = {
           item_type: Database["public"]["Enums"]["library_item_type"]
           price_cents: number | null
           published: boolean
+          divulgacao: boolean
           sort_order: number
           title: string
           module_type: string
@@ -109,6 +110,7 @@ export type Database = {
           item_type: Database["public"]["Enums"]["library_item_type"]
           price_cents?: number | null
           published?: boolean
+          divulgacao?: boolean
           sort_order?: number
           title: string
           module_type?: string
@@ -127,6 +129,7 @@ export type Database = {
           item_type?: Database["public"]["Enums"]["library_item_type"]
           price_cents?: number | null
           published?: boolean
+          divulgacao?: boolean
           sort_order?: number
           title?: string
           module_type?: string

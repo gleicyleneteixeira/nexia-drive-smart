@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { fetchLibraryItem, fetchPdfModos, type LibraryItem, type PdfModo } from "@/lib/library";
+import { fetchLibraryItem, fetchPdfModos, SUPER_ADMIN_EMAIL, type LibraryItem, type PdfModo } from "@/lib/library";
+import { useAuth } from "@/hooks/use-auth";
 import { ArrowLeft, ExternalLink, Loader2, Lock, Volume2, VolumeX, ArrowRight, BookOpen, Download } from "lucide-react";
 import { PdfReader } from "@/components/PdfReader";
 import { PdfFlipbook } from "@/components/PdfFlipbook";
@@ -60,6 +61,8 @@ function playSwoosh() {
 
 function ItemViewer() {
   const { id } = Route.useParams();
+  const { user } = useAuth();
+  const isSuper = user?.email === SUPER_ADMIN_EMAIL;
   const { data: item, isLoading } = useQuery({
     queryKey: ["library", id],
     queryFn: () => fetchLibraryItem(id),
@@ -82,6 +85,19 @@ function ItemViewer() {
         <p className="text-muted-foreground">Item não encontrado.</p>
         <Link to="/biblioteca" className="text-primary mt-4 inline-block">
           ← Voltar para biblioteca
+        </Link>
+      </div>
+    );
+  }
+
+  // Só divulgação (published=false): só a admin abre, mesmo com o link direto.
+  if (!item.published && !isSuper) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-12 text-center">
+        <Lock className="h-10 w-10 mx-auto text-primary mb-3" />
+        <p className="text-muted-foreground">Este material é privado.</p>
+        <Link to="/biblioteca" className="text-primary mt-4 inline-block">
+          ← Voltar para o Feed
         </Link>
       </div>
     );
