@@ -292,7 +292,7 @@ function clearPersisted() {
   } catch {}
 }
 
-// ---------- Gancho de memória: fallback automático quando a questão não traz um pronto ----------
+// ---------- Guarde assim, para não esquecer: fallback automático quando a questão não traz um pronto ----------
 const CATEGORY_HOOKS: Record<Category, string> = {
   legislacao: "Pense na sigla CTB → Código de Trânsito Brasileiro: toda regra nasce de um artigo. Ligue a resposta a uma imagem de placa + número do artigo.",
   placas: "Formato + cor = função. Triângulo amarelo → advertência (avisa). Círculo vermelho → proibição (proíbe). Retângulo azul → indicação (informa).",
@@ -628,7 +628,7 @@ function SimuladoPage() {
           onPick={requestStart}
           onBack={hasInProgress() ? continueCurrent : undefined}
         />
-        <SwitchSimuladoDialog
+<SwitchSimuladoDialog
           open={switchOpen}
           pendingLabel={simModeLabel(pendingMode)}
           currentLabel={simModeLabel(mode)}
@@ -643,6 +643,7 @@ function SimuladoPage() {
 
   function pick(i: number) {
     if (selected !== null) return;
+    setShowExplanation(false);
     setSelected(i);
   }
 
@@ -891,31 +892,11 @@ function SimuladoPage() {
 
                 {/* DICA / FEEDBACK — só no mobile; no desktop o gabarito vive na lateral.
                     Recolhido por padrão para economizar espaço: um toque expande no lugar. */}
-                <AnimatePresence>
-                  {selected !== null && (
-                    <div className="mt-3 shrink-0 lg:hidden">
-                      <button
-                        type="button"
-                        onClick={() => setShowExplanation((v) => !v)}
-                        aria-expanded={showExplanation}
-                        className="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary-glow hover:bg-primary/10 transition"
-                      >
-                        <Lightbulb className="h-4 w-4 shrink-0" />
-                        {showExplanation ? "Ocultar explicação" : "Ver explicação"}
-                        {showExplanation ? (
-                          <ChevronUp className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0" />
-                        )}
-                      </button>
-                      {showExplanation && (
-                        <div className="mt-2 h-44 md:h-52 overflow-y-auto rounded-2xl">
-                          <DetailedFeedback q={q} selected={selected} />
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </AnimatePresence>
+                {selected !== null && (
+                  <div className="mt-3 shrink-0 lg:hidden">
+                    <BonequinhoComentario correct={selected === q.correctIndex} onClick={() => setShowExplanation(true)} />
+                  </div>
+                )}
 
                 {/* Ações da questão — logo abaixo da opção D */}
                 <div className="flex flex-col gap-2 mt-3 pt-2 border-t border-border shrink-0">
@@ -958,41 +939,11 @@ function SimuladoPage() {
               onNavigate={goToQuestion}
               showGabaritoHover={user?.email === SUPER_ADMIN_EMAIL}
             />
-            <AnimatePresence>
-              {selected !== null && (
-                <motion.div
-                  key="feedback-lateral"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className={
-                    showExplanation
-                      ? "min-h-0 flex-1 flex flex-col gap-2"
-                      : "shrink-0 flex flex-col gap-2"
-                  }
-                >
-                  <button
-                    type="button"
-                    onClick={() => setShowExplanation((v) => !v)}
-                    aria-expanded={showExplanation}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary-glow hover:bg-primary/10 transition"
-                  >
-                    <Lightbulb className="h-4 w-4 shrink-0" />
-                    {showExplanation ? "Ocultar explicação" : "Ver explicação"}
-                    {showExplanation ? (
-                      <ChevronUp className="h-4 w-4 shrink-0" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 shrink-0" />
-                    )}
-                  </button>
-                  {showExplanation && (
-                    <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl">
-                      <DetailedFeedback q={q} selected={selected} />
-                    </div>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {selected !== null && (
+              <div className="shrink-0">
+                <BonequinhoComentario correct={selected === q.correctIndex} onClick={() => setShowExplanation(true)} />
+              </div>
+            )}
           </aside>
         </div>
       ) : (
@@ -1014,6 +965,10 @@ function SimuladoPage() {
         (!mode || mode === "completo" || mode === "prova-real") && (
           <PreTesteConvitePopup score={score} total={questions.length} />
         )}
+      {selected !== null && selected === q.correctIndex && !showResult && <Confetes key={`confetes-${index}`} />}
+      {showExplanation && selected !== null && !showResult && (
+        <ComentarioModal q={q} selected={selected} onClose={() => setShowExplanation(false)} />
+      )}
       <SwitchSimuladoDialog
         open={switchOpen}
         pendingLabel={simModeLabel(pendingMode)}
@@ -1164,6 +1119,58 @@ function QuestionNavigation({
   );
 }
 
+
+function BonequinhoComentario({ correct, onClick }: { correct: boolean; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} aria-label="Abrir questão comentada"
+      className="group flex w-full items-center gap-3 rounded-2xl border border-pink-accent/40 bg-pink-accent/10 px-3 py-2 text-left transition hover:bg-pink-accent/20">
+      <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-pink-400 to-fuchsia-600 text-2xl shadow-glow animate-bounce" aria-hidden="true">
+        {correct ? "🥳" : "😢"}
+        <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-warning text-[11px] font-black text-black">?</span>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-bold text-foreground">{correct ? "Acertou! 🎉 Ver comentário" : "Você errou 😢 Ver por que você errou"}</span>
+        <span className="block text-xs text-muted-foreground">Toca aqui e eu explico bem simples, como um professor paciente.</span>
+      </span>
+      <ChevronDown className="h-5 w-5 shrink-0 -rotate-90 text-pink-accent transition group-hover:translate-x-0.5" />
+    </button>
+  );
+}
+
+function Confetes() {
+  const pecas = Array.from({ length: 42 }, (_, i) => i);
+  const cores = ["#ec4899", "#22c55e", "#eab308", "#38bdf8", "#a855f7", "#ffffff"];
+  return (
+    <div className="pointer-events-none fixed inset-0 z-[70] overflow-hidden" aria-hidden="true">
+      {pecas.map((i) => (
+        <motion.span key={i}
+          initial={{ y: -30, x: `${(i * 37) % 100}vw`, opacity: 1, rotate: 0 }}
+          animate={{ y: "105dvh", opacity: [1, 1, 0], rotate: 540 + i * 20 }}
+          transition={{ duration: 1.8 + (i % 7) * 0.18, delay: (i % 10) * 0.05, ease: "easeIn" }}
+          className="absolute top-0 block h-2.5 w-1.5 rounded-sm"
+          style={{ backgroundColor: cores[i % cores.length] }} />
+      ))}
+    </div>
+  );
+}
+
+function ComentarioModal({ q, selected, onClose }: { q: Question; selected: number; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="Questão comentada" onClick={onClose}>
+      <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+        className="w-full max-w-lg rounded-3xl border border-pink-accent/30 bg-background p-4 shadow-2xl sm:p-5"
+        onClick={(e) => e.stopPropagation()}>
+        <div className="mb-1 flex items-center justify-between gap-3">
+          <p className="flex items-center gap-2 text-base font-black"><span className="text-2xl" aria-hidden="true">🧑‍🏫</span> Questão comentada</p>
+          <button type="button" onClick={onClose} aria-label="Fechar comentário" className="grid h-9 w-9 place-items-center rounded-full border border-border bg-secondary/60 hover:bg-secondary"><X className="h-4 w-4" /></button>
+        </div>
+        <DetailedFeedback q={q} selected={selected} />
+        <button type="button" onClick={onClose} className="mt-4 w-full rounded-xl gradient-primary py-2.5 text-sm font-bold text-primary-foreground shadow-glow">Entendi, voltar para a questão</button>
+      </motion.div>
+    </div>
+  );
+}
+
 function DetailedFeedback({
   q,
   selected,
@@ -1176,7 +1183,7 @@ function DetailedFeedback({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`mt-3 md:mt-5 p-3 md:p-5 rounded-2xl border ${
+      className={`p-3 md:p-4 rounded-2xl border ${
         correct
           ? "border-success/30 bg-success/5"
           : "border-destructive/30 bg-destructive/5"
@@ -1184,11 +1191,11 @@ function DetailedFeedback({
     >
       <p className="text-sm font-semibold mb-2 flex items-center gap-2">
         <Lightbulb className="h-4 w-4 text-warning" />
-        {correct ? "Mandou bem! Entenda o porquê:" : "Quase! Veja a explicação:"}
+        {correct ? "Você acertou. Vou te mostrar o porquê, bem devagar:" : "Você errou, sem problema. Vou te mostrar o porquê, bem devagar:"}
       </p>
 
       <p className="text-sm font-medium mb-2">
-        ✅ Resposta correta:{" "}
+        ✅ A resposta certa é:{" "}
         <span className="text-success">{q.options[q.correctIndex]}</span>
       </p>
 
@@ -1213,7 +1220,7 @@ function DetailedFeedback({
         <p className="text-xs mt-2 flex items-start gap-2 text-destructive/90">
           <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
           <span>
-            <span className="font-semibold">Pegadinha: </span>
+            <span className="font-semibold">Cuidado com a pegadinha: </span>
             {q.commonMistake}
           </span>
         </p>
@@ -1221,7 +1228,7 @@ function DetailedFeedback({
 
       <div className="mt-3 rounded-xl border border-pink-accent/30 bg-pink-accent/10 p-3">
         <p className="text-[11px] uppercase tracking-widest text-pink-accent font-bold flex items-center gap-1.5 mb-1">
-          <Brain className="h-3.5 w-3.5" /> Gancho de memória
+          <Brain className="h-3.5 w-3.5" /> Guarde assim, para não esquecer
         </p>
         <p className="text-sm text-foreground/90 leading-relaxed">
           {getMemoryHook(q)}
@@ -1793,7 +1800,7 @@ function ReviewCard({
                 <p className="text-xs flex items-start gap-2 text-destructive/90">
                   <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                   <span>
-                    <span className="font-semibold">Pegadinha: </span>
+                    <span className="font-semibold">Cuidado com a pegadinha: </span>
                     {q.commonMistake}
                   </span>
                 </p>
@@ -1801,7 +1808,7 @@ function ReviewCard({
 
               <div className="rounded-xl border border-pink-accent/30 bg-pink-accent/10 p-3">
                 <p className="text-[11px] uppercase tracking-widest text-pink-accent font-bold flex items-center gap-1.5 mb-1">
-                  <Brain className="h-3.5 w-3.5" /> Gancho de memória
+                  <Brain className="h-3.5 w-3.5" /> Guarde assim, para não esquecer
                 </p>
                 <p className="text-sm text-foreground/90 leading-relaxed">
                   {getMemoryHook(q)}
